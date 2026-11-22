@@ -1,0 +1,19 @@
+\babel@toc {vietnamese}{}\relax 
+\contentsline {section}{\numberline {1}Tổng quan công việc tuần 5}{1}{section.1}%
+\contentsline {section}{\numberline {2}Thực nghiệm và đánh giá mô hình Logistic Regression}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Thiết lập thực nghiệm}{1}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Kết quả huấn luyện Logistic Regression}{2}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Đối chiếu với hai chiến lược DummyClassifier}{3}{subsubsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.3}Phân tích hiệu quả dự đoán theo lớp}{4}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Kiểm chứng hiệu quả lựa chọn đặc trưng}{5}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}Hiệu năng tổng thể và chênh lệch ghép cặp}{5}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}Ảnh hưởng đến Recall và từng dự đoán}{7}{subsubsection.2.4.2}%
+\contentsline {subsubsection}{\numberline {2.4.3}Liên hệ với ba đặc trưng đã loại}{8}{subsubsection.2.4.3}%
+\contentsline {subsubsection}{\numberline {2.4.4}Đánh đổi và lựa chọn theo mục tiêu sử dụng}{9}{subsubsection.2.4.4}%
+\contentsline {section}{\numberline {3}Kết luận tiến độ và định hướng tuần tiếp theo}{9}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Kết quả đạt được}{9}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Giới hạn và phạm vi suy luận}{9}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Kế hoạch nghiên cứu tuần tiếp theo}{10}{subsection.3.3}%
+\contentsline {section}{Tài liệu tham khảo}{11}{section*.15}%
+\contentsline {section}{\numberline {A}Chênh lệch Macro-F1 theo từng fold}{12}{appendix.A}%
+\contentsline {section}{\numberline {B}Nguồn kết quả và điều kiện tái lập}{12}{appendix.B}%

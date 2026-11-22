@@ -1,0 +1,91 @@
+% pdfLaTeX supports Vietnamese via T5 encoding and babel-vietnamese.
+% Do NOT use fontspec, polyglossia, \setmainfont, or XeTeX-specific commands.
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+\usepackage{geometry}
+\geometry{a4paper,top=2.25cm,bottom=2.20cm,left=2.55cm,right=2.35cm}
+\usepackage{graphicx}
+\usepackage{array,booktabs,longtable,tabularx,makecell}
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[table]{xcolor}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage{needspace}
+\usepackage{etoolbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+
+\definecolor{ink}{gray}{0.10}
+\definecolor{muted}{gray}{0.30}
+\definecolor{teal}{gray}{0.10}
+\definecolor{rulegray}{gray}{0.55}
+\definecolor{tablehead}{gray}{0.92}
+\definecolor{tablestripe}{gray}{0.975}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Báo cáo tiến độ tuần 5 - Thực nghiệm và đánh giá Logistic Regression},
+  pdfauthor={Nguyễn Thái Bình},pdfsubject={Phân tích dữ liệu học tập và dự đoán sớm kết quả học tập trên nền tảng LMS}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5pt plus 1pt minus 1pt}
+\linespread{1.11}
+\setlength{\emergencystretch}{2.5em}
+\captionsetup{font=small,labelfont={bf,color=ink},justification=centering,skip=5pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+
+\titleformat{\section}{\Large\bfseries\color{ink}}{Phần~\thesection.}{0.65em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{teal}}{\thesubsubsection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{3pt}
+% Prevent isolated headings on the final line of a page.
+\pretocmd{\section}{\Needspace{10\baselineskip}}{}{}
+\pretocmd{\subsection}{\Needspace{8\baselineskip}}{}{}
+\pretocmd{\subsubsection}{\Needspace{6\baselineskip}}{}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{muted}Phân tích dữ liệu học tập trên LMS}
+\fancyhead[R]{\footnotesize\color{muted}Báo cáo tiến độ tuần 5}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\headheight}{15pt}
+
+\newcommand{\NBtable}[1]{\input{tables/#1.tex}}
+\newcommand{\NBfigure}[3][0.92]{%
+  \begin{figure}[!tp]\centering
+  \includegraphics[width=#1\linewidth,height=0.44\textheight,keepaspectratio]{figures/#2.png}
+  \caption{#3}\label{fig:#2}
+  \end{figure}\FloatBarrier}
+% Analytical observations form part of the report prose, not chat-style asides.
+\newcommand{\note}[1]{\par\noindent #1\par}
+\DeclareRobustCommand{\raw}[1]{{\ttfamily\detokenize{#1}}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\tableheadrow}{\rowcolor{tablehead}}
+\newcommand{\ReportFig}[3][0.93]{%
+\begin{figure}[!htbp]\centering
+\includegraphics[width=#1\linewidth,height=0.40\textheight,keepaspectratio]{figures/hinh_#2.png}
+\caption{#3}\label{fig:hinh_#2}\end{figure}\FloatBarrier}
+\newcommand{\ReportFigLarge}[3][0.95]{%
+\begin{figure}[!htbp]\centering
+\includegraphics[width=#1\linewidth,height=0.53\textheight,keepaspectratio]{figures/hinh_#2.png}
+\caption{#3}\label{fig:hinh_#2}\end{figure}\FloatBarrier}
+\newcommand{\ReportTableStart}[2]{%
+\begin{table}[!htbp]\centering\caption{#1}\label{tab:#2}\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}\rowcolors{2}{white}{tablestripe}}
+\newcommand{\ReportTableStartHere}[2]{%
+\begin{table}[H]\centering\caption{#1}\label{tab:#2}\small\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{4pt}\rowcolors{2}{white}{tablestripe}}
+\newcommand{\ReportTableEnd}{\end{table}}
+\AtBeginDocument{\renewcommand{\refname}{Tài liệu tham khảo}}
+\addto\captionsvietnamese{\renewcommand{\refname}{Tài liệu tham khảo}}

@@ -1,0 +1,93 @@
+\subsection{Kiểm chứng hiệu quả lựa chọn đặc trưng}
+
+\subsubsection{Hiệu năng tổng thể và chênh lệch ghép cặp}
+
+Trọng tâm kiểm chứng là tác động của quyết định giảm từ 23 xuống 20 đặc trưng,
+không phải lựa chọn lại danh sách sau khi thấy kết quả. Bảng~\ref{tab:hieunang}
+đã trình bày Macro-F1 của cả hai bộ tại năm mốc; Hình~\ref{fig:hinh_4}
+giúp theo dõi độ lớn và xu hướng của khoảng cách.
+
+\ReportFig[0.97]{4}{Macro-F1 trung bình $\pm$ ĐLC năm fold theo mốc dự đoán của hai bộ đặc trưng.}
+
+Bộ 23 có Macro-F1 trung bình cao hơn bộ 20 ở cả năm mốc. Để định lượng khoảng cách,
+chênh lệch được tính theo cùng tuần và cùng fold: $\Delta=\text{Macro-F1}(20)-\text{Macro-F1}(23)$.
+ĐLC của $\Delta$ được tính từ năm chênh lệch ghép cặp, không lấy hiệu của hai ĐLC mô hình.
+
+\NBtable{delta}
+
+Theo Bảng~\ref{tab:delta}, mức giảm trung bình của bộ 20 nằm trong khoảng
+\DeltaLossMin--\DeltaLossMax\ Macro-F1. Mức giảm lớn nhất ở tuần 4
+(\DeltaFour), nhỏ nhất ở tuần 8 (\DeltaEight).
+Tuần 4, 16 và 24 có cả năm fold nghiêng về bộ 23; tuần 8 và 12 có hai fold nghiêng về bộ 20,
+nhưng trung bình vẫn thấp hơn. Tổng cộng, bộ 23 cao hơn ở \FoldWinsFull/25 cặp fold.
+
+\ReportFig[0.99]{5}{Chênh lệch Macro-F1 giữa hai bộ trong từng fold; hình thoi và thanh sai số biểu diễn trung bình $\pm$ ĐLC ghép cặp.}
+
+Hình~\ref{fig:hinh_5} cho thấy khoảng cách không hoàn toàn nhất quán
+ở mọi fold, đặc biệt tại tuần 8 và 12. Tuy vậy, không thể diễn giải việc một thanh ĐLC cắt 0
+là kết quả kiểm định khác biệt không có ý nghĩa. Ngược lại, việc năm fold cùng dấu cũng
+chưa đủ để khẳng định ý nghĩa thống kê, vì các phần fit có dữ liệu chồng lấp.
+
+\subsubsection{Ảnh hưởng đến Recall và từng dự đoán}
+
+\ReportFig[0.95]{6}{Chênh lệch Recall trung bình ghép cặp (bộ 20 trừ bộ 23), đơn vị điểm phần trăm.}
+
+Hình~\ref{fig:hinh_6} cho thấy giảm chiều ảnh hưởng khác nhau giữa các lớp.
+Recall Fail của bộ 20 thấp hơn ở bốn mốc; giảm nhiều nhất \FailLossTwelve\ điểm phần trăm
+tại tuần 12, tiếp đến \FailLossSixteen\ điểm tại tuần 16. Tuần 8 là ngoại lệ,
+với mức tăng \FailGainEight\ điểm phần trăm. Recall Withdrawn tăng tối đa
+\WithdrawnGainMax\ điểm phần trăm và không thay đổi tại tuần 24; mức tăng nhỏ này
+không khắc phục được Recall tuyệt đối thấp. Recall Pass giảm ở cả năm mốc,
+còn Distinction thay đổi nhỏ theo cả hai hướng.
+
+\ReportFig[0.98]{7}{Số lượt học OOF chuyển từ dự đoán đúng thành sai và chiều ngược lại khi giảm 23 xuống 20 đặc trưng.}
+
+Hai bộ dự đoán cùng nhãn cho \AgreementMin--\AgreementMax\% lượt học tùy mốc.
+Tuy phần lớn kết quả giống nhau, Hình~\ref{fig:hinh_7}
+cho thấy ở mọi tuần số dự đoán đúng chuyển thành sai đều lớn hơn số được sửa đúng.
+Ví dụ, tuần 8 có \LossEight\ lượt bộ 23 đúng nhưng bộ 20 sai,
+và \GainEight\ lượt theo chiều ngược lại, tức bộ 20 có ít hơn \NetLossEight\ dự đoán đúng gộp OOF.
+Các số đếm này giải thích mức thay đổi ở cấp lượt học, không quy đổi trực tiếp thành Macro-F1.
+Không cộng chúng qua các tuần để diễn giải thành số sinh viên độc lập.
+
+\subsubsection{Liên hệ với ba đặc trưng đã loại}
+
+Quyết định tuần 4 có cơ sở từ thông tin dư thừa và khảo sát đơn biến,
+nhưng thông tin dư thừa ở đầu vào không nhất thiết dẫn tới hai mô hình có kết quả giống hệt.
+Với \raw{avg_clicks_per_day}, giá trị gốc là phép đổi tỷ lệ của \raw{total_clicks}
+ở cùng ngày chốt; sau log1p, hai cột không còn là bản sao tuyến tính đơn giản.
+Chúng có thể tạo biểu diễn khác cho Logistic Regression.
+\raw{imd_band_missing} trùng nhóm One-Hot Unknown, nhưng giữ cột bản sao
+có thể thay đổi tác động hiệu dụng của phạt L2.
+Đối với \raw{gender}, thông tin dự đoán đơn biến thấp ở tuần 4 không loại trừ mọi
+đóng góp khi kết hợp các biến khác. Đây là những giả thuyết giải thích,
+chưa được xác lập bằng thí nghiệm tách riêng từng biến.
+
+So sánh hiện tại loại đồng thời cả ba đặc trưng, vì vậy không thể quy toàn bộ
+chênh lệch cho một biến cụ thể. Việc không dùng trực tiếp giới tính cũng không
+chứng minh mô hình công bằng hơn, do chưa đánh giá theo nhóm và vẫn có thể tồn tại biến đại diện.
+
+\subsubsection{Đánh đổi và lựa chọn theo mục tiêu sử dụng}
+
+Giảm từ 23 xuống 20 đặc trưng tương ứng giảm 13,04\% đầu vào gốc;
+sau biến đổi, số cột giảm từ 52 xuống 49, tương ứng 5,77\%.
+Lợi ích về độ gọn là xác định được, nhưng thí nghiệm chưa đo được lợi ích vận hành
+hay chi phí thu thập dữ liệu. Do đó, không suy từ giảm số cột sang kết luận
+huấn luyện nhanh hơn hoặc triển khai rẻ hơn một cách chắc chắn.
+
+\ReportTableStart{Nhận xét lựa chọn theo mốc từ kết quả mô tả hiện tại}{luachon}
+\begin{tabularx}{\linewidth}{@{}C{0.09\linewidth}p{0.24\linewidth}Y@{}}
+\toprule\tableheadrow Mốc & Phương án nghiêng về & Căn cứ và điều kiện diễn giải\\\midrule
+4 & Bộ 23 & Macro-F1 cao hơn ở cả năm fold; mức giảm trung bình của bộ 20 lớn nhất trong năm mốc.\\
+8 & Bộ 23 cho Macro-F1; có thể cân nhắc bộ 20 để giảm đầu vào & Khoảng cách Macro-F1 trung bình nhỏ nhất; Recall hai lớp nguy cơ nhỉnh hơn rất nhẹ ở bộ 20, nhưng không chứng minh tương đương.\\
+12 & Bộ 23 nếu ưu tiên Fail & Macro-F1 trung bình cao hơn; bộ 20 giảm Recall Fail nhiều nhất trong năm mốc.\\
+16 & Bộ 23 & Cả năm fold có Macro-F1 cao hơn và Recall Fail cũng cao hơn.\\
+24 & Bộ 23 cho hiệu năng tổng thể & Macro-F1 cao hơn ở cả năm fold; cả hai bộ đều chưa nhận diện đúng Withdrawn.\\\bottomrule
+\end{tabularx}\ReportTableEnd
+
+Bảng~\ref{tab:luachon} là diễn giải có điều kiện, không phải quy tắc lựa chọn theo thời điểm
+đã được xác nhận. Nếu cần dùng thống nhất một bộ và tiêu chí chính là Macro-F1,
+\textbf{bộ 23 được ưu tiên trong phạm vi thí nghiệm hiện tại}.
+Bộ 20 là phương án đơn giản hóa có mức giảm hiệu năng nhỏ nhưng đo được;
+chưa có ngưỡng suy giảm chấp nhận được định trước hoặc kiểm định tương đương
+để kết luận việc giảm chiều duy trì hiệu năng tương đương thống kê.

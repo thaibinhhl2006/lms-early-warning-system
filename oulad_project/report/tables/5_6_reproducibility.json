@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "restart_run_all_passes": 3,
+  "execution_directories": [
+    "workspace parent",
+    "oulad_project"
+  ],
+  "byte_identical_tables": {
+    "5_3_3_oof_predictions.csv": true,
+    "5_4_1_logistic_metrics_summary.csv": true,
+    "5_5_2_feature_set_delta.csv": true,
+    "5_4_3_confusion_counts.csv": true,
+    "5_4_2_dummy_folds.csv": true
+  },
+  "preexisting_files_unchanged": 195,
+  "intentional_change": "oulad_project/requirements.txt",
+  "test_used_for_training_or_evaluation": false,
+  "comparison_visuals_run_all_passed": true,
+  "latest_inline_figures": 7,
+  "metrics_unchanged_after_visuals": {
+    "5_3_3_oof_predictions.csv": true,
+    "5_4_1_logistic_metrics_summary.csv": true,
+    "5_5_2_feature_set_delta.csv": true
+  }
+}

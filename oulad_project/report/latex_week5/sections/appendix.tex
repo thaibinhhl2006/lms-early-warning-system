@@ -1,0 +1,31 @@
+\section{Chênh lệch Macro-F1 theo từng fold}
+
+\NBtable{fold_delta}
+
+Bảng~\ref{tab:fold-delta} trình bày chênh lệch ghép cặp của 25 lượt thẩm định;
+giá trị âm nghiêng về bộ 23. Số thứ tự fold là phân công sinh viên gốc,
+không đại diện các mẫu độc lập hoàn toàn vì phần fit giữa các lượt có chồng lấp.
+
+\section{Nguồn kết quả và điều kiện tái lập}
+
+Các thành phần phục vụ đối chiếu được tổng hợp trong Bảng~\ref{tab:nguon}.
+
+\ReportTableStart{Các thành phần phục vụ đối chiếu và tái lập}{nguon}
+\begin{tabularx}{\linewidth}{@{}p{0.26\linewidth}Y@{}}
+\toprule\tableheadrow Thành phần & Nguồn hoặc điều kiện\\\midrule
+Notebook thí nghiệm & \raw{logistic_regression.ipynb}; module \raw{src/logistic_experiment.py}.\\
+So sánh hai bộ & \raw{src/feature_comparison_report.py}; bảng/hình \raw{5_5_*}.\\
+Bảng số liệu báo cáo & Thư mục \raw{data/} trong bộ nguồn LaTeX chứa bản sao các bảng tổng hợp và kết quả fold, không chứa bản ghi sinh viên hoặc dữ liệu Test.\\
+Thống kê hiệu năng & \raw{5_4_1_logistic_metrics_summary.csv}; chỉ số là trung bình và ĐLC mẫu của năm fold.\\
+Đối chứng & \raw{5_4_2_dummy_summary.csv}; kiểm tra khớp bản tuần 4 ở \raw{5_4_2_old_baseline_audit.csv}.\\
+OOF và nhầm lẫn & Số đếm gốc trong \raw{5_4_3_confusion_counts.csv}; thay đổi dự đoán trong \raw{5_5_2_oof_decision_changes.csv}.\\
+Cấu hình và kiểm tra & \raw{5_3_1_experiment_manifest.json}, \raw{5_6_validation.json}; nguồn hình giữ nguyên file xuất từ notebook.\\
+Môi trường thực nghiệm & Python 3.11.16; scikit-learn 1.9.1; pandas 3.1.0; numpy 2.4.6; một luồng BLAS khi fit.\\\bottomrule
+\end{tabularx}\ReportTableEnd
+
+Kết quả đã được kiểm tra từ \CheckedOOFRows\ dòng dự đoán OOF cho cả hai bộ
+và năm mốc; đây không phải số sinh viên độc lập.
+Các tệp của tuần 3--4 và dữ liệu thí nghiệm được giữ nguyên khi lập báo cáo.
+Nguồn form là ZIP LaTeX tuần 4 do người thực hiện cung cấp, đã đối chiếu
+với PDF tuần 4 gồm 18 trang; không sử dụng bộ LaTeX tuần 3 làm mẫu thay thế.
+Các mã băm nguồn và đối chiếu định dạng được lưu trong \raw{source_manifest.json}.

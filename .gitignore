@@ -122,3 +122,5 @@ ray_results/
 # No blanket exclusion for data/preprocessed/: currently only .gitkeep exists.
 # Review future datasets for size and student privacy before choosing to track them.
 # report/tables/*.csv and report/figures/*.png remain eligible for Git.
+
+/oulad_project/latex/

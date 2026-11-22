@@ -1,0 +1,45 @@
+\section{Kết luận tiến độ và định hướng tuần tiếp theo}
+
+\subsection{Kết quả đạt được}
+
+Tuần 5 đã hoàn thành mô hình học máy cơ sở đầu tiên với 10 cấu hình và 50 lượt
+huấn luyện Logistic Regression trên năm mốc, đồng thời lưu dự đoán ngoài fold
+để phân tích theo lớp. \textbf{Câu hỏi về đối chứng:} cả hai bộ đặc trưng đều cải thiện
+Macro-F1 so với cả hai DummyClassifier tại mọi mốc; chênh lệch nhỏ nhất so với
+\raw{stratified} là \GainSTMin. Tuy nhiên, Recall Withdrawn bằng 0\% ở tuần 24
+cho thấy mô hình chưa đáp ứng đầy đủ mục tiêu cảnh báo sớm rút học.
+
+\textbf{Câu hỏi về 20 thay vì 23 đặc trưng:} dữ liệu hiện tại không cho thấy bộ 20
+tốt hơn về Macro-F1. Bộ 23 cao hơn ở năm mốc và \FoldWinsFull/25 cặp fold;
+bộ 20 đánh đổi mức giảm trung bình \DeltaLossMin--\DeltaLossMax\ Macro-F1
+để có đầu vào gọn hơn. Kết quả là bằng chứng bước đầu cho việc cân nhắc đánh đổi,
+không phải xác nhận ưu thế hoặc tương đương thống kê của bộ 20.
+
+\subsection{Giới hạn và phạm vi suy luận}
+
+Bộ 20 đã được sàng lọc với thông tin nhãn trên toàn Train ở tuần 4,
+bao gồm các quan sát hiện được dùng làm thẩm định. Vì vậy, so sánh hai danh sách cố định
+trên các fold này chưa độc lập hoàn toàn với quá trình lựa chọn đặc trưng.
+Mọi tham số điền thiếu và chuẩn hóa trong quá trình CV vẫn chỉ được học từ phần fit;
+điều đó kiểm soát rò rỉ ở bước biến đổi, nhưng không xóa được thiên lệch từ lựa chọn trước đó.
+
+Thí nghiệm mới gồm một cấu hình Logistic Regression, chưa có kiểm định ý nghĩa hoặc tương đương,
+chưa đánh giá công bằng theo nhóm và chưa đánh giá Test. ĐLC giữa fold không phải khoảng tin cậy;
+số lượt học đủ điều kiện thay đổi theo tuần, nên không suy ra tác động thời gian thuần túy
+từ xu hướng điểm. Các nhận xét lựa chọn theo mốc ở Bảng~\ref{tab:luachon}
+cần được kiểm chứng thêm trước khi dùng làm quy tắc vận hành.
+
+\subsection{Kế hoạch nghiên cứu tuần tiếp theo}
+
+\ReportTableStartHere{Định hướng công việc tuần 6}{kehoach}
+\begin{tabularx}{\linewidth}{@{}C{0.07\linewidth}p{0.31\linewidth}Y@{}}
+\toprule\tableheadrow STT & Hạng mục dự kiến & Mục tiêu kiểm chứng\\\midrule
+1 & Thực nghiệm Random Forest & So sánh mô hình phi tuyến với Logistic Regression và hai bộ đặc trưng trên cùng dữ liệu/fold.\\
+2 & Khảo sát trọng số lớp có kiểm soát & Đánh giá đánh đổi Precision/Recall của Fail và Withdrawn; không kết luận từ Macro-F1 đơn lẻ.\\
+3 & Kiểm chứng lựa chọn đặc trưng & Xây dựng quy trình lựa chọn nằm trong phần fit hoặc thiết kế đánh giá độc lập hơn; cân nhắc khảo sát tách riêng ba biến nếu tiến độ cho phép.\\
+4 & Hoàn thiện tiêu chí lựa chọn & Xác định trước mức suy giảm có thể chấp nhận, yêu cầu phát hiện nguy cơ và phạm vi đánh giá theo nhóm; tiếp tục giữ Test cho lần đánh giá cuối cùng.\\\bottomrule
+\end{tabularx}\ReportTableEnd
+
+Các hạng mục ở Bảng~\ref{tab:kehoach} là kế hoạch tiếp theo, chưa phải kết quả đã thực hiện.
+Ưu tiên là làm rõ khả năng nhận diện lớp nguy cơ và kiểm chứng độ bền của kết luận lựa chọn đặc trưng,
+trước khi mở rộng tối ưu siêu tham số hoặc đánh giá cuối cùng trên Test.

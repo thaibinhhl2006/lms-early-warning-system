@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checked_logistic_folds": 50,
+  "checked_oof_rows": 205260,
+  "feature_comparison_tables_verified": true,
+  "checked_confusion_matrices": 10,
+  "inline_figures": 7,
+  "existing_files_unchanged": 356,
+  "test_csv_parsed": false,
+  "method": "Metrics recomputed from OOF count matrices without sklearn.metrics"
+}

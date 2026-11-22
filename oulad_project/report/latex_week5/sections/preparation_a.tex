@@ -1,0 +1,112 @@
+\subsection{Thiết lập thực nghiệm}
+
+Đơn vị dự đoán là lượt học; đơn vị phân nhóm vẫn là \raw{id_student}.
+Năm mốc dự báo tuần 4, 8, 12, 16 và 24 sử dụng nguyên phân công Train/Test
+và năm fold đã lưu ở tuần 4. Trong mỗi lượt kiểm định chéo, mô hình học từ bốn fold
+và dự đoán fold còn lại; mọi lượt học của một sinh viên luôn đi cùng nhóm.
+Bộ 23 và bộ 20 được trích từ cùng một bảng Train ở mỗi mốc,
+giữ nguyên thứ tự dòng, nhãn và fold. Các trường định danh, mốc dự báo, fold
+và nhãn không thuộc đầu vào mô hình.
+
+\ReportTableStart{Cấu hình và điều kiện thực nghiệm cố định}{cauhinh}
+\begin{tabularx}{\linewidth}{@{}p{0.28\linewidth}Y@{}}
+\toprule\tableheadrow Thành phần & Thiết lập thực tế\\\midrule
+Mô hình & Logistic Regression đa lớp; phạt L2 mặc định, $C=1,0$, solver \raw{lbfgs}, \raw{max_iter=2000}, \raw{class_weight=None}.\\
+Hai bộ đầu vào & 23 đặc trưng gốc và 20 đặc trưng đã chọn; bộ 20 loại \raw{avg_clicks_per_day}, \raw{imd_band_missing}, \raw{gender}.\\
+Bổ sung so với tuần 4 & StandardScaler cho biến số sau điền thiếu/log1p; giữ nguyên One-Hot và cờ nhị phân. Trung vị và tham số chuẩn hóa chỉ học trên phần fit của từng fold.\\
+Kiểm định chéo & Năm fold theo sinh viên đã lưu; seed phân công 42. Tham số \raw{random_state=42} không ảnh hưởng tối ưu của \raw{lbfgs}.\\
+Chỉ số & Macro-F1 là chỉ số chính; bổ sung Balanced Accuracy, Accuracy và Precision/Recall/F1 từng lớp. Thống kê trung bình và ĐLC mẫu qua năm fold.\\
+Đối chứng & \raw{most_frequent} và \raw{stratified}, chạy lại cùng dữ liệu/fold; chiến lược ngẫu nhiên dùng seed 42.\\
+Giới hạn phạm vi & Không resampling, không tìm kiếm siêu tham số, không đánh giá Test.\\\bottomrule
+\end{tabularx}\ReportTableEnd
+
+Điểm bổ sung về tiền xử lý là StandardScaler; các quy tắc One-Hot, điền trung vị
+kèm cờ thiếu và log1p được kế thừa từ tuần 4. Toàn bộ chuỗi biến đổi nằm trong pipeline
+và được khớp lại trong từng phần fit. Trong các fold đã kiểm tra, hai bộ tạo lần lượt
+52 và 49 cột sau biến đổi. Cấu hình cố định ở Bảng~\ref{tab:cauhinh} là cấu hình
+cơ sở, chưa phải cấu hình tối ưu được lựa chọn bằng thực nghiệm~\cite{sklearn}.
+
+\subsection{Kết quả huấn luyện Logistic Regression}
+
+Chạy thử tại tuần 8 hoàn tất 10 lượt huấn luyện trước khi mở rộng sang bốn mốc còn lại;
+kết quả tuần 8 được tái sử dụng trong tổng hợp. Toàn bộ 50 lượt huấn luyện hội tụ,
+không ghi nhận cảnh báo trong lúc fit. Số vòng lặp thực tế nằm trong khoảng
+\IterMin--\IterMax, thấp hơn giới hạn 2000. Kiểm tra sau biến đổi không ghi nhận
+giá trị thiếu hoặc vô cực, và không có sinh viên giao thoa giữa phần fit và thẩm định.
+
+\NBtable{performance}
+
+Bảng~\ref{tab:hieunang} cho thấy Macro-F1 của bộ 23 tăng từ \FStartFull\ tại tuần 4
+lên \FEndFull\ tại tuần 24; bộ 20 tăng từ \FStartReduced\ lên \FEndReduced.
+Balanced Accuracy tương ứng của bộ 23 tăng từ \BAStartFull\ lên \BAEndFull,
+trong khi Accuracy tăng từ \AccStartFull\% lên \AccEndFull\%.
+ĐLC Macro-F1 của các cấu hình nằm trong khoảng \FStdMin--\FStdMax;
+đây là mức phân tán giữa năm fold, không phải sai số chuẩn hoặc khoảng tin cậy.
+Số lượt học đủ điều kiện giảm từ \PopulationStart\ xuống \PopulationEnd\ theo mốc;
+vì vậy, xu hướng tăng điểm không thể được quy riêng cho việc kéo dài cửa sổ quan sát.
+
+\subsubsection{Đối chiếu với hai chiến lược DummyClassifier}
+
+Hai đối chứng được đánh giá riêng biệt, không gộp thành một mức tham chiếu.
+Các chỉ số và kích thước phần fit/thẩm định của 50 dòng kết quả đối chứng chạy lại
+khớp bảng tuần 4 trong dung sai $10^{-12}$.
+Hình~\ref{fig:hinh_1} đối chiếu cả bốn phương án trên cùng điều kiện.
+
+\suppressfloats[t]
+\ReportFig[0.98]{1}{Macro-F1 trung bình $\pm$ ĐLC năm fold của Logistic Regression và hai đối chứng trên Train.}
+
+Macro-F1 của \raw{most_frequent} nằm trong khoảng \DummyMFMin--\DummyMFMax,
+còn \raw{stratified} đạt \DummySTMin--\DummySTMax.
+Cả hai bộ Logistic Regression đều cao hơn cả hai đối chứng ở cả năm mốc:
+mức tăng Macro-F1 quan sát được là \GainMFMin--\GainMFMax\ so với
+\raw{most_frequent} và \GainSTMin--\GainSTMax\ so với \raw{stratified}.
+Riêng tuần 8, bộ 23 đạt \FWeekEightFull\ so với \DummyWeekEightST\ của
+\raw{stratified}, chênh \GainEightFullST; bộ 20 chênh \GainEightReducedST.
+Các chênh lệch này tính trên thang điểm Macro-F1, không phải phần trăm số dự đoán đúng tăng thêm.
+
+Mức cải thiện tổng hợp cho thấy mô hình khai thác được thông tin từ đặc trưng,
+nhưng không bảo đảm cải thiện ở mọi lớp. Tại tuần 8, Recall Withdrawn của
+\raw{stratified} là \DummyRecallWithdrawnEight\%, cao hơn
+\RecallWithdrawnEightFull\% của bộ 23, trong khi Precision của lớp này chỉ
+\DummyPrecisionWithdrawnEight\% so với \PrecisionWithdrawnEightFull\% của Logistic Regression.
+F1 riêng lớp Withdrawn lần lượt là \DummyFOneWithdrawnEight\ và \FOneWithdrawnEightFull.
+Do đó, kết luận vượt đối chứng cần gắn với chỉ số cụ thể, thay vì diễn giải thành
+khả năng cảnh báo tốt hơn ở tất cả các nhóm.
+
+\subsection{Phân tích hiệu quả dự đoán theo lớp}
+
+\NBtable{recall}
+
+Theo Bảng~\ref{tab:recall}, Recall Pass của bộ 23 tăng từ \RecallPassStartFull\%
+lên \RecallPassEndFull\%, và Recall Fail tăng từ \RecallFailStartFull\% lên
+\RecallFailEndFull\%. Ngược lại, Recall Withdrawn giảm từ \RecallWithdrawnStartFull\%
+xuống 0\%; bộ 20 cũng đạt 0\% ở tuần 24. Recall Distinction của hai bộ vẫn thấp,
+chỉ nằm trong khoảng \RecallDistMin--\RecallDistMax\% qua các mốc.
+Sự tăng Macro-F1 ở mốc muộn hơn vì vậy không đồng nghĩa mọi lớp đều được nhận diện tốt hơn.
+
+\ReportFig[0.96]{2}{Recall trung bình $\pm$ ĐLC từng lớp tại tuần 8; hai bộ dùng cùng phân công fold.}
+
+Tuần 8 được chọn làm mốc phân tích chi tiết từ giai đoạn chạy thử.
+Hình~\ref{fig:hinh_2} cho thấy Recall Fail của bộ 23/20 lần lượt là
+\RecallFailEightFull\%/\RecallFailEightReduced\%, trong khi Recall Withdrawn chỉ
+\RecallWithdrawnEightFull\%/\RecallWithdrawnEightReduced\%.
+Khoảng cách giữa hai bộ nhỏ hơn nhiều so với mức bỏ sót của cả hai mô hình:
+tại mốc này, xấp xỉ một nửa số lượt học Fail và phần lớn Withdrawn chưa được phát hiện đúng.
+
+\ReportFig[1.00]{3}{Hai ma trận nhầm lẫn OOF tại tuần 8, chuẩn hóa theo hàng, cùng thứ tự nhãn và thang màu 0--1.}
+
+Các ma trận ở Hình~\ref{fig:hinh_3} được tạo từ dự đoán ngoài fold
+(OOF): mỗi lượt học chỉ được dự đoán khi nằm trong phần thẩm định của lượt chạy tương ứng.
+Với bộ 23, trong các lượt học thực sự Withdrawn tại tuần 8,
+\CMWithdrawnToPass\% bị dự đoán thành Pass và \CMWithdrawnToFail\% thành Fail;
+chỉ \CMWithdrawnCorrect\% được nhận diện đúng.
+Trong lớp Fail, \CMFailToPass\% bị nhầm thành Pass, so với \CMFailCorrect\%
+được dự đoán đúng. Distinction bị nhầm thành Pass ở \CMDistToPass\% lượt học.
+Đây là các dạng nhầm lẫn ảnh hưởng trực tiếp tới độ bao phủ của cảnh báo sớm.
+
+Tỷ lệ đường chéo trong ma trận gộp OOF có trọng số theo số quan sát,
+có thể khác nhẹ Recall trung bình không trọng số giữa năm fold trong bảng.
+Ở tuần 24, cả hai bộ nhận diện đúng 0 trong \WithdrawnCountEnd\ lượt học Withdrawn
+trên Train. Điều này cho thấy tăng Accuracy và Macro-F1 chưa đủ đáp ứng mục tiêu phát hiện rút học;
+nguyên nhân liên quan mất cân bằng hoặc giới hạn biểu diễn của mô hình mới là các giả thuyết
+cần được kiểm tra, chưa phải kết luận nhân quả từ thí nghiệm hiện tại.

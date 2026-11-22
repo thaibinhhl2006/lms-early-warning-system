@@ -1,0 +1,37 @@
+% !TeX program = pdflatex
+% Overleaf: Main document = main.tex; Compiler = pdfLaTeX
+\documentclass[11pt,a4paper,oneside]{article}
+\input{preamble}
+\input{tables/numbers}
+\begin{document}
+\input{sections/cover}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{sections/progress}
+\input{sections/preparation}
+\input{sections/conclusion}
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\begin{thebibliography}{9}
+\bibitem{oulad} Kuzilek, J., Hlosta, M., \& Zdrahal, Z. (2017).
+\emph{Open University Learning Analytics dataset}. Scientific Data, 4, 170171.
+\url{https://doi.org/10.1038/sdata.2017.171}.
+\bibitem{sklearn} scikit-learn developers. \emph{LogisticRegression; DummyClassifier;
+StandardScaler}. Tài liệu chính thức, truy cập ngày 14/11/2026.
+\url{https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression};
+\url{https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html};
+\url{https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html}.
+\bibitem{weekfour} Nguyễn Thái Bình (2026). \emph{Báo cáo tiến độ tuần 4:
+Chuẩn bị dữ liệu cho mô hình hóa}. Ngày 08/11/2026, tài liệu nội bộ của đề tài.
+\bibitem{experiment} Nguyễn Thái Bình (2026). \emph{Thực nghiệm Logistic Regression tuần 5}.
+Notebook \raw{logistic_regression.ipynb}; bảng và hình kết quả tiền tố \raw{5_},
+đối chiếu ngày 14/11/2026. Các bảng nguồn tổng hợp được đóng kèm bộ mã báo cáo.
+\end{thebibliography}
+\clearpage
+\appendix
+\titleformat{\section}{\Large\bfseries\color{ink}}{Phụ lục~\thesection.}{0.65em}{}
+\input{sections/appendix}
+\end{document}
