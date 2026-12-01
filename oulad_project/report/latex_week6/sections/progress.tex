@@ -1,0 +1,26 @@
+\section{Tổng quan công việc tuần 6}
+
+Tuần 6 tập trung đánh giá Random Forest (RF), so sánh với Logistic Regression (LR)
+và kiểm chứng hai bộ 23 và 20 đặc trưng trên dữ liệu học tập trực tuyến OULAD~\cite{oulad}.
+Bài toán dự đoán bốn kết quả: đạt (Pass), rút học (Withdrawn), không đạt (Fail)
+và xuất sắc (Distinction). Mục tiêu chính là cải thiện chất lượng phân loại,
+đồng thời đánh giá khả năng phát hiện sớm sinh viên có nguy cơ không đạt hoặc rút học.
+
+Bảng~\ref{tab:congviec} tổng hợp các nội dung đã hoàn thành.
+Mỗi quan sát là một lượt học của sinh viên trong một học phần và đợt mở lớp.
+Dữ liệu được đánh giá tại các mốc tuần 4, 8, 12, 16 và 24.
+
+\ReportTableStart{Nội dung nghiên cứu đã hoàn thành trong tuần 6}{congviec}
+\begin{tabularx}{\linewidth}{@{}C{0.07\linewidth}p{0.29\linewidth}Y@{}}
+\toprule\tableheadrow STT & Nội dung & Kết quả thực hiện\\\midrule
+1 & Xác minh dữ liệu & Bảo đảm hai bộ đặc trưng có cùng lượt học và nhãn kết quả.\\
+2 & Huấn luyện RF & Hoàn thành \Result{n-fits} lần huấn luyện cho hai bộ, năm mốc và năm phần kiểm định.\\
+3 & So sánh mô hình & Đối chiếu RF và LR trên cùng dữ liệu và phương án đánh giá.\\
+4 & Kiểm chứng đặc trưng & Đánh giá ảnh hưởng của giảm 23 xuống 20 đặc trưng.\\
+5 & Phân tích sai số & Xác định mức bỏ sót và các nhầm lẫn của nhóm sinh viên nguy cơ.\\
+\bottomrule
+\end{tabularx}\ReportTableEnd
+
+Kết quả LR và các mô hình đối chứng đơn giản được kế thừa từ tuần 5.
+Toàn bộ đánh giá thực hiện bằng kiểm định chéo trên tập huấn luyện;
+tập kiểm tra độc lập được giữ lại cho giai đoạn đánh giá cuối cùng.

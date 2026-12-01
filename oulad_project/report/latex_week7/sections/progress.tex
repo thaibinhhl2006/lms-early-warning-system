@@ -1,0 +1,40 @@
+\section{Tổng quan công việc tuần 7}
+
+Tuần 7 tập trung xây dựng bài toán phân loại nhị phân nguy cơ học tập trên
+dữ liệu OULAD~\cite{oulad}. Mục tiêu là nhận diện nhóm sinh viên có kết quả
+không đạt hoặc rút học, làm cơ sở cho việc xem xét hỗ trợ sớm.
+Hai thuật toán được thực nghiệm là XGBoost~\cite{xgboost} và
+LightGBM~\cite{lightgbm}, sử dụng cùng bộ 23 đặc trưng và quy trình kiểm định
+chéo theo sinh viên đã thiết lập.
+
+Ở tuần 5--6, Logistic Regression (LR) và Random Forest (RF) dự đoán bốn lớp
+Pass, Distinction, Fail và Withdrawn. Khả năng tách riêng lớp Withdrawn còn
+hạn chế: với bộ 23 đặc trưng ở tuần 4, Recall Withdrawn của LR và RF lần lượt
+là \Result{legacy-lr-withdrawn-pct}\% và \Result{legacy-rf-withdrawn-pct}\%.
+Đến tuần 24, Recall lớp này bằng 0 với cả hai mô hình.
+Kết quả đó cho thấy cần đánh giá trực tiếp nhóm cần hỗ trợ, thay vì chỉ xem
+điểm tổng hợp của bốn lớp.
+
+Theo định hướng nghiên cứu mới, Fail và Withdrawn được gộp thành Risk;
+Pass và Distinction thành Non-risk. Việc chuyển nhãn làm rõ mục tiêu phát hiện
+nguy cơ, nhưng đồng thời không còn phân biệt nguyên nhân thuộc hai lớp Risk.
+Hai mô hình tuần này được huấn luyện trực tiếp với nhãn nhị phân, không gộp
+dự đoán của LR/RF cũ. Vì số lớp và nhiệm vụ khác nhau, không dùng chênh lệch
+Macro-F1 giữa hai giai đoạn để khẳng định hiệu năng đã cải thiện.
+
+\ReportTableStart{Các nội dung đã hoàn thành trong tuần 7}{congviec}
+\begin{tabularx}{\linewidth}{@{}C{0.06\linewidth}p{0.30\linewidth}Y@{}}
+\toprule\tableheadrow STT & Nội dung & Kết quả thực hiện\\\midrule
+1 & Xác minh dữ liệu & Kiểm tra 23 đặc trưng, nhãn nhị phân, khóa lượt học và fold theo sinh viên.\\
+2 & Huấn luyện hai mô hình & Hoàn thành \Result{n-fits} lượt fit: hai thuật toán, năm mốc, năm fold.\\
+3 & Đánh giá và đối chiếu & Lưu chỉ số từng fold, trung bình và ĐLC; so sánh ghép cặp cùng fold.\\
+4 & Phân tích sai số & Đối chiếu \Result{n-oof} dự đoán OOF, đặc biệt FN và FP ở các mốc sớm.\\
+5 & Kiểm tra tái lập & Notebook chạy toàn bộ với kernel sạch; chỉ số được tính lại độc lập từ dự đoán đã lưu.\\
+\bottomrule
+\end{tabularx}\ReportTableEnd\FloatBarrier
+
+Bảng~\ref{tab:congviec} phản ánh phạm vi công việc đã thực hiện.
+Toàn bộ kết quả dựa trên tập huấn luyện (Train); tập kiểm tra (Test) độc lập
+chưa được sử dụng. Không tối ưu siêu tham số, không cân bằng lại lớp và
+không lựa chọn ngưỡng từ kết quả Test. Báo cáo này phân tích kết quả thực nghiệm
+đã lưu, không huấn luyện lại mô hình để thay đổi số liệu.

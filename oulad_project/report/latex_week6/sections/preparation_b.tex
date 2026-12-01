@@ -1,0 +1,62 @@
+\subsection{Phân tích khả năng dự đoán từng lớp}
+
+\ReportFigLarge[0.99]{2}{Recall của nhóm không đạt (Fail) và rút học (Withdrawn) qua năm mốc. Hai mô hình và hai bộ đặc trưng dùng cùng thang đo 0--1.}
+
+Hình~\ref{fig:hinh_2} cho thấy \textbf{Recall Fail của RF thấp hơn LR ở cả 10 trường hợp}.
+Tại tuần 8 bộ 20, Recall giảm từ \Result{lr-20-8-recall_Fail_mean-pct}\% xuống
+\Result{rf-20-8-recall_Fail_mean-pct}\%, trong khi Precision tăng từ
+\Result{lr-20-8-precision_Fail_mean-pct}\% lên
+\Result{rf-20-8-precision_Fail_mean-pct}\%.
+Đây là đánh đổi giữa tỷ lệ đúng của cảnh báo và mức bao phủ sinh viên thực sự không đạt.
+
+Khả năng nhận diện Withdrawn chỉ cải thiện ở một số mốc. Tại tuần 4 bộ 23,
+Recall tăng từ \Result{lr-23-4-recall_Withdrawn_mean-pct}\% lên
+\Result{rf-23-4-recall_Withdrawn_mean-pct}\%, đồng thời Precision tăng từ
+\Result{lr-23-4-precision_Withdrawn_mean-pct}\% lên
+\Result{rf-23-4-precision_Withdrawn_mean-pct}\%.
+Ngược lại, tuần 8 bộ 20 giảm cả hai chỉ số (Bảng~\ref{tab:theolop}).
+\textbf{Ở tuần 24, Recall Withdrawn bằng 0 với cả hai mô hình và hai bộ},
+mặc dù mẫu đánh giá còn \Result{population-24-support_Withdrawn} lượt rút học.
+
+\NBtable{per_class}
+
+Với bộ 20 ở tuần 8, Recall Pass tăng từ \Result{lr-20-8-recall_Pass_mean-pct}\% lên
+\Result{rf-20-8-recall_Pass_mean-pct}\%; Recall Distinction tăng từ
+\Result{lr-20-8-recall_Distinction_mean-pct}\% lên
+\Result{rf-20-8-recall_Distinction_mean-pct}\% nhưng vẫn thấp.
+Sự thay đổi khác nhau giữa các lớp cho thấy cần đánh giá trực tiếp khả năng
+phát hiện nguy cơ thay vì chỉ dựa vào Macro-F1.
+
+\ReportFig[0.99]{3}{Ma trận nhầm lẫn tại tuần 8, bộ 20, gộp dự đoán trên năm phần thẩm định. Mỗi ô ghi tỷ lệ theo lớp thực tế và số lượt học; thang màu chung 0--1.}
+
+Hình~\ref{fig:hinh_3} cho thấy RF nhận diện đúng
+\Result{cm-rf-20-8-Withdrawn-Withdrawn} trong
+\Result{cm-rf-20-8-Withdrawn-total} lượt Withdrawn, so với
+\Result{cm-lr-20-8-Withdrawn-Withdrawn} của LR.
+RF nhầm \Result{cm-rf-20-8-Withdrawn-Pass-pct}\% Withdrawn và
+\Result{cm-rf-20-8-Fail-Pass-pct}\% Fail sang Pass; tỷ lệ tương ứng của Distinction
+là \Result{cm-rf-20-8-Distinction-Pass-pct}\%.
+Việc phân loại sinh viên nguy cơ vào nhóm đạt có thể làm bỏ sót đối tượng cần hỗ trợ.
+Tỷ lệ gộp trong hình có thể khác nhẹ Recall trung bình của từng lần kiểm định.
+
+\subsection{Kiểm chứng hiệu quả lựa chọn 23 và 20 đặc trưng}
+
+\NBtable{feature_delta}
+
+Với chênh lệch tính bằng kết quả bộ 20 trừ bộ 23, Bảng~\ref{tab:dactrung} cho thấy
+RF bộ 20 đạt Macro-F1 cao hơn tại tuần 8, 12, 16 và 24.
+Chênh lệch tại tuần 4 là \Result{feature-rf-4-delta_f1_macro_mean}, còn tuần 12 là
+\Result{feature-rf-12-delta_f1_macro_mean}.
+Trong khi đó, LR bộ 20 thấp hơn ở cả năm mốc.
+\textbf{Kết luận lựa chọn đặc trưng vì vậy phụ thuộc thuật toán.}
+
+\ReportFig[0.99]{4}{Chênh lệch Macro-F1 giữa bộ 20 và bộ 23. Đường mảnh biểu diễn từng lần kiểm định RF; hai đường chính là trung bình $\pm$ ĐLC của chênh lệch ghép cặp.}
+
+Theo Hình~\ref{fig:hinh_4}, RF bộ 20 cao hơn ở 4/5 lần kiểm định tại tuần 8 và 12,
+3/5 lần tại tuần 16 và 24, nhưng chỉ 1/5 lần tại tuần 4.
+Lợi thế trung bình chưa nhất quán trên mọi phần thẩm định.
+Tại tuần 8, bộ 20 tăng Recall Withdrawn
+\Result{feature-rf-8-delta_recall_Withdrawn_mean-pp} điểm phần trăm nhưng giảm Recall Fail
+\Result{feature-rf-8-delta_recall_Fail_mean-abs-pp} điểm phần trăm.
+Bộ 20 là phương án có thể tiếp tục khảo sát với RF, chưa đủ căn cứ khẳng định
+ưu thế cho mọi mốc hoặc mọi mục tiêu cảnh báo.

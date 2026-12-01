@@ -1,0 +1,56 @@
+\clearpage
+\section{Kết luận và định hướng hoàn thiện}
+
+\subsection{Kết quả đạt được}
+
+Đã hoàn thành \Result{n-fits} lượt huấn luyện XGBoost và LightGBM cho bài toán
+Risk/Non-risk, dùng 23 đặc trưng, năm mốc và năm fold theo sinh viên giữ nguyên.
+Nhãn, xác suất lớp Risk, tính đầy đủ OOF và các chỉ số đã được đối chiếu;
+toàn bộ kết quả trong báo cáo lấy từ thực nghiệm đã lưu.
+
+Hai mô hình có hiệu năng gần nhau. LightGBM cao hơn về F1 Risk ở ba mốc và
+Recall Risk ở bốn mốc đầu; XGBoost cao hơn về Precision ở cả năm mốc.
+Tại tuần 8, F1 Risk của LightGBM là \Result{lgb-8-f1_risk-mean},
+Recall Risk là \Result{lgb-8-recall_risk-mean}, đi kèm Precision Risk
+\Result{lgb-8-precision_risk-mean}. OOF gộp cho thấy giảm ròng
+\Result{net-tp-8} ca bỏ sót nhưng tăng \Result{net-fp-8} cảnh báo nhầm so với
+XGBoost. Đây là đánh đổi có thể định lượng, không phải ưu thế toàn diện.
+
+\textbf{Đề xuất tiếp tục đánh giá LightGBM cho cảnh báo ở tuần 8 nếu ưu tiên
+Recall Risk}, đồng thời giữ XGBoost để đối chiếu khi chốt tiêu chí cảnh báo
+và nguồn lực hỗ trợ. Ở tuần 4, lợi thế F1 Risk của LightGBM quá nhỏ và không
+nhất quán giữa các fold để đưa ra ưu tiên rõ ràng.
+Chưa có căn cứ tuyên bố đã chọn được mô hình cuối cùng tối ưu.
+
+\subsection{Hạn chế}
+
+Kết quả mới dựa trên Train CV, chưa đánh giá Test độc lập; các fold có phần
+fit chồng lấp và chênh lệch giữa hai thuật toán chưa được kiểm định ý nghĩa
+thống kê. Cấu hình cơ sở, bộ 23 đặc trưng và ngưỡng 0,5 chưa được chứng minh
+tối ưu; chưa dò siêu tham số, hiệu chỉnh xác suất hay khảo sát nhiều ngưỡng.
+Tỷ lệ bỏ sót Risk tại tuần 8 vẫn khoảng 44\%, là hạn chế trực tiếp của khả
+năng cảnh báo hiện tại.
+
+Đoàn hệ và tỷ lệ Risk thay đổi theo mốc, nên chưa thể tách tác động của
+thời gian quan sát khỏi thay đổi thành phần mẫu. Ánh xạ hai nhãn Risk làm
+mất khả năng phân biệt riêng Fail và Withdrawn; chưa đánh giá xem các nhóm
+con được phát hiện đồng đều hay không. Chưa có so sánh trực tiếp với LR/RF
+được huấn luyện lại cho nhãn nhị phân và cũng chưa đo hiệu quả can thiệp
+trên hệ thống thực tế. Các giả định về thời điểm sẵn có của thông tin nền
+và lịch học vẫn kế thừa từ giai đoạn xây dựng đặc trưng.
+
+\subsection{Công việc tiếp theo}
+
+Các bước còn lại được sắp xếp ở Bảng~\ref{tab:kehoach}. Mọi lựa chọn mô hình,
+ngưỡng và tiêu chí cần được cố định trước khi đánh giá Test độc lập.
+
+\ReportTableStartHere{Công việc ưu tiên trước khi hoàn thiện Project I}{kehoach}
+\begin{tabularx}{\linewidth}{@{}C{0.06\linewidth}p{0.30\linewidth}Y@{}}
+\toprule\tableheadrow STT & Công việc & Kết quả cần đạt\\\midrule
+1 & Chốt mục tiêu cảnh báo & Xác định ưu tiên F1/Recall Risk và mức cảnh báo nhầm có thể chấp nhận.\\
+2 & Cố định phương án & Chốt mô hình, mốc dự đoán, cấu hình và ngưỡng bằng Train; giữ Test độc lập.\\
+3 & Đánh giá cuối & Huấn luyện phương án đã chốt trên Train, đánh giá một lần trên Test và phân tích sai số.\\
+4 & Phân tích tổng quát hóa & Đối chiếu CV với Test; xác định phạm vi áp dụng và hạn chế khi chuyển bối cảnh.\\
+5 & Hoàn thiện báo cáo & Tổng hợp thiết kế, bằng chứng thực nghiệm và kết luận của Project I.\\
+\bottomrule
+\end{tabularx}\ReportTableEnd\FloatBarrier

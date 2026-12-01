@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "slides_including_cover": 20,
+  "speaker_guide_pages": 4,
+  "figures": 9,
+  "summary_statistic_checks": 600,
+  "source_hashes_unchanged": true,
+  "zip_integrity": "passed",
+  "files": {
+    "Bao_cao_tien_do_tuan_5_6.pdf": {
+      "bytes": 1587917,
+      "sha256": "0936cd054de0eed926c2c96097f0532260da625fc115762c1312413ae9feba3a"
+    },
+    "Ghi_chu_thuyet_trinh_tuan_5_6.pdf": {
+      "bytes": 91613,
+      "sha256": "961d057fc37553d8645516c607e6ec93ff90925aa314c917c54157aaa7401ca5"
+    },
+    "Bao_cao_tuan_5_6_Overleaf.zip": {
+      "bytes": 3793223,
+      "sha256": "54e3d0e5fe45e86ffe071e80bbbfc9900741ecf5dd73434f6ac2a1cc5d3c1bde"
+    }
+  }
+}

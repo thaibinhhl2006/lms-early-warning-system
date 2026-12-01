@@ -1,0 +1,6 @@
+﻿week,n_rows,n_students,same_keys_labels_folds,shared_values_equal,removed_features_only,matches_saved_train,support_Pass,support_Withdrawn,support_Fail,support_Distinction
+4,22042,19879,True,True,True,True,9908,4110,5598,2426
+8,21210,19290,True,True,True,True,9910,3275,5599,2426
+12,20572,18800,True,True,True,True,9911,2633,5602,2426
+16,19950,18381,True,True,True,True,9912,2009,5603,2426
+24,18856,17546,True,True,True,True,9912,915,5603,2426

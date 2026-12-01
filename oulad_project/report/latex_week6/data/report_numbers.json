@@ -1,0 +1,306 @@
+{
+  "cm-lr-20-8-Withdrawn-Withdrawn": {
+    "value": 166.0,
+    "decimals": 4,
+    "signed": false,
+    "integer": true,
+    "display": "166",
+    "provenance": "6_4_confusion_counts.csv"
+  },
+  "cm-rf-20-8-Distinction-Pass-pct": {
+    "value": 89.90107172300083,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "89,90",
+    "provenance": "cell / true row support * 100"
+  },
+  "cm-rf-20-8-Fail-Pass-pct": {
+    "value": 51.79496338631898,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "51,79",
+    "provenance": "cell / true row support * 100"
+  },
+  "cm-rf-20-8-Withdrawn-Pass-pct": {
+    "value": 60.61068702290076,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "60,61",
+    "provenance": "cell / true row support * 100"
+  },
+  "cm-rf-20-8-Withdrawn-Withdrawn": {
+    "value": 153.0,
+    "decimals": 4,
+    "signed": false,
+    "integer": true,
+    "display": "153",
+    "provenance": "6_4_confusion_counts.csv"
+  },
+  "cm-rf-20-8-Withdrawn-total": {
+    "value": 3275.0,
+    "decimals": 4,
+    "signed": false,
+    "integer": true,
+    "display": "3.275",
+    "provenance": "6_4_confusion_counts.csv"
+  },
+  "dummy-min-gap": {
+    "value": 0.07585976139564415,
+    "decimals": 4,
+    "signed": true,
+    "integer": false,
+    "display": "+0,0759",
+    "provenance": ""
+  },
+  "feature-rf-12-delta_f1_macro_mean": {
+    "value": 0.003455143469531197,
+    "decimals": 4,
+    "signed": true,
+    "integer": false,
+    "display": "+0,0035",
+    "provenance": "feature delta; rf/12; delta_f1_macro_mean"
+  },
+  "feature-rf-4-delta_f1_macro_mean": {
+    "value": -0.0019437381123988962,
+    "decimals": 4,
+    "signed": true,
+    "integer": false,
+    "display": "-0,0019",
+    "provenance": "feature delta; rf/4; delta_f1_macro_mean"
+  },
+  "feature-rf-8-delta_recall_Fail_mean-abs-pp": {
+    "value": 0.4681548606145458,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "0,47",
+    "provenance": "abs(feature-rf-8-delta_recall_Fail_mean) * 100"
+  },
+  "feature-rf-8-delta_recall_Withdrawn_mean-pp": {
+    "value": 0.7116486882997738,
+    "decimals": 2,
+    "signed": true,
+    "integer": false,
+    "display": "+0,71",
+    "provenance": "feature-rf-8-delta_recall_Withdrawn_mean * 100"
+  },
+  "gain-macro-max": {
+    "value": 0.01986727309093067,
+    "decimals": 4,
+    "signed": true,
+    "integer": false,
+    "display": "+0,0199",
+    "provenance": ""
+  },
+  "gain-macro-min": {
+    "value": 0.001793347734711115,
+    "decimals": 4,
+    "signed": true,
+    "integer": false,
+    "display": "+0,0018",
+    "provenance": ""
+  },
+  "lr-20-8-f1_macro_std": {
+    "value": 0.0042845931747988045,
+    "decimals": 4,
+    "signed": false,
+    "integer": false,
+    "display": "0,0043",
+    "provenance": "6_4_model_comparison.csv; lr/20/8; f1_macro_std"
+  },
+  "lr-20-8-precision_Fail_mean-pct": {
+    "value": 50.652518346753595,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "50,65",
+    "provenance": "lr-20-8-precision_Fail_mean * 100"
+  },
+  "lr-20-8-recall_Distinction_mean-pct": {
+    "value": 3.6703552980164216,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "3,67",
+    "provenance": "lr-20-8-recall_Distinction_mean * 100"
+  },
+  "lr-20-8-recall_Fail_mean-pct": {
+    "value": 47.99120099562791,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "47,99",
+    "provenance": "lr-20-8-recall_Fail_mean * 100"
+  },
+  "lr-20-8-recall_Pass_mean-pct": {
+    "value": 85.41905936063368,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "85,42",
+    "provenance": "lr-20-8-recall_Pass_mean * 100"
+  },
+  "lr-23-4-precision_Withdrawn_mean-pct": {
+    "value": 39.12160104659586,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "39,12",
+    "provenance": "lr-23-4-precision_Withdrawn_mean * 100"
+  },
+  "lr-23-4-recall_Withdrawn_mean-pct": {
+    "value": 10.187537409177787,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "10,19",
+    "provenance": "lr-23-4-recall_Withdrawn_mean * 100"
+  },
+  "model-23-8-delta_balanced_accuracy_mean": {
+    "value": -0.0003145348849624474,
+    "decimals": 4,
+    "signed": true,
+    "integer": false,
+    "display": "-0,0003",
+    "provenance": "model delta; 23/8; delta_balanced_accuracy_mean"
+  },
+  "n-fits": {
+    "value": 50.0,
+    "decimals": 4,
+    "signed": false,
+    "integer": true,
+    "display": "50",
+    "provenance": "6_3_experiment_manifest.json"
+  },
+  "population-24-n_rows": {
+    "value": 18856.0,
+    "decimals": 4,
+    "signed": false,
+    "integer": true,
+    "display": "18.856",
+    "provenance": "6_2_train_audit.csv"
+  },
+  "population-24-support_Withdrawn": {
+    "value": 915.0,
+    "decimals": 4,
+    "signed": false,
+    "integer": true,
+    "display": "915",
+    "provenance": "6_2_train_audit.csv"
+  },
+  "population-4-n_rows": {
+    "value": 22042.0,
+    "decimals": 4,
+    "signed": false,
+    "integer": true,
+    "display": "22.042",
+    "provenance": "6_2_train_audit.csv"
+  },
+  "rf-20-24-f1_macro_mean": {
+    "value": 0.4049443085845331,
+    "decimals": 4,
+    "signed": false,
+    "integer": false,
+    "display": "0,4049",
+    "provenance": "6_4_model_comparison.csv; rf/20/24; f1_macro_mean"
+  },
+  "rf-20-4-f1_macro_mean": {
+    "value": 0.32644029308326056,
+    "decimals": 4,
+    "signed": false,
+    "integer": false,
+    "display": "0,3264",
+    "provenance": "6_4_model_comparison.csv; rf/20/4; f1_macro_mean"
+  },
+  "rf-20-8-f1_macro_std": {
+    "value": 0.009658881214880037,
+    "decimals": 4,
+    "signed": false,
+    "integer": false,
+    "display": "0,0097",
+    "provenance": "6_4_model_comparison.csv; rf/20/8; f1_macro_std"
+  },
+  "rf-20-8-precision_Fail_mean-pct": {
+    "value": 53.69605759676386,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "53,70",
+    "provenance": "rf-20-8-precision_Fail_mean * 100"
+  },
+  "rf-20-8-recall_Distinction_mean-pct": {
+    "value": 5.448583216230314,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "5,45",
+    "provenance": "rf-20-8-recall_Distinction_mean * 100"
+  },
+  "rf-20-8-recall_Fail_mean-pct": {
+    "value": 44.28086992755609,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "44,28",
+    "provenance": "rf-20-8-recall_Fail_mean * 100"
+  },
+  "rf-20-8-recall_Pass_mean-pct": {
+    "value": 88.32338809182365,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "88,32",
+    "provenance": "rf-20-8-recall_Pass_mean * 100"
+  },
+  "rf-23-24-f1_macro_mean": {
+    "value": 0.403044568061634,
+    "decimals": 4,
+    "signed": false,
+    "integer": false,
+    "display": "0,4030",
+    "provenance": "6_4_model_comparison.csv; rf/23/24; f1_macro_mean"
+  },
+  "rf-23-4-f1_macro_mean": {
+    "value": 0.3283840311956595,
+    "decimals": 4,
+    "signed": false,
+    "integer": false,
+    "display": "0,3284",
+    "provenance": "6_4_model_comparison.csv; rf/23/4; f1_macro_mean"
+  },
+  "rf-23-4-precision_Withdrawn_mean-pct": {
+    "value": 41.284399463207336,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "41,28",
+    "provenance": "rf-23-4-precision_Withdrawn_mean * 100"
+  },
+  "rf-23-4-recall_Withdrawn_mean-pct": {
+    "value": 12.718238284483114,
+    "decimals": 2,
+    "signed": false,
+    "integer": false,
+    "display": "12,72",
+    "provenance": "rf-23-4-recall_Withdrawn_mean * 100"
+  },
+  "rf-macro-std-max": {
+    "value": 0.00978155320921802,
+    "decimals": 4,
+    "signed": false,
+    "integer": false,
+    "display": "0,0098",
+    "provenance": ""
+  },
+  "rf-macro-std-min": {
+    "value": 0.00172306421145178,
+    "decimals": 4,
+    "signed": false,
+    "integer": false,
+    "display": "0,0017",
+    "provenance": ""
+  }
+}

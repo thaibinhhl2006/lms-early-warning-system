@@ -1,0 +1,525 @@
+ĐỀTÀI NGHIÊN CỨU
+Phân tích dữliệu học tập và dựđoán sớm
+kết quảhọc tập của sinh viên
+trên nền tảng LMS
+BÁO CÁO TIẾN ĐỘTUẦN 6
+THỰC NGHIỆM RANDOM FOREST
+VÀ SO SÁNH CÁC MÔ HÌNH DỰĐOÁN
+Đánh giá Random Forest, đối chiếu Logistic Regression
+và kiểm chứng hai bộđặc trưng trên dữliệu OULAD
+Sinh viên thực hiện
+Nguyễn Thái Bình
+Mã sốsinh viên
+202416136
+Giảng viên hướng dẫn
+Nguyễn ThịThu Giang
+Thời gian báo cáo
+Tuần 6 – ngày 22/11/2026
+Kết quảkiểm định chéo trên tập huấn luyện; so sánh mô hình và khảnăng nhận diện lớp nguy cơ, chưa
+đánh giá trên tập kiểm tra độc lập.
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 6
+Mục lục
+1
+Tổng quan công việc tuần 6
+1
+2
+Thực nghiệm và đánh giá mô hình Random Forest
+1
+2.1
+Thiết lập thực nghiệm Random Forest . . . . . . . . . . . . . . . . . . . . . . . .
+1
+2.2
+Kết quảhuấn luyện và đánh giá Random Forest
+. . . . . . . . . . . . . . . . . .
+2
+2.3
+So sánh Random Forest với Logistic Regression . . . . . . . . . . . . . . . . . . .
+3
+2.4
+Phân tích khảnăng dựđoán từng lớp
+. . . . . . . . . . . . . . . . . . . . . . . .
+4
+2.5
+Kiểm chứng hiệu quảlựa chọn 23 và 20 đặc trưng
+. . . . . . . . . . . . . . . . .
+6
+3
+Kết luận tiến độvà định hướng tiếp theo
+7
+3.1
+Kết quảđạt được . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.2
+Giới hạn thực nghiệm
+. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.3
+Định hướng tuần 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7
+Tài liệu tham khảo
+7
+i
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 6
+Phần 1. Tổng quan công việc tuần 6
+Tuần 6 tập trung đánh giá Random Forest (RF), so sánh với Logistic Regression (LR) và kiểm
+chứng hai bộ23 và 20 đặc trưng trên dữliệu học tập trực tuyến OULAD [1]. Bài toán dựđoán
+bốn kết quả: đạt (Pass), rút học (Withdrawn), không đạt (Fail) và xuất sắc (Distinction). Mục
+tiêu chính là cải thiện chất lượng phân loại, đồng thời đánh giá khảnăng phát hiện sớm sinh
+viên có nguy cơ không đạt hoặc rút học.
+Bảng 1 tổng hợp các nội dung đã hoàn thành. Mỗi quan sát là một lượt học của sinh viên trong
+một học phần và đợt mởlớp. Dữliệu được đánh giá tại các mốc tuần 4, 8, 12, 16 và 24.
+Bảng 1: Nội dung nghiên cứu đã hoàn thành trong tuần 6
+STT
+Nội dung
+Kết quảthực hiện
+1
+Xác minh dữliệu
+Bảo đảm hai bộđặc trưng có cùng lượt học và nhãn kết quả.
+2
+Huấn luyện RF
+Hoàn thành 50 lần huấn luyện cho hai bộ, năm mốc và năm
+phần kiểm định.
+3
+So sánh mô hình
+Đối chiếu RF và LR trên cùng dữliệu và phương án đánh giá.
+4
+Kiểm chứng đặc trưng
+Đánh giá ảnh hưởng của giảm 23 xuống 20 đặc trưng.
+5
+Phân tích sai số
+Xác định mức bỏsót và các nhầm lẫn của nhóm sinh viên
+nguy cơ.
+Kết quảLR và các mô hình đối chứng đơn giản được kếthừa từtuần 5. Toàn bộđánh giá thực
+hiện bằng kiểm định chéo trên tập huấn luyện; tập kiểm tra độc lập được giữlại cho giai đoạn
+đánh giá cuối cùng.
+Phần 2. Thực nghiệm và đánh giá mô hình Random Forest
+2.1. Thiết lập thực nghiệm Random Forest
+Bộ23 đặc trưng mô tảthông tin cá nhân, lịch sửhọc tập, tương tác và nộp bài. Bộ20 loại ba
+yếu tố: giới tính, sốlượt tương tác trung bình mỗi ngày và cờbáo thiếu thông tin vềmức khó
+khăn kinh tế–xã hội của khu vực cư trú. Hai bộsửdụng cùng các lượt học và nhãn kết quảtại
+mỗi mốc dựđoán.
+Thực nghiệm giữphương án kiểm định chéo năm phần (năm fold) theo sinh viên: mỗi lần dùng
+bốn phần đểhuấn luyện và phần còn lại đểthẩm định. Sinh viên không xuất hiện đồng thời ở
+hai phần trong cùng lần đánh giá. RF dùng cấu hình thống nhất ởBảng 2; việc điền giá trịthiếu
+chỉhọc từphần huấn luyện, không sửdụng thông tin của phần thẩm định.
+1
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 6
+Bảng 2: Cấu hình Random Forest cơ sởđã sửdụng
+Thành phần
+Thiết lập thực tế
+Sốcây quyết định; tiêu chí phân chia
+200; Gini
+Độsâu tối đa; sốmẫu tối thiểu ởlá
+Không giới hạn; 1
+Sốquan sát tối thiểu đểphân chia
+2
+Sốđầu vào xét tại mỗi lần phân chia
+Căn bậc hai sốđầu vào sau biến đổi
+Lấy mẫu có hoàn lại; trọng sốlớp
+Có; không điều chỉnh trọng sốlớp
+Giá trịkhởi tạo ngẫu nhiên
+42
+Chuẩn hóa thang đo
+Không sửdụng
+Giữcùng cấu hình cho hai bộđặc trưng và cảnăm mốc dựđoán.
+Precision là tỷlệdựđoán đúng trong sốdựđoán thuộc một lớp; Recall là tỷlệtrường hợp thực
+tếcủa lớp đó được nhận diện. F1 là trung bình điều hòa của hai chỉsốnày. Macro-F1 lấy trung
+bình F1 của bốn lớp với trọng sốbằng nhau; Balanced Accuracy lấy trung bình Recall bốn lớp;
+Accuracy là tỷlệdựđoán đúng trên toàn bộquan sát.
+Các bảng trình bày trung bình (TB) ± độlệch chuẩn mẫu (ĐLC) qua năm lần đánh giá. Chênh
+lệch được tính giữa hai phương án trên cùng phần thẩm định rồi mới tổng hợp. Ma trận nhầm
+lẫn gộp các dựđoán ngoài mẫu huấn luyện (OOF): mỗi lượt học được dựđoán một lần bởi mô
+hình chưa sửdụng lượt học đó đểhuấn luyện.
+2.2. Kết quảhuấn luyện và đánh giá Random Forest
+Bảng 3: Kết quảRandom Forest: trung bình ± ĐLC qua năm lần kiểm định
+Tuần
+Bộ
+Macro-F1
+Balanced
+Accuracy
+Accuracy
+4
+23
+0,3284 ± 0,0070
+0,3431 ± 0,0049
+0,5019 ± 0,0085
+4
+20
+0,3264 ± 0,0088
+0,3410 ± 0,0073
+0,4990 ± 0,0119
+8
+23
+0,3333 ± 0,0032
+0,3562 ± 0,0023
+0,5440 ± 0,0057
+8
+20
+0,3360 ± 0,0097
+0,3568 ± 0,0073
+0,5430 ± 0,0091
+12
+23
+0,3431 ± 0,0070
+0,3665 ± 0,0052
+0,5778 ± 0,0063
+12
+20
+0,3466 ± 0,0017
+0,3679 ± 0,0026
+0,5772 ± 0,0050
+16
+23
+0,3644 ± 0,0064
+0,3832 ± 0,0055
+0,6138 ± 0,0079
+16
+20
+0,3653 ± 0,0085
+0,3838 ± 0,0061
+0,6142 ± 0,0058
+24
+23
+0,4030 ± 0,0098
+0,4115 ± 0,0074
+0,6882 ± 0,0077
+24
+20
+0,4049 ± 0,0060
+0,4127 ± 0,0052
+0,6888 ± 0,0075
+Cột Bộghi sốđặc trưng (23 hoặc 20). Tất cảchỉsốtrên thang 0–1; ĐLC là độlệch chuẩn mẫu.
+Bảng 3 cho thấy Macro-F1 từtuần 4 đến 24 tăng từ0,3284 lên 0,4030 với bộ23, và từ0,3264 lên
+0,4049 với bộ20. ĐLC nằm trong khoảng 0,0017–0,0098. Tuy nhiên, sốlượt học được đánh giá
+giảm từ22.042 xuống 18.856; xu hướng tăng điểm vì thếkhông chỉphản ánh thời gian quan sát
+dài hơn mà còn chịu ảnh hưởng của thành phần mẫu.
+2
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 6
+2.3. So sánh Random Forest với Logistic Regression
+Bảng 4: So sánh mô hình trên cùng mốc, bộđặc trưng và phần thẩm định
+Tuần
+Bộ
+Macro-F1
+LR
+Macro-F1
+RF
+∆Macro-F1
+TB ± ĐLC
+∆Balanced Acc.
+TB ± ĐLC
+4
+23
+0,3239
+0,3284
++0,0044 ± 0,0045
++0,0010 ± 0,0030
+4
+20
+0,3209
+0,3264
++0,0056 ± 0,0051
++0,0020 ± 0,0041
+8
+23
+0,3315
+0,3333
++0,0018 ± 0,0034
+−0,0003 ± 0,0024
+8
+20
+0,3305
+0,3360
++0,0055 ± 0,0081
++0,0015 ± 0,0053
+12
+23
+0,3345
+0,3431
++0,0087 ± 0,0078
++0,0050 ± 0,0042
+12
+20
+0,3329
+0,3466
++0,0137 ± 0,0045
++0,0086 ± 0,0031
+16
+23
+0,3503
+0,3644
++0,0140 ± 0,0062
++0,0076 ± 0,0042
+16
+20
+0,3478
+0,3653
++0,0175 ± 0,0063
++0,0110 ± 0,0033
+24
+23
+0,3874
+0,4030
++0,0157 ± 0,0112
++0,0077 ± 0,0076
+24
+20
+0,3851
+0,4049
++0,0199 ± 0,0072
++0,0109 ± 0,0052
+∆= RF −LR; giá trịdương nghiêng vềRF. Các cột LR/RF là trung bình năm lần kiểm định; ĐLC chênh lệch
+được tính từcác cặp đánh giá tương ứng.
+Theo Bảng 4, RF có Macro-F1 cao hơn LR ởcả10 trường hợp so sánh theo mốc và bộđặc trưng,
+với chênh lệch từ+0,0018 đến +0,0199. Balanced Accuracy tăng ở9/10 trường hợp; ngoại lệlà
+tuần 8, bộ23, với chênh lệch -0,0003. Do đó, cải thiện Macro-F1 chưa đồng nghĩa cải thiện Recall
+trung bình của bốn lớp.
+Hai mô hình đối chứng đơn giản (Dummy) lần lượt luôn chọn lớp đông nhất và dựđoán ngẫu
+nhiên theo tỷlệlớp. Hình 1 đặt chúng cạnh LR và RF đểxác định mức cải thiện so với dựđoán
+cơ sở.
+Hình 1: Macro-F1 theo mốc dựđoán và bộđặc trưng. Thanh sai sốbiểu diễn ĐLC mẫu qua năm lần
+kiểm định; hai đường Dummy là mô hình đối chứng đơn giản.
+RF vượt cảhai đối chứng ởmọi cấu hình; chênh lệch Macro-F1 nhỏnhất là +0,0759. So với LR,
+RF đạt điểm cao hơn ở4/5 lần kiểm định tại tuần 4 và 8, và 5/5 lần tại tuần 12, 16 và 24 cho cả
+hai bộ. Tuy nhiên, tại tuần 8 bộ20, ĐLC Macro-F1 của RF là 0,0097, cao hơn LR (0,0043); ưu
+thếvềđiểm trung bình không đi kèm độổn định cao hơn trong mọi trường hợp.
+3
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 6
+2.4. Phân tích khảnăng dựđoán từng lớp
+Hình 2: Recall của nhóm không đạt (Fail) và rút học (Withdrawn) qua năm mốc. Hai mô hình và hai bộ
+đặc trưng dùng cùng thang đo 0–1.
+Hình 2 cho thấy Recall Fail của RF thấp hơn LR ởcả10 trường hợp. Tại tuần 8 bộ20,
+Recall giảm từ47,99% xuống 44,28%, trong khi Precision tăng từ50,65% lên 53,70%. Đây là
+đánh đổi giữa tỷlệđúng của cảnh báo và mức bao phủsinh viên thực sựkhông đạt.
+Khảnăng nhận diện Withdrawn chỉcải thiện ởmột sốmốc. Tại tuần 4 bộ23, Recall tăng từ
+10,19% lên 12,72%, đồng thời Precision tăng từ39,12% lên 41,28%. Ngược lại, tuần 8 bộ20 giảm
+cảhai chỉsố(Bảng 5). Ởtuần 24, Recall Withdrawn bằng 0 với cảhai mô hình và hai
+bộ, mặc dù mẫu đánh giá còn 915 lượt rút học.
+4
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 6
+Bảng 5: Chỉsốtheo lớp tại tuần 8: trung bình ± ĐLC qua năm lần kiểm định
+Bộ
+Lớp
+Mô
+hình
+Precision
+Recall
+F1
+23
+Pass
+LR
+0,5557 ± 0,0105
+0,8625 ± 0,0060
+0,6759 ± 0,0081
+23
+Pass
+RF
+0,5532 ± 0,0092
+0,8859 ± 0,0109
+0,6811 ± 0,0086
+23
+Withdrawn
+LR
+0,3369 ± 0,0248
+0,0493 ± 0,0068
+0,0859 ± 0,0109
+23
+Withdrawn
+RF
+0,3018 ± 0,0380
+0,0397 ± 0,0089
+0,0701 ± 0,0149
+23
+Fail
+LR
+0,5178 ± 0,0093
+0,4779 ± 0,0129
+0,4969 ± 0,0053
+23
+Fail
+RF
+0,5405 ± 0,0070
+0,4475 ± 0,0070
+0,4895 ± 0,0019
+23
+Distinction
+LR
+0,4902 ± 0,0639
+0,0363 ± 0,0066
+0,0674 ± 0,0113
+23
+Distinction
+RF
+0,4598 ± 0,0783
+0,0515 ± 0,0026
+0,0925 ± 0,0047
+20
+Pass
+LR
+0,5551 ± 0,0109
+0,8542 ± 0,0085
+0,6729 ± 0,0087
+20
+Pass
+RF
+0,5533 ± 0,0100
+0,8832 ± 0,0089
+0,6804 ± 0,0083
+20
+Withdrawn
+LR
+0,3527 ± 0,0263
+0,0505 ± 0,0055
+0,0882 ± 0,0085
+20
+Withdrawn
+RF
+0,3211 ± 0,0221
+0,0469 ± 0,0070
+0,0817 ± 0,0113
+20
+Fail
+LR
+0,5065 ± 0,0091
+0,4799 ± 0,0146
+0,4927 ± 0,0068
+20
+Fail
+RF
+0,5370 ± 0,0098
+0,4428 ± 0,0189
+0,4852 ± 0,0134
+20
+Distinction
+LR
+0,4939 ± 0,0416
+0,0367 ± 0,0082
+0,0681 ± 0,0141
+20
+Distinction
+RF
+0,4422 ± 0,0568
+0,0545 ± 0,0115
+0,0969 ± 0,0192
+LR: Logistic Regression; RF: Random Forest. Bộ23/20 ghi sốđặc trưng; các chỉsốtrên thang 0–1.
+Với bộ20 ởtuần 8, Recall Pass tăng từ85,42% lên 88,32%; Recall Distinction tăng từ3,67% lên
+5,45% nhưng vẫn thấp. Sựthay đổi khác nhau giữa các lớp cho thấy cần đánh giá trực tiếp khả
+năng phát hiện nguy cơ thay vì chỉdựa vào Macro-F1.
+Hình 3: Ma trận nhầm lẫn tại tuần 8, bộ20, gộp dựđoán trên năm phần thẩm định. Mỗi ô ghi tỷlệtheo
+lớp thực tếvà sốlượt học; thang màu chung 0–1.
+Hình 3 cho thấy RF nhận diện đúng 153 trong 3.275 lượt Withdrawn, so với 166 của LR. RF
+nhầm 60,61% Withdrawn và 51,79% Fail sang Pass; tỷlệtương ứng của Distinction là 89,90%.
+Việc phân loại sinh viên nguy cơ vào nhóm đạt có thểlàm bỏsót đối tượng cần hỗtrợ. Tỷlệgộp
+trong hình có thểkhác nhẹRecall trung bình của từng lần kiểm định.
+5
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 6
+2.5. Kiểm chứng hiệu quảlựa chọn 23 và 20 đặc trưng
+Bảng 6: Ảnh hưởng của giảm từ23 xuống 20 đặc trưng: chênh lệch ghép cặp
+Tuần
+∆Macro-F1 RF
+TB ± ĐLC
+∆Macro-F1 LR
+TB ± ĐLC
+RF
+∆> 0
+∆RF RF
+(điểm %)
+∆RW RF
+(điểm %)
+4
+−0,0019 ± 0,0047
+−0,0031 ± 0,0027
+1/5
+-0,39
+-0,20
+8
++0,0027 ± 0,0071
+−0,0010 ± 0,0021
+4/5
+-0,47
++0,71
+12
++0,0035 ± 0,0057
+−0,0016 ± 0,0025
+4/5
++0,12
++0,55
+16
++0,0009 ± 0,0063
+−0,0025 ± 0,0012
+3/5
++0,10
++0,10
+24
++0,0019 ± 0,0057
+−0,0023 ± 0,0019
+3/5
++0,18
++0,00
+Ởbảng này, ∆= bộ20 −bộ23; dấu dương nghiêng vềbộ20. Cột RF ∆> 0 ghi sốlần bộ20 đạt điểm cao hơn.
+RF : Recall Fail; RW : Recall Withdrawn. Chênh lệch Recall dùng điểm phần trăm, không phải mức tăng tương đối.
+Với chênh lệch tính bằng kết quảbộ20 trừbộ23, Bảng 6 cho thấy RF bộ20 đạt Macro-F1 cao
+hơn tại tuần 8, 12, 16 và 24. Chênh lệch tại tuần 4 là -0,0019, còn tuần 12 là +0,0035. Trong
+khi đó, LR bộ20 thấp hơn ởcảnăm mốc. Kết luận lựa chọn đặc trưng vì vậy phụthuộc
+thuật toán.
+Hình 4: Chênh lệch Macro-F1 giữa bộ20 và bộ23. Đường mảnh biểu diễn từng lần kiểm định RF; hai
+đường chính là trung bình ± ĐLC của chênh lệch ghép cặp.
+Theo Hình 4, RF bộ20 cao hơn ở4/5 lần kiểm định tại tuần 8 và 12, 3/5 lần tại tuần 16 và 24,
+nhưng chỉ1/5 lần tại tuần 4. Lợi thếtrung bình chưa nhất quán trên mọi phần thẩm định. Tại
+tuần 8, bộ20 tăng Recall Withdrawn +0,71 điểm phần trăm nhưng giảm Recall Fail 0,47 điểm
+phần trăm. Bộ20 là phương án có thểtiếp tục khảo sát với RF, chưa đủcăn cứkhẳng định ưu
+thếcho mọi mốc hoặc mọi mục tiêu cảnh báo.
+6
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 6
+Phần 3. Kết luận tiến độvà định hướng tiếp theo
+3.1. Kết quảđạt được
+RF cải thiện Macro-F1 so với LR nhưng chưa cải thiện đồng đều khảnăng phát hiện sinh viên
+nguy cơ: Recall Fail giảm, còn Recall Withdrawn vẫn bằng 0 tại tuần 24. Bộ20 đạt lợi thế
+Macro-F1 RF ởbốn mốc, trái với xu hướng của LR. Kết quảgợi ý tiếp tục nghiên cứu RF 200
+cây với bộ20, đồng thời giữLR bộ23 làm đối chứng; đây chưa phải lựa chọn mô hình cuối cùng.
+3.2. Giới hạn thực nghiệm
+Đánh giá mới thực hiện trên tập huấn luyện, chưa sửdụng tập kiểm tra độc lập, tối ưu sâu hoặc
+xửlý mất cân bằng lớp. Bộ20 từng được lựa chọn bằng nhãn của toàn bộtập huấn luyện nên
+đánh giá chưa độc lập hoàn toàn với bước chọn đặc trưng. Thành phần lượt học thay đổi giữa
+các mốc và dữliệu huấn luyện của các lần kiểm định có chồng lấp. ĐLC không phải khoảng tin
+cậy; chưa kiểm định ý nghĩa thống kê của chênh lệch.
+3.3. Định hướng tuần 7
+Bảng 7 trình bày kếhoạch ưu tiên cải thiện khảnăng nhận diện Fail và Withdrawn, đồng thời
+kiểm soát tỷlệcảnh báo sai.
+Bảng 7: Định hướng nghiên cứu tuần 7
+STT
+Nội dung dựkiến
+Mục tiêu đánh giá
+1
+Điều chỉnh trọng sốlớp
+Đánh giá đánh đổi Precision và Recall của hai nhóm nguy cơ.
+2
+Khảo sát tham sốRF
+Giới hạn phạm vi thửnghiệm độsâu cây và sốquan sát tối
+thiểu tại lá.
+3
+Kiểm chứng bộđặc trưng
+So sánh RF với bộ20/23 và LR trên cùng phương án kiểm
+định.
+4
+Chuẩn bịđánh giá cuối
+Chốt quy trình trước khi đánh giá trên tập kiểm tra độc lập.
+Tài liệu tham khảo
+[1] Kuzilek, J., Hlosta, M., & Zdrahal, Z. (2017). Open University Learning Analytics dataset.
+Scientific Data, 4, 170171. https://doi.org/10.1038/sdata.2017.171.
+7

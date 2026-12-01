@@ -1,0 +1,9 @@
+\ReportTableStart{Số đếm ma trận nhầm lẫn tuần 8 trên OOF gộp}{confusion}
+\begin{tabularx}{\linewidth}{@{}C{0.20\linewidth}*{4}{>{\centering\arraybackslash}X}@{}}
+\toprule\tableheadrow Mô hình & TN & FP & FN & TP\\\midrule
+XGBoost & \Result{cm-xgb-8-tn} & \Result{cm-xgb-8-fp} & \Result{cm-xgb-8-fn} & \Result{cm-xgb-8-tp}\\
+LightGBM & \Result{cm-lgb-8-tn} & \Result{cm-lgb-8-fp} & \Result{cm-lgb-8-fn} & \Result{cm-lgb-8-tp}\\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}{\footnotesize Lớp dương là Risk. TN/FP thuộc Non-risk thực tế; FN/TP thuộc Risk thực tế. Không phải trung bình fold.}
+\ReportTableEnd\FloatBarrier

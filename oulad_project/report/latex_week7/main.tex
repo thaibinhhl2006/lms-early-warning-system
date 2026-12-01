@@ -1,0 +1,32 @@
+% !TeX program = pdflatex
+% Overleaf: Main document = main.tex; Compiler = pdfLaTeX
+\documentclass[11pt,a4paper,oneside]{article}
+\input{preamble}
+\input{tables/numbers}
+\begin{document}
+\hypersetup{pageanchor=false}
+\input{sections/cover}
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{sections/progress}
+\input{sections/preparation}
+\input{sections/results}
+\input{sections/conclusion}
+\phantomsection
+\addcontentsline{toc}{section}{Tài liệu tham khảo}
+\begin{thebibliography}{9}
+\bibitem{oulad} Kuzilek, J., Hlosta, M., \& Zdrahal, Z. (2017).
+\emph{Open University Learning Analytics dataset}. Scientific Data, 4, 170171.
+\url{https://doi.org/10.1038/sdata.2017.171}.
+\bibitem{xgboost} Chen, T., \& Guestrin, C. (2016).
+\emph{XGBoost: A Scalable Tree Boosting System}. Proceedings of KDD 2016, 785--794.
+\url{https://doi.org/10.1145/2939672.2939785}.
+\bibitem{lightgbm} Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., \& Liu, T.-Y. (2017).
+\emph{LightGBM: A Highly Efficient Gradient Boosting Decision Tree}.
+Advances in Neural Information Processing Systems, 30.
+\url{https://papers.neurips.cc/paper/6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "compiler": "pdfLaTeX",
+  "passes": 3,
+  "pages": 9,
+  "independent_extracted_directory": true,
+  "matching_pdf_text_every_page": true,
+  "matching_embedded_image_counts": true,
+  "compile_resources_checked": 18,
+  "archive_sha256": "8f9991b8453ce58ea5061cbfee3c582c16d78c8ea2ae89261fdcc19d34769881",
+  "raw_oulad_or_external_repo_not_needed": true,
+  "latex_diagnostics": []
+}

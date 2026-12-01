@@ -1,0 +1,154 @@
+\clearpage
+\section{Kết quả và phân tích}
+
+\subsection{Kết quả tại năm mốc dự đoán}
+
+Bảng~\ref{tab:risk} trình bày trực tiếp ba chỉ số của nhóm Risk.
+F1 Risk của XGBoost tăng từ \Result{xgb-4-f1_risk-mean} ở tuần 4 lên
+\Result{xgb-24-f1_risk-mean} ở tuần 24; LightGBM tăng từ
+\Result{lgb-4-f1_risk-mean} lên \Result{lgb-24-f1_risk-mean}.
+Đây là xu hướng mô tả trên các đoàn hệ tương ứng, không phải phép đo mức
+cải thiện trên một tập lượt học cố định.
+
+\NBtable{risk_performance}
+
+\ReportFig[0.99]{1}{F1 Risk và Macro-F1 theo mốc dự đoán. Điểm và thanh sai số là TB và ĐLC mẫu qua năm fold; hai chỉ số có ý nghĩa khác nhau.}
+
+Hình~\ref{fig:hinh_1} cho thấy hai mô hình có quỹ đạo điểm gần nhau.
+F1 Risk thấp hơn Macro-F1 tại mọi mốc vì F1 của nhóm Risk thấp hơn F1 của
+Non-risk. Do đó, nhìn riêng Macro-F1 có thể chưa thể hiện đầy đủ hạn chế phát
+hiện nhóm cần hỗ trợ. Ngay ở tuần 24, Recall Risk vẫn chỉ khoảng 0,65,
+mặc dù Precision Risk đã xấp xỉ 0,86.
+
+\clearpage
+Các chỉ số bổ sung ở Bảng~\ref{tab:overall} cho thấy hiệu năng trung bình
+hai nhóm và chất lượng xếp hạng. Macro-F1 XGBoost đạt
+\Result{xgb-8-macro_f1-mean} ở tuần 8; LightGBM đạt
+\Result{lgb-8-macro_f1-mean}. Balanced Accuracy tương ứng là
+\Result{xgb-8-balanced_accuracy-mean} và \Result{lgb-8-balanced_accuracy-mean}.
+Chênh lệch nhỏ củng cố nhận xét rằng chưa có thuật toán vượt trội toàn diện.
+
+\NBtable{overall_performance}
+
+AP của XGBoost cao hơn LightGBM ở tuần 4, 8, 12 và 24; LightGBM nhỉnh hơn tại
+tuần 16. Chẳng hạn tuần 8, AP XGBoost là \Result{xgb-8-average_precision-mean},
+so với \Result{lgb-8-average_precision-mean} của LightGBM, trong khi F1 Risk
+của LightGBM cao hơn. Điều này không mâu thuẫn: AP xét thứ hạng qua nhiều
+ngưỡng, còn F1 Risk đang đánh giá quyết định tại ngưỡng cố định 0,5.
+AP không trực tiếp cho biết xác suất đã được hiệu chỉnh tốt hay chưa.
+
+ĐLC F1 Risk qua các mốc nằm trong khoảng
+\Result{xgb-f1-std-min}--\Result{xgb-f1-std-max} với XGBoost và
+\Result{lgb-f1-std-min}--\Result{lgb-f1-std-max} với LightGBM.
+LightGBM có ĐLC F1 Risk thấp hơn ở bốn trong năm mốc, ngoại lệ tuần 12.
+Điều này mô tả mức dao động nhỏ hơn trong các fold hiện có, không bảo đảm
+ổn định hơn trên dữ liệu tương lai hoặc chứng minh ưu thế có ý nghĩa thống kê.
+
+Cần đọc xu hướng thời gian cùng Bảng~\ref{tab:population}: tổng lượt học
+giảm từ \Result{population-4} xuống \Result{population-24}, còn tỷ lệ Risk
+giảm từ \Result{risk-pct-4}\% xuống \Result{risk-pct-24}\%.
+Người đã rút trước mốc không còn nằm trong đoàn hệ đánh giá sau đó.
+Vì vậy, điểm số tăng có thể đồng thời phản ánh thời gian quan sát dài hơn
+và sự thay đổi thành phần mẫu. Các kết quả này chưa tách được hai ảnh hưởng đó.
+
+\clearpage
+\subsection{So sánh hiệu năng hai thuật toán}
+
+Theo F1 Risk, LightGBM cao hơn ở tuần 4, 8 và 16; XGBoost cao hơn ở tuần 12
+và 24. Bảng~\ref{tab:delta} trình bày chênh lệch ghép cặp trên cùng fold.
+Tại tuần 4, chênh lệch F1 Risk trung bình là \Result{delta-4-f1_risk},
+nhưng LightGBM chỉ cao hơn ở \Result{wins-f1-4}/5 fold.
+Ưu thế về điểm trung bình vì vậy không đồng nghĩa thắng trên phần lớn fold.
+
+\NBtable{paired_delta}
+
+\ReportFig[0.99]{2}{Recall Risk và Precision Risk theo mốc, với ngưỡng 0,5. Điểm và thanh sai số là TB và ĐLC mẫu của năm fold.}
+
+LightGBM có Recall Risk cao hơn ở bốn mốc đầu, nhưng Precision Risk thấp hơn
+XGBoost ở cả năm mốc (Hình~\ref{fig:hinh_2}). Tại tuần 8, LightGBM tăng
+Recall trung bình \Result{delta-8-recall_risk}, trong khi giảm Precision
+\Result{delta-8-precision_risk}. F1 Risk chỉ tăng
+\Result{delta-8-f1_risk}; ưu thế này cần được cân nhắc cùng chi phí cảnh báo nhầm.
+
+Ở tuần 8, Recall LightGBM cao hơn ở \Result{wins-recall_risk-8}/5 fold,
+còn F1 Risk cao hơn ở \Result{wins-f1_risk-8}/5 fold.
+Macro-F1 và Balanced Accuracy đều nghiêng nhẹ về LightGBM tại tuần 8 và 16,
+nhưng nghiêng về XGBoost ở ba mốc còn lại. Hai chỉ số này không củng cố kết
+luận một mô hình tốt hơn ở mọi mục tiêu.
+ĐLC của chênh lệch F1 Risk tại tuần 8 lớn hơn giá trị trung bình;
+các fold có phần fit chồng lấp. Báo cáo chỉ so sánh mô tả, chưa kiểm định
+giả thuyết và không khẳng định khác biệt có ý nghĩa thống kê.
+
+\clearpage
+\subsection{Phân tích ma trận nhầm lẫn tuần 8}
+
+Tuần 8 được chọn để phân tích sai số vì vẫn là mốc cảnh báo tương đối sớm và
+đã có thời gian tích lũy hành vi học tập. Hình~\ref{fig:hinh_3} sử dụng cùng
+thứ tự nhãn [0, 1] và thang màu; hàng là nhãn thực tế, cột là nhãn dự đoán.
+Mỗi ô ghi tỷ lệ chuẩn hóa theo hàng và số đếm gốc.
+
+\ReportFig[0.99]{3}{Ma trận nhầm lẫn tuần 8 trên OOF gộp. 0 = Non-risk, 1 = Risk; tỷ lệ theo hàng và số lượt học, thang màu chung 0--1.}
+
+\NBtable{confusion}
+
+Theo Bảng~\ref{tab:confusion}, trong \Result{risk-support-8} lượt học Risk,
+XGBoost nhận diện đúng (TP) \Result{cm-xgb-8-tp} và bỏ sót (FN)
+\Result{cm-xgb-8-fn}; LightGBM nhận diện đúng \Result{cm-lgb-8-tp} và
+bỏ sót \Result{cm-lgb-8-fn}. Tỷ lệ bỏ sót Risk lần lượt là
+\Result{xgb-8-fnr-pct}\% và \Result{lgb-8-fnr-pct}\%.
+Như vậy, cả hai mô hình vẫn chưa phát hiện được hơn bốn trong mười lượt học
+nguy cơ tại ngưỡng hiện tại.
+
+Với Non-risk, XGBoost có \Result{cm-xgb-8-tn} lượt đúng (TN) và
+\Result{cm-xgb-8-fp} lượt cảnh báo nhầm (FP); LightGBM có
+\Result{cm-lgb-8-tn} TN và \Result{cm-lgb-8-fp} FP.
+Tỷ lệ cảnh báo nhầm trong Non-risk tăng từ \Result{xgb-8-fpr-pct}\%
+lên \Result{lgb-8-fpr-pct}\% khi chuyển sang LightGBM.
+
+Tổng số cảnh báo của LightGBM là \Result{alerts-lgb-8}, so với
+\Result{alerts-xgb-8} của XGBoost. Chênh lệch ròng gồm
+\Result{net-tp-8} TP và \Result{net-fp-8} FP tăng thêm.
+Đây là chênh lệch tổng số, không hàm ý tập người được cảnh báo của mô hình
+này bao hàm tập của mô hình kia. Precision OOF gộp tương ứng là
+\Result{lgb-8-pooled-precision-pct}\% và \Result{xgb-8-pooled-precision-pct}\%.
+Các tỷ lệ từ số đếm gộp có thể khác nhẹ trung bình năm fold ở
+Bảng~\ref{tab:risk}; không thay thế lẫn nhau khi báo cáo.
+
+\clearpage
+\subsection{Khả năng cảnh báo sớm ở tuần 4 và tuần 8}
+
+Hai mốc đầu có ý nghĩa vì cho phép xem xét hỗ trợ khi quá trình học vẫn
+đang diễn ra. Đổi lại, dữ liệu hành vi còn hạn chế và khả năng bỏ sót cao.
+Việc ưu tiên mốc sớm là lựa chọn theo mục tiêu ứng dụng, không phải kết luận
+rằng dự đoán sớm đã làm cải thiện kết quả học tập; thí nghiệm chưa đánh giá
+tác động của bất kỳ biện pháp can thiệp nào.
+
+\ReportFig[0.99]{4}{Đường Precision--Recall từ OOF gộp tại tuần 4 và 8. Chấm tròn là ngưỡng 0,5; đường đứt là tỷ lệ Risk của đoàn hệ. AP trong chú giải tính trên OOF gộp, khác AP trung bình fold ở Bảng~\ref{tab:overall}.}
+
+Ở tuần 4, F1 Risk của XGBoost và LightGBM lần lượt là
+\Result{xgb-4-f1_risk-mean} và \Result{lgb-4-f1_risk-mean};
+Recall Risk là \Result{xgb-4-recall_risk-mean} và
+\Result{lgb-4-recall_risk-mean}. LightGBM có thêm ròng
+\Result{net-tp-4} TP nhưng cũng thêm \Result{net-fp-4} FP trên OOF gộp.
+Mức tăng F1 Risk rất nhỏ và không nhất quán giữa các fold; chưa đủ cơ sở
+để ưu tiên LightGBM rõ ràng ở riêng mốc này.
+
+Đến tuần 8, F1 Risk đạt \Result{xgb-8-f1_risk-mean} với XGBoost và
+\Result{lgb-8-f1_risk-mean} với LightGBM. LightGBM có Recall cao hơn ở cả
+năm fold, trong khi Precision trung bình giảm nhẹ từ
+\Result{xgb-8-precision_risk-mean} xuống \Result{lgb-8-precision_risk-mean}.
+Vì vậy, nếu mục tiêu ưu tiên bao phủ Risk và chấp nhận số cảnh báo tăng,
+LightGBM là ứng viên hợp lý để đánh giá tiếp ở mốc này.
+Nếu năng lực hỗ trợ hạn chế, lợi thế Precision và AP của XGBoost cũng cần
+được giữ trong quá trình cân nhắc.
+
+Hình~\ref{fig:hinh_4} cho thấy hai đường PR gần nhau, phù hợp với mức chênh
+lệch AP nhỏ. Các đường này chỉ mô tả khả năng xếp hạng từ dự đoán đã lưu;
+không dùng để lựa chọn lại ngưỡng trong báo cáo.
+Một ngưỡng làm tăng Recall có thể tạo thêm FP, cần khảo sát riêng bằng Train
+CV với tiêu chí nguồn lực rõ ràng trước khi xem Test.
+
+Mặc dù tuần 24 có điểm số cao nhất trong các mốc đã khảo sát, kết quả đến
+muộn hơn và đoàn hệ đã thay đổi. Không mặc định đây là phương án phù hợp
+nhất cho cảnh báo sớm. Kết luận thực hành hiện tại chỉ là lựa chọn ứng viên
+theo mục tiêu, chưa là xác nhận mô hình đủ điều kiện triển khai.

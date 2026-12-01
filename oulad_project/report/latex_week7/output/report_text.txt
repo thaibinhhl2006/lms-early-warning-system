@@ -1,0 +1,575 @@
+ĐỀTÀI NGHIÊN CỨU
+Phân tích dữliệu học tập và dựđoán sớm
+kết quảhọc tập của sinh viên
+trên nền tảng LMS
+BÁO CÁO TIẾN ĐỘTUẦN 7
+THỰC NGHIỆM PHÂN LOẠI NHỊPHÂN
+NGUY CƠ HỌC TẬP BẰNG
+XGBOOST VÀ LIGHTGBM
+Nhận diện nhóm Risk và phân tích đánh đổi
+giữa bỏsót và cảnh báo nhầm trên dữliệu OULAD
+Sinh viên thực hiện
+Nguyễn Thái Bình
+Mã sốsinh viên
+202416136
+Giảng viên hướng dẫn
+Nguyễn ThịThu Giang
+Thời gian báo cáo
+Tuần 7 – ngày 30/11/2026
+Kết quảkiểm định chéo trên tập huấn luyện; đánh giá khảnăng nhận diện nhóm nguy cơ, chưa sửdụng
+tập kiểm tra độc lập.
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+Mục lục
+1
+Tổng quan công việc tuần 7
+1
+2
+Thiết lập thực nghiệm
+2
+2.1
+Xây dựng biến mục tiêu nhịphân . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.2
+Dữliệu và phương pháp huấn luyện
+. . . . . . . . . . . . . . . . . . . . . . . . .
+2
+2.3
+Chỉsốđánh giá . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3
+3
+Kết quảvà phân tích
+4
+3.1
+Kết quảtại năm mốc dựđoán . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4
+3.2
+So sánh hiệu năng hai thuật toán . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6
+3.3
+Phân tích ma trận nhầm lẫn tuần 8
+. . . . . . . . . . . . . . . . . . . . . . . . .
+7
+3.4
+Khảnăng cảnh báo sớm ởtuần 4 và tuần 8 . . . . . . . . . . . . . . . . . . . . .
+8
+4
+Kết luận và định hướng hoàn thiện
+9
+4.1
+Kết quảđạt được . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+4.2
+Hạn chế. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+4.3
+Công việc tiếp theo . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+9
+Tài liệu tham khảo
+10
+i
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+Phần 1. Tổng quan công việc tuần 7
+Tuần 7 tập trung xây dựng bài toán phân loại nhịphân nguy cơ học tập trên dữliệu OULAD [1].
+Mục tiêu là nhận diện nhóm sinh viên có kết quảkhông đạt hoặc rút học, làm cơ sởcho việc xem
+xét hỗtrợsớm. Hai thuật toán được thực nghiệm là XGBoost [2] và LightGBM [3], sửdụng cùng
+bộ23 đặc trưng và quy trình kiểm định chéo theo sinh viên đã thiết lập.
+Ởtuần 5–6, Logistic Regression (LR) và Random Forest (RF) dựđoán bốn lớp Pass, Distinction,
+Fail và Withdrawn. Khảnăng tách riêng lớp Withdrawn còn hạn chế: với bộ23 đặc trưng ởtuần
+4, Recall Withdrawn của LR và RF lần lượt là 10,19% và 12,72%. Đến tuần 24, Recall lớp này
+bằng 0 với cảhai mô hình. Kết quảđó cho thấy cần đánh giá trực tiếp nhóm cần hỗtrợ, thay vì
+chỉxem điểm tổng hợp của bốn lớp.
+Theo định hướng nghiên cứu mới, Fail và Withdrawn được gộp thành Risk; Pass và Distinction
+thành Non-risk. Việc chuyển nhãn làm rõ mục tiêu phát hiện nguy cơ, nhưng đồng thời không
+còn phân biệt nguyên nhân thuộc hai lớp Risk. Hai mô hình tuần này được huấn luyện trực tiếp
+với nhãn nhịphân, không gộp dựđoán của LR/RF cũ. Vì sốlớp và nhiệm vụkhác nhau, không
+dùng chênh lệch Macro-F1 giữa hai giai đoạn đểkhẳng định hiệu năng đã cải thiện.
+Bảng 1: Các nội dung đã hoàn thành trong tuần 7
+STT
+Nội dung
+Kết quảthực hiện
+1
+Xác minh dữliệu
+Kiểm tra 23 đặc trưng, nhãn nhịphân, khóa lượt học và fold
+theo sinh viên.
+2
+Huấn luyện hai mô hình
+Hoàn thành 50 lượt fit: hai thuật toán, năm mốc, năm fold.
+3
+Đánh giá và đối chiếu
+Lưu chỉsốtừng fold, trung bình và ĐLC; so sánh ghép cặp
+cùng fold.
+4
+Phân tích sai số
+Đối chiếu 205.260 dựđoán OOF, đặc biệt FN và FP ởcác mốc
+sớm.
+5
+Kiểm tra tái lập
+Notebook chạy toàn bộvới kernel sạch; chỉsốđược tính lại
+độc lập từdựđoán đã lưu.
+Bảng 1 phản ánh phạm vi công việc đã thực hiện. Toàn bộkết quảdựa trên tập huấn luyện
+(Train); tập kiểm tra (Test) độc lập chưa được sửdụng. Không tối ưu siêu tham số, không cân
+bằng lại lớp và không lựa chọn ngưỡng từkết quảTest. Báo cáo này phân tích kết quảthực
+nghiệm đã lưu, không huấn luyện lại mô hình đểthay đổi sốliệu.
+1
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+Phần 2. Thiết lập thực nghiệm
+2.1. Xây dựng biến mục tiêu nhịphân
+Quy ước Risk là lớp dương (1), Non-risk là lớp âm (0), như Bảng 2. Phép ánh xạgiữnguyên số
+lượt học; nhãn thiếu hoặc ngoài bốn nhãn hợp lệbịtừchối. Nhãn gốc chỉđược giữđểtruy vết,
+không đưa vào đầu vào mô hình.
+Bảng 2: Ánh xạkết quảhọc tập sang hai nhóm
+Kết quảban đầu
+Nhãn
+Nhóm và ý nghĩa
+Pass, Distinction
+0
+Non-risk: đạt hoặc đạt xuất sắc.
+Fail, Withdrawn
+1
+Risk: không đạt hoặc rút học phần.
+2.2. Dữliệu và phương pháp huấn luyện
+Mỗi quan sát là một lượt học của sinh viên trong một học phần và đợt mởlớp. Sửdụng đúng 23
+đặc trưng đã xây dựng, gồm thông tin nền, lịch sửhọc tập, tương tác và nộp bài; không chọn lại
+đặc trưng trong tuần này. Năm mốc dựđoán là tuần 4, 8, 12, 16 và 24. Đoàn hệchỉgồm người
+đã đăng ký và chưa rút tại mốc quan sát, theo quy tắc tiền xửlý đã có. Sốlượt học và tỷlệRisk
+do đó thay đổi giữa các mốc (Bảng 3).
+Bảng 3: Quy mô đoàn hệTrain tại các mốc dựđoán
+Tuần
+Tổng lượt học
+Lượt học Risk
+TỷlệRisk
+4
+22.042
+9.708
+44,04%
+8
+21.210
+8.874
+41,84%
+12
+20.572
+8.235
+40,03%
+16
+19.950
+7.612
+38,16%
+24
+18.856
+6.518
+34,57%
+Mỗi quan sát là một lượt học; một sinh viên có thểcó nhiều lượt học. Chỉxét người còn đăng ký tại mốc.
+Giữnguyên phương án Train/Test và năm fold đã gán theo mã sinh viên. Mọi lượt học của cùng
+sinh viên thuộc cùng fold; sinh viên trong validation không xuất hiện trong phần fit của lần đánh
+giá đó. Hai thuật toán dùng đúng cùng các dòng fit/validation tại mỗi mốc. Fold kếthừa phân
+tầng theo bốn nhãn ban đầu; không chia lại theo nhãn nhịphân.
+Tiền xửlý kếthừa quy trình cũ: mã hóa biến phân loại, điền thiếu kèm cờbáo thiếu cho tỷlệnộp
+muộn, biến đổi logarit cho một sốbiến tương tác và giữcác biến sốcòn lại. Mọi bước học tham
+sốchỉđược fit trên phần huấn luyện của từng fold; không fit trước trên toàn bộTrain. Không
+đưa mã sinh viên, học phần, đợt mởlớp, fold, mốc dựđoán hoặc nhãn vào đặc trưng.
+2
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+Bảng 4: Cấu hình cơ sởthực tếcủa hai mô hình
+Thành phần
+XGBoost
+LightGBM
+Phiên bản thư viện
+3.1.3
+4.6.0
+Sốcây; tốc độhọc
+200; 0,05
+200; 0,05
+Độsâu tối đa
+5
+Không giới hạn
+Sốlá tối đa
+Theo độsâu cây
+31
+Lấy mẫu dòng/cột mỗi cây
+0,8 / 0,8
+1,0 / 1,0; không lấy mẫu dòng
+Mục tiêu
+Logistic nhịphân
+Nhịphân
+Cơ chếtính toán
+Histogram (hist)
+CPU; deterministic, force col-
+wise
+Seed; sốluồng
+42; 2
+42; 2
+Ngưỡng; trọng sốlớp
+0,5; không điều chỉnh
+0,5; không điều chỉnh
+XGBoost dùng logloss khi khai báo chỉsốnội bộ. Không chuẩn hóa thang đo, không resampling, không dừng sớm
+và không dò siêu tham số.
+Bảng 4 là cấu hình cốđịnh đã chạy, không phải cấu hình được chứng minh tối ưu. Mỗi fold khởi
+tạo một pipeline và mô hình mới, không cập nhật nối tiếp mô hình từtuần trước. Mười lượt chạy
+thửtuần 8 được giữlại khi mởrộng đủnăm mốc, tổng cộng 50 lượt fit. Xác suất cảnh báo lấy
+đúng lớp Risk, dựđoán Risk khi xác suất từ0,5 trởlên.
+2.3. Chỉsốđánh giá
+F1 Risk là chỉsốchính đểdiễn giải trong báo cáo này: kết hợp Precision và Recall của nhóm
+nguy cơ. Recall Risk đo mức bao phủngười thực sựRisk; Precision Risk đo tỷlệcảnh báo
+đúng. Quan tâm riêng đến lớp Risk phù hợp với mục tiêu hỗtrợsớm, vì bỏsót sinh viên nguy cơ
+và phát cảnh báo nhầm gây ra hai loại chi phí khác nhau. F1 không thay thếviệc xem riêng hai
+chỉsốnày hoặc cân nhắc nguồn lực hỗtrợ.
+Macro-F1 trung bình F1 hai lớp với trọng sốbằng nhau; Balanced Accuracy trung bình
+Recall hai lớp, giúp kiểm tra mức cân bằng ngoài riêng lớp Risk. Average Precision (AP) tóm
+tắt đường Precision–Recall từxác suất Risk và phản ánh khảnăng xếp hạng nguy cơ. Accuracy
+chỉđược lưu như chỉsốtham khảo, không dùng làm căn cứduy nhất.
+Các bảng hiệu năng báo cáo trung bình (TB) ± độlệch chuẩn mẫu (ĐLC) qua năm validation
+fold. Chênh lệch được tính trên từng cặp cùng fold rồi mới tổng hợp. ĐLC không phải khoảng tin
+cậy. Dựđoán ngoài fold (OOF) là dựđoán cho lượt học chưa được dùng đểfit mô hình tương
+ứng; mỗi lượt học có đúng một OOF tại mỗi mốc/mô hình. Ma trận nhầm lẫn và đường PR gộp
+dùng toàn bộOOF, được ghi rõ đểphân biệt với trung bình chỉsốtheo fold. Test chưa được
+dùng trong bất kỳbước đánh giá nào.
+3
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+Phần 3. Kết quảvà phân tích
+3.1. Kết quảtại năm mốc dựđoán
+Bảng 5 trình bày trực tiếp ba chỉsốcủa nhóm Risk. F1 Risk của XGBoost tăng từ0,6077 ởtuần
+4 lên 0,7388 ởtuần 24; LightGBM tăng từ0,6082 lên 0,7374. Đây là xu hướng mô tảtrên các
+đoàn hệtương ứng, không phải phép đo mức cải thiện trên một tập lượt học cốđịnh.
+Bảng 5: Kết quảnhóm Risk: trung bình ± ĐLC mẫu của năm fold
+Tuần
+Mô hình
+F1 Risk
+Recall Risk
+Precision Risk
+4
+XGBoost
+0,6077 ± 0,0102
+0,5472 ± 0,0180
+0,6838 ± 0,0095
+4
+LightGBM
+0,6082 ± 0,0073
+0,5507 ± 0,0123
+0,6793 ± 0,0089
+8
+XGBoost
+0,6310 ± 0,0100
+0,5552 ± 0,0160
+0,7309 ± 0,0050
+8
+LightGBM
+0,6338 ± 0,0083
+0,5610 ± 0,0165
+0,7289 ± 0,0116
+12
+XGBoost
+0,6472 ± 0,0050
+0,5612 ± 0,0100
+0,7646 ± 0,0148
+12
+LightGBM
+0,6470 ± 0,0058
+0,5659 ± 0,0101
+0,7555 ± 0,0162
+16
+XGBoost
+0,6785 ± 0,0116
+0,5939 ± 0,0173
+0,7918 ± 0,0166
+16
+LightGBM
+0,6814 ± 0,0105
+0,6003 ± 0,0133
+0,7881 ± 0,0171
+24
+XGBoost
+0,7388 ± 0,0099
+0,6483 ± 0,0120
+0,8587 ± 0,0088
+24
+LightGBM
+0,7374 ± 0,0061
+0,6479 ± 0,0099
+0,8558 ± 0,0089
+Chỉsốtrên thang 0–1; ngưỡng cảnh báo 0,5. ĐLC được tính với mẫu sốn −1, n = 5.
+Hình 1: F1 Risk và Macro-F1 theo mốc dựđoán. Điểm và thanh sai sốlà TB và ĐLC mẫu qua năm fold;
+hai chỉsốcó ý nghĩa khác nhau.
+Hình 1 cho thấy hai mô hình có quỹđạo điểm gần nhau. F1 Risk thấp hơn Macro-F1 tại mọi
+mốc vì F1 của nhóm Risk thấp hơn F1 của Non-risk. Do đó, nhìn riêng Macro-F1 có thểchưa
+thểhiện đầy đủhạn chếphát hiện nhóm cần hỗtrợ. Ngay ởtuần 24, Recall Risk vẫn chỉkhoảng
+0,65, mặc dù Precision Risk đã xấp xỉ0,86.
+4
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+Các chỉsốbổsung ởBảng 6 cho thấy hiệu năng trung bình hai nhóm và chất lượng xếp hạng.
+Macro-F1 XGBoost đạt 0,7080 ởtuần 8; LightGBM đạt 0,7093. Balanced Accuracy tương ứng là
+0,7041 và 0,7054. Chênh lệch nhỏcủng cốnhận xét rằng chưa có thuật toán vượt trội toàn diện.
+Bảng 6: Hiệu năng hai nhóm và khảnăng xếp hạng nguy cơ
+Tuần
+Mô hình
+Macro-F1
+Balanced
+Accuracy
+AP
+4
+XGBoost
+0,6751 ± 0,0058
+0,6740 ± 0,0054
+0,7144 ± 0,0042
+4
+LightGBM
+0,6741 ± 0,0063
+0,6730 ± 0,0058
+0,7115 ± 0,0062
+8
+XGBoost
+0,7080 ± 0,0067
+0,7041 ± 0,0064
+0,7545 ± 0,0055
+8
+LightGBM
+0,7093 ± 0,0044
+0,7054 ± 0,0044
+0,7522 ± 0,0062
+12
+XGBoost
+0,7298 ± 0,0045
+0,7228 ± 0,0040
+0,7791 ± 0,0052
+12
+LightGBM
+0,7284 ± 0,0052
+0,7217 ± 0,0047
+0,7771 ± 0,0064
+16
+XGBoost
+0,7587 ± 0,0090
+0,7487 ± 0,0086
+0,8057 ± 0,0038
+16
+LightGBM
+0,7600 ± 0,0087
+0,7503 ± 0,0080
+0,8060 ± 0,0063
+24
+XGBoost
+0,8125 ± 0,0064
+0,7960 ± 0,0066
+0,8583 ± 0,0067
+24
+LightGBM
+0,8115 ± 0,0047
+0,7951 ± 0,0047
+0,8561 ± 0,0072
+Trung bình ± ĐLC mẫu trên năm fold; tất cảchỉsốtrên thang 0–1. AP sửdụng xác suất Risk.
+AP của XGBoost cao hơn LightGBM ởtuần 4, 8, 12 và 24; LightGBM nhỉnh hơn tại tuần 16.
+Chẳng hạn tuần 8, AP XGBoost là 0,7545, so với 0,7522 của LightGBM, trong khi F1 Risk của
+LightGBM cao hơn. Điều này không mâu thuẫn: AP xét thứhạng qua nhiều ngưỡng, còn F1
+Risk đang đánh giá quyết định tại ngưỡng cốđịnh 0,5. AP không trực tiếp cho biết xác suất đã
+được hiệu chỉnh tốt hay chưa.
+ĐLC F1 Risk qua các mốc nằm trong khoảng 0,0050–0,0116 với XGBoost và 0,0058–0,0105 với
+LightGBM. LightGBM có ĐLC F1 Risk thấp hơn ởbốn trong năm mốc, ngoại lệtuần 12. Điều
+này mô tảmức dao động nhỏhơn trong các fold hiện có, không bảo đảm ổn định hơn trên dữ
+liệu tương lai hoặc chứng minh ưu thếcó ý nghĩa thống kê.
+Cần đọc xu hướng thời gian cùng Bảng 3: tổng lượt học giảm từ22.042 xuống 18.856, còn tỷlệ
+Risk giảm từ44,04% xuống 34,57%. Người đã rút trước mốc không còn nằm trong đoàn hệđánh
+giá sau đó. Vì vậy, điểm sốtăng có thểđồng thời phản ánh thời gian quan sát dài hơn và sựthay
+đổi thành phần mẫu. Các kết quảnày chưa tách được hai ảnh hưởng đó.
+5
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+3.2. So sánh hiệu năng hai thuật toán
+Theo F1 Risk, LightGBM cao hơn ởtuần 4, 8 và 16; XGBoost cao hơn ởtuần 12 và 24. Bảng 7
+trình bày chênh lệch ghép cặp trên cùng fold. Tại tuần 4, chênh lệch F1 Risk trung bình là
++0,0004, nhưng LightGBM chỉcao hơn ở2/5 fold. Ưu thếvềđiểm trung bình vì vậy không đồng
+nghĩa thắng trên phần lớn fold.
+Bảng 7: Chênh lệch ghép cặp: LightGBM trừXGBoost trên cùng fold
+Tuần
+∆F1 Risk
+∆Recall Risk
+∆Precision Risk
+Sốfold tăng
+F1 Risk
+4
++0,0004 ± 0,0037
++0,0034 ± 0,0068
+−0,0045 ± 0,0060
+2/5
+8
++0,0029 ± 0,0060
++0,0058 ± 0,0059
+−0,0021 ± 0,0095
+3/5
+12
+−0,0002 ± 0,0031
++0,0047 ± 0,0052
+−0,0092 ± 0,0035
+2/5
+16
++0,0029 ± 0,0059
++0,0064 ± 0,0076
+−0,0037 ± 0,0040
+3/5
+24
+−0,0013 ± 0,0066
+−0,0003 ± 0,0085
+−0,0029 ± 0,0051
+2/5
+Chênh lệch trên thang 0–1, báo cáo TB ± ĐLC mẫu của năm cặp; không phải khoảng tin cậy.
+Hình 2: Recall Risk và Precision Risk theo mốc, với ngưỡng 0,5. Điểm và thanh sai sốlà TB và ĐLC
+mẫu của năm fold.
+LightGBM có Recall Risk cao hơn ởbốn mốc đầu, nhưng Precision Risk thấp hơn XGBoost ở
+cảnăm mốc (Hình 2). Tại tuần 8, LightGBM tăng Recall trung bình +0,0058, trong khi giảm
+Precision -0,0021. F1 Risk chỉtăng +0,0029; ưu thếnày cần được cân nhắc cùng chi phí cảnh
+báo nhầm.
+Ởtuần 8, Recall LightGBM cao hơn ở5/5 fold, còn F1 Risk cao hơn ở3/5 fold. Macro-F1 và
+Balanced Accuracy đều nghiêng nhẹvềLightGBM tại tuần 8 và 16, nhưng nghiêng vềXGBoost
+ởba mốc còn lại. Hai chỉsốnày không củng cốkết luận một mô hình tốt hơn ởmọi mục tiêu.
+ĐLC của chênh lệch F1 Risk tại tuần 8 lớn hơn giá trịtrung bình; các fold có phần fit chồng lấp.
+Báo cáo chỉso sánh mô tả, chưa kiểm định giảthuyết và không khẳng định khác biệt có ý nghĩa
+thống kê.
+6
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+3.3. Phân tích ma trận nhầm lẫn tuần 8
+Tuần 8 được chọn đểphân tích sai sốvì vẫn là mốc cảnh báo tương đối sớm và đã có thời gian
+tích lũy hành vi học tập. Hình 3 sửdụng cùng thứtựnhãn [0, 1] và thang màu; hàng là nhãn
+thực tế, cột là nhãn dựđoán. Mỗi ô ghi tỷlệchuẩn hóa theo hàng và sốđếm gốc.
+Hình 3: Ma trận nhầm lẫn tuần 8 trên OOF gộp. 0 = Non-risk, 1 = Risk; tỷlệtheo hàng và sốlượt học,
+thang màu chung 0–1.
+Bảng 8: Sốđếm ma trận nhầm lẫn tuần 8 trên OOF gộp
+Mô hình
+TN
+FP
+FN
+TP
+XGBoost
+10.522
+1.814
+3.947
+4.927
+LightGBM
+10.481
+1.855
+3.895
+4.979
+Lớp dương là Risk. TN/FP thuộc Non-risk thực tế; FN/TP thuộc Risk thực tế. Không phải trung bình fold.
+Theo Bảng 8, trong 8.874 lượt học Risk, XGBoost nhận diện đúng (TP) 4.927 và bỏsót (FN)
+3.947; LightGBM nhận diện đúng 4.979 và bỏsót 3.895. Tỷlệbỏsót Risk lần lượt là 44,48% và
+43,89%. Như vậy, cảhai mô hình vẫn chưa phát hiện được hơn bốn trong mười lượt học nguy cơ
+tại ngưỡng hiện tại.
+Với Non-risk, XGBoost có 10.522 lượt đúng (TN) và 1.814 lượt cảnh báo nhầm (FP); LightGBM
+có 10.481 TN và 1.855 FP. Tỷlệcảnh báo nhầm trong Non-risk tăng từ14,70% lên 15,04% khi
+chuyển sang LightGBM.
+Tổng sốcảnh báo của LightGBM là 6.834, so với 6.741 của XGBoost. Chênh lệch ròng gồm 52
+TP và 41 FP tăng thêm. Đây là chênh lệch tổng số, không hàm ý tập người được cảnh báo của
+mô hình này bao hàm tập của mô hình kia. Precision OOF gộp tương ứng là 72,86% và 73,09%.
+Các tỷlệtừsốđếm gộp có thểkhác nhẹtrung bình năm fold ởBảng 5; không thay thếlẫn nhau
+khi báo cáo.
+7
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+3.4. Khảnăng cảnh báo sớm ởtuần 4 và tuần 8
+Hai mốc đầu có ý nghĩa vì cho phép xem xét hỗtrợkhi quá trình học vẫn đang diễn ra. Đổi
+lại, dữliệu hành vi còn hạn chếvà khảnăng bỏsót cao. Việc ưu tiên mốc sớm là lựa chọn theo
+mục tiêu ứng dụng, không phải kết luận rằng dựđoán sớm đã làm cải thiện kết quảhọc tập; thí
+nghiệm chưa đánh giá tác động của bất kỳbiện pháp can thiệp nào.
+Hình 4: Đường Precision–Recall từOOF gộp tại tuần 4 và 8. Chấm tròn là ngưỡng 0,5; đường đứt là tỷ
+lệRisk của đoàn hệ. AP trong chú giải tính trên OOF gộp, khác AP trung bình fold ởBảng 6.
+Ởtuần 4, F1 Risk của XGBoost và LightGBM lần lượt là 0,6077 và 0,6082; Recall Risk là 0,5472
+và 0,5507. LightGBM có thêm ròng 33 TP nhưng cũng thêm 67 FP trên OOF gộp. Mức tăng F1
+Risk rất nhỏvà không nhất quán giữa các fold; chưa đủcơ sởđểưu tiên LightGBM rõ ràng ở
+riêng mốc này.
+Đến tuần 8, F1 Risk đạt 0,6310 với XGBoost và 0,6338 với LightGBM. LightGBM có Recall cao
+hơn ởcảnăm fold, trong khi Precision trung bình giảm nhẹtừ0,7309 xuống 0,7289. Vì vậy, nếu
+mục tiêu ưu tiên bao phủRisk và chấp nhận sốcảnh báo tăng, LightGBM là ứng viên hợp lý
+đểđánh giá tiếp ởmốc này. Nếu năng lực hỗtrợhạn chế, lợi thếPrecision và AP của XGBoost
+cũng cần được giữtrong quá trình cân nhắc.
+Hình 4 cho thấy hai đường PR gần nhau, phù hợp với mức chênh lệch AP nhỏ. Các đường này
+chỉmô tảkhảnăng xếp hạng từdựđoán đã lưu; không dùng đểlựa chọn lại ngưỡng trong báo
+cáo. Một ngưỡng làm tăng Recall có thểtạo thêm FP, cần khảo sát riêng bằng Train CV với tiêu
+chí nguồn lực rõ ràng trước khi xem Test.
+Mặc dù tuần 24 có điểm sốcao nhất trong các mốc đã khảo sát, kết quảđến muộn hơn và đoàn
+hệđã thay đổi. Không mặc định đây là phương án phù hợp nhất cho cảnh báo sớm. Kết luận
+thực hành hiện tại chỉlà lựa chọn ứng viên theo mục tiêu, chưa là xác nhận mô hình đủđiều
+kiện triển khai.
+8
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+Phần 4. Kết luận và định hướng hoàn thiện
+4.1. Kết quảđạt được
+Đã hoàn thành 50 lượt huấn luyện XGBoost và LightGBM cho bài toán Risk/Non-risk, dùng 23
+đặc trưng, năm mốc và năm fold theo sinh viên giữnguyên. Nhãn, xác suất lớp Risk, tính đầy đủ
+OOF và các chỉsốđã được đối chiếu; toàn bộkết quảtrong báo cáo lấy từthực nghiệm đã lưu.
+Hai mô hình có hiệu năng gần nhau. LightGBM cao hơn vềF1 Risk ởba mốc và Recall Risk ở
+bốn mốc đầu; XGBoost cao hơn vềPrecision ởcảnăm mốc. Tại tuần 8, F1 Risk của LightGBM
+là 0,6338, Recall Risk là 0,5610, đi kèm Precision Risk 0,7289. OOF gộp cho thấy giảm ròng 52
+ca bỏsót nhưng tăng 41 cảnh báo nhầm so với XGBoost. Đây là đánh đổi có thểđịnh lượng,
+không phải ưu thếtoàn diện.
+Đềxuất tiếp tục đánh giá LightGBM cho cảnh báo ởtuần 8 nếu ưu tiên Recall Risk,
+đồng thời giữXGBoost đểđối chiếu khi chốt tiêu chí cảnh báo và nguồn lực hỗtrợ. Ởtuần 4, lợi
+thếF1 Risk của LightGBM quá nhỏvà không nhất quán giữa các fold đểđưa ra ưu tiên rõ ràng.
+Chưa có căn cứtuyên bốđã chọn được mô hình cuối cùng tối ưu.
+4.2. Hạn chế
+Kết quảmới dựa trên Train CV, chưa đánh giá Test độc lập; các fold có phần fit chồng lấp và
+chênh lệch giữa hai thuật toán chưa được kiểm định ý nghĩa thống kê. Cấu hình cơ sở, bộ23 đặc
+trưng và ngưỡng 0,5 chưa được chứng minh tối ưu; chưa dò siêu tham số, hiệu chỉnh xác suất hay
+khảo sát nhiều ngưỡng. Tỷlệbỏsót Risk tại tuần 8 vẫn khoảng 44%, là hạn chếtrực tiếp của
+khảnăng cảnh báo hiện tại.
+Đoàn hệvà tỷlệRisk thay đổi theo mốc, nên chưa thểtách tác động của thời gian quan sát
+khỏi thay đổi thành phần mẫu. Ánh xạhai nhãn Risk làm mất khảnăng phân biệt riêng Fail và
+Withdrawn; chưa đánh giá xem các nhóm con được phát hiện đồng đều hay không. Chưa có so
+sánh trực tiếp với LR/RF được huấn luyện lại cho nhãn nhịphân và cũng chưa đo hiệu quảcan
+thiệp trên hệthống thực tế. Các giảđịnh vềthời điểm sẵn có của thông tin nền và lịch học vẫn
+kếthừa từgiai đoạn xây dựng đặc trưng.
+4.3. Công việc tiếp theo
+Các bước còn lại được sắp xếp ởBảng 9. Mọi lựa chọn mô hình, ngưỡng và tiêu chí cần được cố
+định trước khi đánh giá Test độc lập.
+9
+
+Phân tích dữliệu học tập trên LMS
+Báo cáo tiến độtuần 7
+Bảng 9: Công việc ưu tiên trước khi hoàn thiện Project I
+STT
+Công việc
+Kết quảcần đạt
+1
+Chốt mục tiêu cảnh báo
+Xác định ưu tiên F1/Recall Risk và mức cảnh báo nhầm có
+thểchấp nhận.
+2
+Cốđịnh phương án
+Chốt mô hình, mốc dựđoán, cấu hình và ngưỡng bằng Train;
+giữTest độc lập.
+3
+Đánh giá cuối
+Huấn luyện phương án đã chốt trên Train, đánh giá một lần
+trên Test và phân tích sai số.
+4
+Phân tích tổng quát hóa
+Đối chiếu CV với Test; xác định phạm vi áp dụng và hạn chế
+khi chuyển bối cảnh.
+5
+Hoàn thiện báo cáo
+Tổng hợp thiết kế, bằng chứng thực nghiệm và kết luận của
+Project I.
+Tài liệu tham khảo
+[1] Kuzilek, J., Hlosta, M., & Zdrahal, Z. (2017). Open University Learning Analytics dataset.
+Scientific Data, 4, 170171. https://doi.org/10.1038/sdata.2017.171.
+[2] Chen, T., & Guestrin, C. (2016). XGBoost: A Scalable Tree Boosting System. Proceedings of
+KDD 2016, 785–794. https://doi.org/10.1145/2939672.2939785.
+[3] Ke, G., Meng, Q., Finley, T., Wang, T., Chen, W., Ma, W., Ye, Q., & Liu, T.-
+Y. (2017). LightGBM: A Highly Efficient Gradient Boosting Decision Tree. Advances
+in Neural Information Processing Systems, 30. https://papers.neurips.cc/paper/
+6907-lightgbm-a-highly-efficient-gradient-boosting-decision-tree.
+10

@@ -1,0 +1,1342 @@
+% Báo cáo trình bày miệng Project I, tuần 3 và tuần 4.
+% Trình biên dịch: pdfLaTeX. Hình được lấy từ báo cáo nguồn tuần 3 và tuần 4,
+% đóng gói trong thư mục figures/ để dùng trực tiếp khi tải lên Overleaf.
+% Bìa trắng với logo và họa tiết HUST được dùng nhất quán dù project có theme gốc hay không.
+% Các trang nội dung vẫn dùng theme HUST nếu có, hoặc nhánh fallback xanh–đỏ.
+% Phần 01 tổng hợp tiến độ, phần 02 khảo sát, phần 03 tiền xử lý,
+% phần 04 chuẩn bị mô hình. Chưa báo cáo kết quả huấn luyện mô hình dự đoán.
+\documentclass[t,aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{vietnam}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx,multirow,colortbl}
+\usepackage{graphicx}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\pgfplotsset{compat=1.18}
+\definecolor{HustBlue}{HTML}{093B64}
+\definecolor{HustRed}{HTML}{AB2639}
+\definecolor{HustGold}{HTML}{C99A43}
+\definecolor{HustCoverBlue}{HTML}{005D8D}
+\definecolor{ChartBlue}{HTML}{277DA8}
+\definecolor{ChartGreen}{HTML}{47976A}
+\definecolor{ChartOrange}{HTML}{DE963F}
+\definecolor{ChartGray}{HTML}{616D76}
+\definecolor{CardBlue}{HTML}{347BEC}
+\setbeamercolor{card week3}{fg=white,bg=CardBlue}
+\setbeamercolor{card week4}{fg=white,bg=HustBlue}
+\setbeamercolor{card body}{fg=black,bg=gray!4}
+\setbeamercolor{progress callout}{fg=black,bg=gray!9}
+\def\slideContentLeftMargin{0.5cm}
+\def\slideContentRightMargin{1cm}
+\def\hustHeaderHeight{1cm}
+\def\slideContentBotMargin{3.5cm}
+\IfFileExists{beamerthemeHUST.sty}{%
+  \def\CoverAuthorColor{black}
+  \def\CoverInstituteColor{blue}
+  \usepackage[blue,169]{beamerthemeHUST}
+  \renewcommand{\titlePageTitleX}{-0.5cm}
+  \renewcommand{\titlePageTitleY}{-0.5cm}
+  \renewcommand{\hustTitleAlign}{\alignLeft}
+  \renewcommand{\hustSubtitleAlign}{\alignLeft}
+  \renewcommand{\hustAuthorAlign}{\alignLeft}
+  \renewcommand{\hustInstAlign}{\alignLeft}
+}{%
+  \def\CoverAuthorColor{white}
+  \def\CoverInstituteColor{white}
+  \usetheme{default}
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamercolor{normal text}{fg=black,bg=white}
+  \setbeamercolor{structure}{fg=HustBlue}
+  \setbeamercolor{frametitle}{fg=white,bg=HustBlue}
+  \setbeamercolor{item}{fg=HustRed}
+  \setbeamertemplate{itemize item}{\color{HustRed}$\blacktriangleright$}
+  \setbeamertemplate{itemize subitem}{\color{HustBlue}$\bullet$}
+  \setbeamertemplate{frametitle}{%
+    \nointerlineskip
+    \begin{beamercolorbox}[wd=\paperwidth,ht=0.86cm,dp=0.14cm,leftskip=0.48cm]{frametitle}%
+      \usebeamerfont{frametitle}\insertframetitle
+    \end{beamercolorbox}%
+    {\color{HustRed}\rule{\paperwidth}{1.3pt}}%
+  }
+  \setbeamertemplate{footline}{%
+    \hfill{\color{HustBlue}\footnotesize Project I - OULAD \hspace{1em} Tuần 3 \hspace{1.5em} \insertframenumber/\inserttotalframenumber \hspace{0.6cm}}
+    \vspace{0.14cm}%
+  }
+  \setbeamersize{text margin left=0.63cm,text margin right=0.63cm}
+  \newcommand{\husttitlepage}{%
+    \begin{frame}[plain]
+      \begin{tikzpicture}[remember picture,overlay]
+        \fill[HustBlue] (current page.south west) rectangle (current page.north east);
+        \fill[HustRed] (current page.south west) rectangle ([xshift=0.16cm]current page.north west);
+        \draw[HustGold,line width=1.5pt] ([xshift=0.9cm,yshift=-6.4cm]current page.north west) --
+          ([xshift=-0.9cm,yshift=-6.4cm]current page.north east);
+      \end{tikzpicture}
+      \vspace{0.55cm}
+      {\color{HustGold}\large\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI -- SOICT\par}
+      \vspace{1.05cm}
+      {\color{white}\LARGE\bfseries\inserttitle\par}
+      \vspace{0.48cm}
+      {\color{white}\large\insertsubtitle\par}
+      \vspace{1.1cm}
+      {\color{white}\normalsize\insertauthor\par}
+      \vspace{0.18cm}
+      {\color{HustGold}\normalsize\insertinstitute\par}
+    \end{frame}
+  }
+  \newcommand{\resetPageCount}{\setcounter{framenumber}{0}}
+  \newcommand{\showPageNumber}{}
+  \newcommand{\useStyleHustFull}{}
+  \newcommand{\useThinBar}{}
+}
+\setbeameroption{hide notes}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\src}[1]{\par\smallskip{\tiny\color{gray}Nguồn: #1}}
+\newcommand{\imp}[1]{\textcolor{HustBlue}{\textbf{#1}}}
+\newcommand{\warn}[1]{\textcolor{HustRed}{\textbf{#1}}}
+\newcommand{\mymono}[1]{{\ttfamily\small #1}}
+% Bìa kiểu mẫu tuần 1: nền trắng có logo và vòng chấm xanh.
+% Chỉ background là hình; toàn bộ chữ vẫn chỉnh sửa trực tiếp trong TeX.
+\newcommand{\HustWhiteTitlePage}{%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=south west,inner sep=0] at (current page.south west) {\includegraphics[width=\paperwidth,height=\paperheight]{figures/cover_hust_white.png}};
+      \node[anchor=north west,inner sep=0,text width=10.1cm,align=left] at ([xshift=0.78cm,yshift=-1.86cm]current page.north west) {%
+        {\sffamily\bfseries\fontsize{27}{31}\selectfont\color{HustCoverBlue}%
+        CẢNH BÁO SỚM\\KẾT QUẢ HỌC TẬP\\TỪ DỮ LIỆU LMS\par}%
+      };
+      \node[anchor=north west,inner sep=0,text width=10.7cm,align=left] at ([xshift=0.78cm,yshift=-5.20cm]current page.north west) {%
+        {\sffamily\bfseries\fontsize{15}{19}\selectfont\color{black!78}%
+        Báo cáo tiến độ tuần 3 và tuần 4\par}%
+      };
+      \node[anchor=north west,inner sep=0,text width=8.8cm,align=left] at ([xshift=0.78cm,yshift=-5.88cm]current page.north west) {%
+        {\sffamily\bfseries\fontsize{15}{18}\selectfont\color{HustCoverBlue}Người thực hiện:\par}
+        \vspace{0.11cm}
+        {\sffamily\fontsize{12.5}{16}\selectfont\color{black!88}Nguyễn Thái Bình -- 202416136\par}
+        {\sffamily\fontsize{12.5}{16}\selectfont\color{black!88}GVHD: Nguyễn Thị Thu Giang\par}
+        {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{HustCoverBlue}IT1-03\par}
+        {\sffamily\bfseries\fontsize{12}{15}\selectfont\color{HustRed}ONE LOVE. ONE FUTURE.\par}%
+      };
+    \end{tikzpicture}
+  \end{frame}%
+}
+% Khung tiêu đề kiểu HUST tham khảo: nhãn phần vàng, tiêu đề trắng, đường đỏ.
+\newcommand{\useReportPresentationStyle}{%
+  \setbeamercolor{frametitle}{fg=white,bg=HustBlue}%
+  \setbeamertemplate{frametitle}{%
+    \nointerlineskip
+    \begin{beamercolorbox}[wd=\paperwidth,ht=0.90cm,dp=0.14cm,leftskip=0.64cm]{frametitle}%
+      \vspace{0.05cm}{\color{HustGold}\tiny\bfseries\insertsectionhead}\par
+      \vspace{0.01cm}{\color{white}\large\bfseries\insertframetitle}\par
+    \end{beamercolorbox}%
+    {\color{HustRed}\rule{\paperwidth}{1.5pt}}%
+  }%
+  \setbeamertemplate{footline}{%
+    {\color{HustRed}\rule{\paperwidth}{0.65pt}}%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=0.23cm,dp=0.15cm,leftskip=0.65cm,rightskip=0.60cm]{normal text}%
+      {\color{HustBlue}\tiny\bfseries ĐẠI HỌC BÁCH KHOA HÀ NỘI}%
+      \hfill {\color{HustBlue}\tiny Project I -- OULAD \quad Tuần 3--4}%
+      \hfill {\color{HustBlue}\scriptsize\insertframenumber/\inserttotalframenumber}%
+    \end{beamercolorbox}%
+  }%
+}
+\title{BÁO CÁO TIẾN ĐỘ TUẦN 3 VÀ TUẦN 4\\DỮ LIỆU VÀ CHUẨN BỊ MÔ HÌNH}
+\subtitle{Phân tích dữ liệu học tập và dự đoán sớm kết quả học tập của sinh viên trên nền tảng LMS}
+\author{\textcolor{\CoverAuthorColor}{Nguyễn Thái Bình -- 202416136}}
+\institute{\textcolor{\CoverInstituteColor}{GVHD: Nguyễn Thị Thu Giang}}
+\date{}
+
+
+\begin{document}
+\HustWhiteTitlePage
+\resetPageCount
+\showPageNumber
+\useStyleHustFull
+\useThinBar
+\useReportPresentationStyle
+
+% 1 - progress summary in the two-card reference layout
+\section{PHẦN 01: TIẾN ĐỘ TỔNG THỂ}
+\begin{frame}{Tổng hợp tiến độ hoàn thành tuần 3 và tuần 4}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,ht=0.40cm,dp=0.12cm,center]{card week3}
+{\small\bfseries TUẦN 3: KHẢO SÁT DỮ LIỆU}
+\end{beamercolorbox}
+\begin{beamercolorbox}[wd=\linewidth,sep=0.12cm]{card body}
+\begin{minipage}[t][3.60cm][t]{\linewidth}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.11cm}
+\item \textbf{Cấu trúc:} 7 bảng, 43 cột; xác định khóa và đơn vị lượt học.
+\item \textbf{Phân phối:} bốn nhãn, nhân khẩu học, điểm và tương tác VLE.
+\item \textbf{Chất lượng:} thiếu, trùng, ngoại lai và tính liên kết dữ liệu.
+\item \textbf{Xử lý:} chuẩn hóa IMD, giữ các trường hợp chưa xác minh lỗi.
+\item \textbf{Tích hợp:} 5 mốc dự đoán; tạo 23 đặc trưng ứng viên.
+\end{itemize}
+\end{minipage}
+\end{beamercolorbox}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{beamercolorbox}[wd=\linewidth,ht=0.40cm,dp=0.12cm,center]{card week4}
+{\small\bfseries TUẦN 4: CHUẨN BỊ MÔ HÌNH}
+\end{beamercolorbox}
+\begin{beamercolorbox}[wd=\linewidth,sep=0.12cm]{card body}
+\begin{minipage}[t][3.60cm][t]{\linewidth}
+\scriptsize
+\begin{itemize}\setlength{\itemsep}{0.11cm}
+\item \textbf{Chia tập:} theo sinh viên, khoảng 20\% test; 5 fold trên train.
+\item \textbf{Pipeline:} One-Hot, \texttt{log1p}, trung vị và cờ thiếu trong fold.
+\item \textbf{Đặc trưng:} giữ 20/23 ứng viên, còn 49 cột sau mã hóa.
+\item \textbf{Mất cân bằng:} khảo sát theo mốc, chuẩn bị 3 phương án.
+\item \textbf{Đối chứng:} DummyClassifier đạt macro-F1 xấp xỉ 0,25.
+\end{itemize}
+\end{minipage}
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\vspace{0.22cm}
+\begin{beamercolorbox}[wd=\textwidth,sep=0.15cm]{progress callout}
+{\small\textcolor{HustRed}{\textbf{KẾT QUẢ HAI TUẦN:}} Tuần 3 hoàn thiện dữ liệu; tuần 4 thiết lập quy trình thực nghiệm. \textbf{Chưa đánh giá mô hình dự đoán trên tập test.}}
+\end{beamercolorbox}
+\note{Tuần 3 em rà soát lại toàn bộ dữ liệu OULAD và dựng các tập theo mốc với 23 đặc trưng ứng viên. Tuần 4 em chuẩn bị chia tập theo sinh viên, pipeline xử lý chỉ fit trên train, sàng lọc còn 20 đặc trưng và chạy đối chứng DummyClassifier. Số macro-F1 0,25 là đối chứng trong kiểm định chéo trên train, không phải hiệu năng mô hình dự đoán trên tập kiểm tra. Em sẽ dành phần đầu cho các quyết định dữ liệu tuần 3, phần cuối cho thiết kế thực nghiệm tuần 4.}
+\end{frame}
+
+% =========================================================
+% TUẦN 3: RÚT GỌN THÀNH 14 FRAME
+% =========================================================
+\section{PHẦN 02: KHÁM PHÁ VÀ ĐÁNH GIÁ DỮ LIỆU}
+
+% ---------------------------------------------------------
+% 1. CẤU TRÚC
+% ---------------------------------------------------------
+\begin{frame}[t]{Cấu trúc và quy mô dữ liệu OULAD}
+\footnotesize
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{@{}lrrX@{}}
+\toprule
+\textbf{Bảng} & \textbf{Số dòng}
+& \textbf{Cột} & \textbf{Nội dung}\\
+\midrule
+courses             & 22         & 3  & Học phần, đợt học\\
+assessments         & 206        & 6  & Bài đánh giá, hạn nộp\\
+studentInfo         & 32.593     & 12 & Người học, kết quả\\
+studentRegistration & 32.593     & 5  & Đăng ký, rút học\\
+studentAssessment   & 173.912    & 5  & Bài nộp, điểm\\
+vle                 & 6.364      & 6  & Danh mục tài nguyên\\
+studentVle          & 10.655.280 & 6  & Nhật ký tương tác\\
+\midrule
+\textbf{Tổng} & \textbf{10.900.970}
+& \textbf{43} & \textbf{7 bảng nguồn}\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{block}{Đơn vị quan sát}
+\textbf{28.785 sinh viên} có \textbf{32.593 lượt học}.
+Mỗi lượt học được xác định bởi học phần, đợt học và sinh viên.
+\end{block}
+
+\note{
+43 là tổng số cột vật lý của bảy bảng, có các tên cột lặp.
+Nhật ký VLE có đơn vị bản ghi tương tác.
+Một sinh viên có thể học nhiều học phần hoặc nhiều đợt.
+Vì vậy cần phân biệt sinh viên, lượt học và sự kiện
+khi tính các tỷ lệ và tích hợp dữ liệu.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 2. QUAN HỆ
+% ---------------------------------------------------------
+\begin{frame}[t]{Quan hệ giữa bảy bảng}
+\footnotesize
+
+\begin{center}
+\includegraphics[
+    width=0.92\textwidth,
+    height=0.53\textheight,
+    keepaspectratio
+]{figures/fig_c07_01.png}
+\end{center}
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Bài nộp liên kết qua \texttt{id\_assessment};
+      tương tác liên kết qua tài nguyên \texttt{id\_site}.
+\item Kiểm tra \textbf{11 hướng khóa ngoại}:
+      \textbf{0 dòng không khớp}.
+\item Các nhánh sự kiện được tổng hợp về cấp lượt học.
+\end{itemize}
+
+\note{
+Bảng trung tâm có khóa học phần, đợt học và sinh viên.
+Bài nộp nối với assessments để xác định học phần và đợt.
+VLE nối qua học phần, đợt và id_site.
+Sáu bảng có khóa kỳ vọng không có khóa trùng.
+Không áp đặt khóa duy nhất cho log studentVle vì có thể có
+nhiều bản ghi cùng sinh viên, tài nguyên và ngày.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 3. NHÃN
+% ---------------------------------------------------------
+\begin{frame}[t]{Phân phối kết quả cuối học phần}
+\footnotesize
+
+\begin{center}
+\includegraphics[
+    width=0.95\textwidth,
+    height=0.50\textheight,
+    keepaspectratio
+]{figures/fig_c11_01.png}
+\end{center}
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.48\textwidth}
+\begin{block}{Lớp đông nhất}
+\centering
+\textbf{Pass: 37,93\%}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Lớp ít nhất}
+\centering
+\textbf{Distinction: 9,28\%}
+\end{block}
+\end{column}
+\end{columns}
+
+Tính trên \textbf{32.593 lượt học}; giữ nguyên bốn nhãn
+cho bài toán phân loại.
+
+\note{
+Bốn nhãn gồm Pass, Distinction, Fail và Withdrawn.
+Phân phối hiện tại tính trên toàn bộ lượt học gốc.
+Sau khi lọc điều kiện tham gia tại từng ngày chốt,
+tỷ lệ nhãn sẽ thay đổi.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 4. GỘP HAI SLIDE NHÂN KHẨU HỌC
+% ---------------------------------------------------------
+\begin{frame}[t]{Nhân khẩu học, học vấn và nhóm IMD}
+\footnotesize
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\centering
+\includegraphics[
+    width=\linewidth,
+    height=0.38\textheight,
+    keepaspectratio
+]{figures/fig_demographics_1.png}
+
+\begin{block}{Giới tính và nhóm tuổi}
+Nhóm tuổi dưới 35 chiếm \textbf{70,40\%} lượt học.
+\end{block}
+\end{column}
+
+\begin{column}{0.49\textwidth}
+\centering
+\includegraphics[
+    width=\linewidth,
+    height=0.38\textheight,
+    keepaspectratio
+]{figures/fig_demographics_2.png}
+
+\begin{block}{Hai mức học vấn phổ biến}
+A Level hoặc tương đương: \textbf{43,09\%}.\\
+Lower Than A Level: \textbf{40,37\%}.
+\end{block}
+\end{column}
+\end{columns}
+
+\medskip
+\textbf{IMD cần xử lý}: 1.111 lượt thiếu;
+3.516 lượt mang nhãn nguồn \texttt{10-20} cần thống nhất hậu tố \%.
+
+\note{
+Tất cả tỷ lệ tính theo 32.593 lượt học.
+Nhóm IMD 10-20 có 3.516 lượt, tương ứng 10,79 phần trăm.
+Thao tác chuẩn hóa chỉ thống nhất cách ghi thành 10-20 phần trăm,
+giữ nguyên ý nghĩa nhóm kinh tế xã hội.
+IMD thiếu được xử lý bằng Unknown và cờ thiếu.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 5. GỘP KHẢO SÁT ĐIỂM VÀ VLE
+% ---------------------------------------------------------
+\begin{frame}[t]{Khảo sát bài đánh giá và tương tác VLE}
+\footnotesize
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\centering
+\includegraphics[
+    width=\linewidth,
+    height=0.31\textheight,
+    keepaspectratio
+]{figures/fig_c15_01.png}
+
+\begin{block}{Điểm trung bình có quan sát}
+\centering
+\begin{tabular}{ccc}
+CMA & TMA & Exam\\
+\textbf{81,03} & \textbf{72,56} & \textbf{65,57}
+\end{tabular}
+
+\medskip
+Có \textbf{173 điểm thiếu} ở TMA.
+\end{block}
+\end{column}
+
+\begin{column}{0.49\textwidth}
+\centering
+\includegraphics[
+    width=\linewidth,
+    height=0.31\textheight,
+    keepaspectratio
+]{figures/fig_c17_02.png}
+
+\begin{block}{Tương tác trên LMS}
+\textbf{39.605.099 click} trên 10.655.280 dòng log.\\
+Trung vị: 2; P99: 34; cực đại: 6.977 click/dòng.
+\end{block}
+\end{column}
+\end{columns}
+
+\begin{alertblock}{Quyết định cho dự đoán sớm}
+Loại \texttt{score} khỏi đầu vào vì thiếu ngày công bố điểm.
+Giữ các giá trị click lớn để tiếp tục kiểm tra.
+\end{alertblock}
+
+\note{
+Điểm được thống kê ở cấp bài nộp.
+Chênh lệch trung bình chưa đủ kết luận độ khó của các loại bài.
+Với VLE, tỷ trọng số tài nguyên và tỷ trọng click có mẫu số khác nhau.
+Năm loại hoạt động được trình chiếu đóng góp khoảng 92 phần trăm click.
+Phân phối tổng hợp theo tuần đạt đỉnh tuần 3 và chịu ảnh hưởng
+của số lượt học hoạt động, nên cần thận trọng khi diễn giải
+thành hành vi trung bình của từng sinh viên.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 6. GỘP THỐNG KÊ THIẾU VÀ QUYẾT ĐỊNH XỬ LÝ
+% ---------------------------------------------------------
+\begin{frame}[t]{Giá trị thiếu và quy tắc xử lý}
+\scriptsize
+
+\textbf{7 thuộc tính có thiếu, tổng 34.347 ô trên dữ liệu gốc.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\textwidth}{@{}p{0.23\textwidth}r r X@{}}
+\toprule
+\textbf{Thuộc tính} & \textbf{Số thiếu}
+& \textbf{\%} & \textbf{Xử lý}\\
+\midrule
+\texttt{imd\_band}
+& 1.111 & 3,41
+& Gán \texttt{Unknown}, thêm cờ thiếu.\\
+
+\texttt{date\_registration}
+& 45 & 0,14
+& Giữ ở bảng cơ sở; loại khỏi tập theo mốc.\\
+
+\texttt{date\_unregistration}
+& 22.521 & 69,10
+& Giữ NA; xét điều kiện tham gia tại ngày chốt.\\
+
+\texttt{score}
+& 173 & 0,10
+& Giữ NA; loại điểm khỏi đặc trưng dự đoán sớm.\\
+
+\texttt{assessments.date}
+& 11 & 5,34
+& Đều thuộc Exam; giữ NA vì thiếu lịch thi.\\
+
+\texttt{week\_from},
+\texttt{week\_to}
+& 5.243/cột & 82,39
+& Giữ NA; tính tương tác từ ngày sự kiện VLE.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{block}{Thiếu được xử lý theo ý nghĩa từng trường}
+Chỉ 1.111 ô IMD được chuyển sang nhóm Unknown.
+Các trường còn lại được giữ NA hoặc xét theo điều kiện tổng hợp.
+\end{block}
+
+\note{
+Tỷ lệ trong bảng tính trên số dòng của bảng chứa thuộc tính.
+34.347 là số ô thiếu, các ô có thể nằm trên cùng một dòng.
+Theo bảng nguồn: courses thiếu 0; assessments thiếu 11;
+studentInfo thiếu 1.111; studentRegistration thiếu 22.566;
+studentAssessment thiếu 173; vle thiếu 10.486; studentVle thiếu 0.
+Tỷ lệ ô thiếu tương ứng là 0; 0,89; 0,28; 13,85; 0,02;
+27,46; 0 phần trăm.
+Trong 206 bài đánh giá có 76 CMA, 106 TMA và 24 Exam.
+CMA và TMA có đủ hạn; Exam thiếu 11 trên 24, tương ứng 45,83 phần trăm.
+Ngày rút trống được hiểu là chưa ghi nhận ngày rút.
+Không suy diễn ngày rút từ nhãn cuối kỳ hoặc điểm thiếu thành điểm 0.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 7. GỘP PHÁT HIỆN VÀ XỬ LÝ TRÙNG, NHẤT QUÁN
+% ---------------------------------------------------------
+\begin{frame}[t]{Trùng lặp và tính nhất quán dữ liệu}
+\footnotesize
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\textwidth}{@{}p{0.29\textwidth}p{0.20\textwidth}X@{}}
+\toprule
+\textbf{Kiểm tra} & \textbf{Phát hiện} & \textbf{Quyết định}\\
+\midrule
+Khóa kỳ vọng ở 6 bảng
+& 0 khóa trùng
+& Giữ cấu trúc khóa khi ghép.\\
+
+Trùng toàn bộ cột của log VLE
+& 787.170 dòng dư, 7,39\%
+& Giữ nguyên; chưa xác minh lỗi ghi nhận.\\
+
+62 quy tắc miền giá trị
+& 0 vi phạm
+& Không phát sinh sửa dữ liệu từ kiểm tra này.\\
+
+Ngày rút và nhãn cuối
+& 9 và 93 lượt
+& Ghi nhận để đối chiếu, giữ thông tin nguồn.\\
+
+VLE trước khai giảng
+& 688.988 dòng
+& Giữ nguồn; tạo đặc trưng trong cửa sổ $[0,t]$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{block}{Nguyên tắc xử lý}
+Chỉ sửa hoặc xóa khi có căn cứ xác nhận lỗi dữ liệu.
+Ghi nhận các trường hợp chưa xác minh.
+\end{block}
+
+\note{
+9 lượt có ngày rút nhưng nhãn khác Withdrawn;
+93 lượt mang nhãn Withdrawn nhưng thiếu ngày rút.
+Log VLE trùng toàn bộ cột chưa đủ xác nhận lỗi:
+có thể tồn tại nhiều lượt tương tác cùng tài nguyên trong ngày.
+Giữ log đồng nghĩa tổng click có thể chịu ảnh hưởng
+nếu nguồn thực sự ghi lặp sai; đây là giới hạn cần nêu.
+11 hướng khóa ngoại đã kiểm tra đều khớp.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 8. NGOẠI LAI
+% ---------------------------------------------------------
+\begin{frame}[t]{Khảo sát ngoại lai và quyết định giữ dữ liệu}
+\footnotesize
+
+\[
+\mathrm{IQR}=Q_3-Q_1,\qquad
+[L,U]=[Q_1-1{,}5\,\mathrm{IQR},\;Q_3+1{,}5\,\mathrm{IQR}]
+\]
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Biến} & \textbf{Ngưỡng dưới}
+& \textbf{Ngưỡng trên} & \textbf{Số bị gắn cờ}\\
+\midrule
+Điểm bài nộp       & 27,50 & 127,50 & 3.813 thấp\\
+Số tín chỉ         & $-30$ & 210    & 350 cao\\
+Số lần học trước   & 0     & 0      & 4.172 cao\\
+Click mỗi dòng log & $-2$  & 6      & 1.314.646 cao\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{block}{Diễn giải với biến đếm}
+Số lần học trước có $Q_1=Q_3=0$,
+nên mọi giá trị dương đều bị gắn cờ.
+Cờ IQR cần được xem cùng ý nghĩa nghiệp vụ.
+\end{block}
+
+\textbf{Quyết định}: giữ các quan sát,
+không cắt ngưỡng hoặc loại dòng chỉ vì vượt IQR.
+
+\note{
+Các cặp Q1, Q3 lần lượt:
+score 65 và 90; studied_credits 60 và 120;
+num_of_prev_attempts 0 và 0; sum_click 1 và 3.
+Điểm có 3.813 quan sát dưới ngưỡng và 0 trên ngưỡng.
+Ba biến còn lại có 0 quan sát dưới ngưỡng.
+Việc giữ giá trị nguồn bảo toàn các hành vi cực đoan
+chưa có bằng chứng là sai.
+}
+\end{frame}
+
+
+\section{PHẦN 03: TIỀN XỬ LÝ VÀ TÍCH HỢP}
+
+% ---------------------------------------------------------
+% 9. CHUẨN HÓA
+% ---------------------------------------------------------
+\begin{frame}[t]{Chuẩn hóa cấu trúc, nhãn và thời gian}
+\footnotesize
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}X@{}}
+\toprule
+\textbf{Đối tượng} & \textbf{Thao tác đã thực hiện}\\
+\midrule
+Kiểu dữ liệu
+& Đối chiếu 38 trường; dùng \texttt{Int64} hỗ trợ NA
+  cho các trường nguyên phù hợp và kiểu chuỗi cho nhãn.\\
+
+Nhãn IMD
+& Chuẩn hóa 3.516 giá trị \texttt{10-20}
+  thành \texttt{10-20\%};
+  gán Unknown cho 1.111 lượt thiếu.\\
+
+Ngày tương đối
+& Giữ đơn vị ngày so với đầu học phần.
+  Năm ngày chốt là 27, 55, 83, 111 và 167.\\
+
+Cửa sổ sự kiện
+& Chỉ tổng hợp bài nộp và click trong $[0,t]$
+  với $t$ là ngày chốt.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{block}{Chuyển tiếp sang tuần 4}
+Mã hóa, điền thiếu có học tham số và biến đổi đầu vào
+được triển khai trong pipeline sau khi chia tập.
+\end{block}
+
+\note{
+Chuẩn hóa kiểu dữ liệu có đối chiếu lại giá trị và vị trí NA.
+Điểm và trọng số giữ kiểu số phù hợp.
+Chuẩn hóa IMD chỉ thay cách ghi.
+OULAD sử dụng ngày tương đối, nên giữ hệ quy chiếu này.
+Thông tin nền được giả định có sẵn từ đầu đợt học,
+vì nguồn thiếu lịch sử cập nhật.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 10. TÍCH HỢP
+% ---------------------------------------------------------
+\begin{frame}[t]{Tích hợp dữ liệu về cấp lượt học}
+\footnotesize
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}p{0.19\textwidth}p{0.32\textwidth}X@{}}
+\toprule
+\textbf{Nhánh} & \textbf{Nguồn} & \textbf{Cách xử lý}\\
+\midrule
+Bảng cơ sở
+& studentInfo, studentRegistration, courses
+& Ghép theo khóa phù hợp để tạo một dòng mỗi lượt học.\\
+
+Bài nộp
+& studentAssessment + assessments
+& Chọn TMA/CMA, \texttt{is\_banked=0},
+  ngày nộp thuộc $[0,t]$; tạo 4 đặc trưng.\\
+
+Tương tác
+& studentVle + vle
+& Chọn sự kiện trong $[0,t]$;
+  tạo 8 đặc trưng VLE.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{block}{Nguyên tắc ghép}
+Tổng hợp từng nhánh sự kiện theo lượt học trước,
+sau đó ghép 1:1 vào bảng cơ sở tại mỗi mốc.
+\end{block}
+
+\textbf{Đầu vào $X$ loại trừ}
+mã định danh, \texttt{score}, ngày rút và \texttt{final\_result}.
+
+\note{
+Khóa lượt học gồm code_module, code_presentation, id_student.
+Bài nộp nối qua id_assessment.
+VLE nối qua code_module, code_presentation, id_site.
+Tổng hợp trước khi ghép giúp tránh nhân bản số dòng sự kiện.
+Nguồn có 1.909 bản ghi banked, 4.959 bản ghi Exam
+và 148 TMA/CMA không banked nộp trước ngày 0,
+được loại khỏi phép tổng hợp bài nộp tương ứng.
+final_result được tách làm nhãn y.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 11. MỐC DỰ ĐOÁN
+% ---------------------------------------------------------
+\begin{frame}[t]{Tạo dữ liệu theo năm mốc dự đoán}
+\footnotesize
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+\textbf{Tuần} & \textbf{Ngày chốt}
+& \textbf{Lượt được chọn} & \textbf{Không chọn}\\
+\midrule
+4  & 27  & 27.528 & 5.065\\
+8  & 55  & 26.516 & 6.077\\
+12 & 83  & 25.722 & 6.871\\
+16 & 111 & 24.932 & 7.661\\
+24 & 167 & 23.562 & 9.031\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{block}{Điều kiện tham gia}
+Ngày đăng ký đã biết và không sau ngày chốt.
+Ngày rút chưa được ghi nhận hoặc nằm sau ngày chốt.
+\end{block}
+
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item Bài nộp và VLE được tổng hợp trong $[0,t]$.
+\item Cả năm tập đạt kiểm tra khóa, số dòng
+      và tính bất biến với sự kiện sau ngày chốt.
+\end{itemize}
+
+\note{
+45 lượt thiếu ngày đăng ký được giữ trong bảng cơ sở,
+nhưng không được chọn vào các tập dự đoán.
+Điều kiện chọn nhóm dựa trên đăng ký và ngày rút,
+không dựa trên nhãn kết quả cuối.
+Các kiểm tra thay đổi log và bài nộp sau ngày chốt
+không làm thay đổi đặc trưng của mốc trước.
+Thành phần lượt học thay đổi theo mốc,
+cần xét điều này khi so sánh kết quả theo thời gian.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 12. ĐẶC TRƯNG
+% ---------------------------------------------------------
+\begin{frame}[t]{Bộ 23 đặc trưng ứng viên}
+\footnotesize
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}c p{0.23\textwidth}X@{}}
+\toprule
+\textbf{Số} & \textbf{Nhóm} & \textbf{Nội dung}\\
+\midrule
+\textbf{11} & Thông tin nền
+& Nhân khẩu học, học vấn, tín chỉ, lần học trước,
+  đăng ký và thời lượng học phần.\\
+
+\textbf{4} & Bài nộp
+& Số bài nộp, số bài có hạn đủ điều kiện,
+  số bài muộn và tỷ lệ nộp muộn.\\
+
+\textbf{8} & VLE
+& Tổng click, ngày hoạt động, số loại tài nguyên,
+  click trung bình/ngày và click theo 4 loại.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{block}{Giá trị thiếu có ý nghĩa riêng}
+\[
+\texttt{late\_submission\_rate}
+=\frac{\text{Số bài muộn}}
+{\text{Số bài nộp có hạn xác định và hạn}\leq t}
+\]
+Giữ NA khi mẫu số bằng 0;
+điền thiếu được thực hiện sau khi chia tập ở tuần 4.
+\end{block}
+
+\note{
+11 biến nền gồm gender, region, highest_education, imd_band,
+age_band, num_of_prev_attempts, studied_credits, disability,
+imd_band_missing, date_registration, module_presentation_length.
+4 biến bài nộp gồm n_submissions, n_submissions_with_due_date,
+n_late_submissions và late_submission_rate.
+8 biến VLE gồm total_clicks, active_days, resource_types_used,
+avg_clicks_per_day, clicks_oucontent, clicks_forumng,
+clicks_quiz và clicks_resource.
+Click trung bình/ngày dùng mẫu số cutoff+1,
+bao gồm cả ngày không có log.
+23 biến là bộ ứng viên của tuần 3.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 13. PHÂN PHỐI SAU TÍCH HỢP
+% ---------------------------------------------------------
+\begin{frame}[t]{Phân phối đặc trưng sau tích hợp}
+\footnotesize
+
+\begin{center}
+\includegraphics[
+    width=0.94\textwidth,
+    height=0.49\textheight,
+    keepaspectratio
+]{figures/fig_c71_01.png}
+\end{center}
+
+\begin{block}{Tuần 8, trên 26.516 lượt học}
+Tổng click có trung vị \textbf{303}, P95 \textbf{1.532}.
+Số ngày hoạt động có trung vị \textbf{18}.
+\end{block}
+
+Tỷ lệ chưa có bài nộp giảm từ \textbf{28,36\%}
+ở tuần 4 xuống \textbf{6,99\%} ở tuần 24.
+
+\note{
+Các phân phối click vẫn lệch phải sau tổng hợp.
+Trung vị và P95 giúp mô tả cả vùng trung tâm và đuôi phân phối.
+Số lượt chưa có bài nộp qua năm mốc là
+7.806; 3.786; 2.135; 1.916; 1.647.
+Tỷ lệ tương ứng là 28,36; 14,28; 8,30; 7,68; 6,99 phần trăm.
+Thành phần lượt học thay đổi theo mốc,
+nên các tỷ lệ này không mô tả một đoàn hệ cố định.
+}
+\end{frame}
+
+
+% ---------------------------------------------------------
+% 14. BÀN GIAO
+% ---------------------------------------------------------
+\begin{frame}[t]{Kết quả và giới hạn của tuần 3}
+\footnotesize
+
+\begin{columns}[T,onlytextwidth]
+\begin{column}{0.49\textwidth}
+\begin{block}{Đầu ra hoàn thành}
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item Khảo sát cấu trúc, phân phối và chất lượng 7 bảng.
+\item Xử lý 1.111 ô IMD thiếu;
+      thống nhất 3.516 nhãn IMD.
+\item Một bảng \texttt{student\_base}
+      và 5 tập CSV theo mốc.
+\item Mỗi tập có \textbf{29 cột},
+      gồm \textbf{23 đặc trưng ứng viên}.
+\item Khóa lượt học duy nhất sau tích hợp.
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Giới hạn cần ghi nhận}
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item Thiếu thời điểm công bố điểm.
+\item Thiếu lịch sử cập nhật thuộc tính nền.
+\item Log trùng và ngoại lai chưa được xác nhận lỗi.
+\item Thành phần lượt học thay đổi theo mốc.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+
+\begin{alertblock}{Đầu vào cho tuần 4}
+Dữ liệu theo mốc đã sẵn sàng để chia tập,
+xây dựng pipeline và thiết lập đánh giá mô hình.
+\end{alertblock}
+
+\note{
+student_base có 32.593 dòng và 16 cột.
+Năm tập theo mốc có 29 cột, gồm 3 khóa lượt học,
+2 trường mốc và ngày chốt, 23 đặc trưng và 1 nhãn.
+Kiểm tra sau ghép bảo toàn số dòng, không trùng khóa.
+Tuần 4 tiếp tục với chia tập theo sinh viên,
+tiền xử lý trong fold, lựa chọn đặc trưng và mô hình đối chứng.
+}
+\end{frame}
+
+% 17-22: Week 4, based solely on the supplied week-4 report
+\section{PHẦN 04: CHUẨN BỊ MÔ HÌNH -- TUẦN 4}
+
+% =========================================================
+% SLIDE 1
+% =========================================================
+\begin{frame}[t]{Tuần 4: Chuẩn bị dữ liệu cho mô hình hóa}
+\footnotesize
+
+\begin{block}{Mục tiêu}
+Hoàn thiện dữ liệu và quy trình đánh giá
+cho bài toán dự đoán sớm kết quả học tập.
+\end{block}
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Đầu vào từ tuần 3}
+            \begin{itemize}
+                \setlength{\itemsep}{2pt}
+                \item Năm mốc: tuần 4, 8, 12, 16, 24.
+                \item Mỗi dòng là một lượt học.
+                \item 23 đặc trưng ban đầu.
+            \end{itemize}
+        \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Bốn nhãn kết quả}
+            \begin{tabular}{ll}
+                Pass        & Đạt \\
+                Distinction & Xuất sắc \\
+                Fail        & Không đạt \\
+                Withdrawn   & Rút học
+            \end{tabular}
+        \end{block}
+    \end{column}
+\end{columns}
+
+\begin{block}{Các công việc chính}
+    \begin{enumerate}
+        \setlength{\itemsep}{1pt}
+        \item Chia dữ liệu và kiểm tra phương án chia.
+        \item Tiền xử lý, chọn đặc trưng và rà soát rò rỉ.
+        \item Chuẩn bị xử lý mất cân bằng.
+        \item Đóng gói pipeline và chạy mô hình đối chứng.
+    \end{enumerate}
+\end{block}
+\end{frame}
+
+
+% =========================================================
+% SLIDE 2
+% =========================================================
+\begin{frame}[t]{Chia dữ liệu theo sinh viên}
+\footnotesize
+
+\begin{center}
+    % Slide 2
+\includegraphics[
+    width=0.94\textwidth,
+    height=0.43\textheight,
+    keepaspectratio
+]{figures/4_1_2_split_scheme.png}
+\end{center}
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Train khoảng 80\%}
+            Chia 5 fold. Mỗi vòng dùng 4 fold để học,
+            1 fold để validation.
+        \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Test khoảng 20\%}
+            Giữ riêng để đánh giá cuối,
+            sau khi chọn mô hình.
+        \end{block}
+    \end{column}
+\end{columns}
+
+\begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item Phân tầng theo nhãn, gom nhóm theo
+          \texttt{id\_student}.
+    \item Gán một lần trên \texttt{student\_base},
+          dùng chung cho năm mốc.
+\end{itemize}
+\end{frame}
+
+
+% =========================================================
+% SLIDE 3
+% =========================================================
+\begin{frame}[t]{Kiểm tra cân bằng và giao thoa}
+\footnotesize
+
+\begin{center}
+    % Slide 3
+\includegraphics[
+    width=0.97\textwidth,
+    height=0.43\textheight,
+    keepaspectratio
+]{figures/4_1_5_label_distribution_by_week.png}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{0.62\textwidth}r}
+    \hline
+    \textbf{Nội dung kiểm tra} & \textbf{Kết quả} \\
+    \hline
+    Sinh viên chung giữa train và test & 0 \\
+    Sinh viên chung giữa các fold & 0 \\
+    Lệch tỷ lệ nhãn train--test lớn nhất & 0,78 điểm \% \\
+    \hline
+\end{tabular}
+\end{center}
+
+Vì sao Withdrawn giảm qua các mốc? Các lượt đã rút trước ngày chốt được loại khỏi dữ liệu.
+Tại mỗi mốc, Withdrawn biểu thị việc sẽ rút học sau mốc đó.
+\end{frame}
+
+
+% =========================================================
+% SLIDE 4
+% =========================================================
+\begin{frame}[t]{Tiền xử lý đầu vào}
+\footnotesize
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.35\textwidth}
+        \begin{block}{Biến phân loại}
+            One-Hot Encoding thành các cột 0/1.
+        \end{block}
+
+        \begin{block}{Giá trị thiếu}
+            Điền trung vị và thêm cờ thiếu
+            cho tỷ lệ nộp muộn.
+        \end{block}
+
+        \begin{block}{Các cột click}
+            $\displaystyle x'=\ln(1+x)$
+
+            \medskip
+            Nén giá trị lớn, xử lý được cả 0 click.
+        \end{block}
+    \end{column}
+
+    \begin{column}{0.62\textwidth}
+        \begin{center}
+            % Slide 4
+\includegraphics[
+    width=\linewidth,
+    height=0.55\textheight,
+    keepaspectratio
+]{figures/4_2_3_log1p_before_after.png}
+
+            \medskip
+            {\scriptsize
+            Phân phối click trước và sau log1p,
+            phần train tuần 8.
+            }
+        \end{center}
+    \end{column}
+\end{columns}
+
+\medskip
+\textbf{Trung vị được học riêng trên phần train của mỗi vòng Cross Validation.}
+
+{\scriptsize
+Chuẩn hóa thang đo sẽ được quyết định cùng mô hình.
+}
+\end{frame}
+
+
+% =========================================================
+% SLIDE 5
+% =========================================================
+\begin{frame}[t]{Tỷ lệ nộp muộn: điền thiếu và giữ cờ}
+\footnotesize
+
+\[
+    \text{Tỷ lệ nộp muộn}
+    =
+    \frac{\text{Số bài nộp muộn}}
+         {\text{Số bài đã nộp đủ điều kiện về hạn nộp}}
+\]
+
+Khi mẫu số bằng 0, tỷ lệ được giữ là \texttt{NaN}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{0.40\textwidth}ccc}
+    \hline
+    \textbf{Trường hợp} & \textbf{Ban đầu}
+    & \textbf{Sau điền} & \textbf{Cờ} \\
+    \hline
+    Có bài, không nộp muộn & 0 & 0 & 0 \\
+    Có bài, tỷ lệ muộn 25\% & 0,25 & 0,25 & 0 \\
+    Chưa có bài đủ điều kiện & NaN & 0 & 1 \\
+    \hline
+\end{tabular}
+\end{center}
+
+{\scriptsize
+Ví dụ khi trung vị của phần train bằng 0.
+}
+
+\begin{block}{Kết quả khảo sát}
+    \begin{itemize}
+        \setlength{\itemsep}{2pt}
+        \item Tỷ lệ thiếu giảm từ \textbf{29,25\%}
+              ở tuần 4 xuống \textbf{7,05\%} ở tuần 24.
+        \item Tuần 24 có 1.329 lượt thiếu,
+              trong đó 1.314 lượt chưa nộp bài nào.
+    \end{itemize}
+\end{block}
+
+\textbf{Cờ thiếu giữ thông tin
+``chưa có bài để tính tỷ lệ''.}
+\end{frame}
+
+
+% =========================================================
+% SLIDE 6
+% =========================================================
+\begin{frame}[t]{Lựa chọn đặc trưng}
+\footnotesize
+
+\begin{center}
+    \textbf{23 đặc trưng}
+    $\;\longrightarrow\;$
+    \textbf{Giữ 20}
+    $\;\longrightarrow\;$
+    \textbf{49 cột sau mã hóa}
+\end{center}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.28\textwidth}p{0.60\textwidth}}
+    \hline
+    \textbf{Biến bị loại} & \textbf{Căn cứ} \\
+    \hline
+    Click trung bình/ngày
+    & Spearman với tổng click bằng \textbf{1}
+      ở cả năm mốc; trùng thông tin. \\
+
+    Cờ thiếu IMD
+    & Trùng với cột One-Hot
+      \texttt{imd\_band\_Unknown}. \\
+
+    Giới tính
+    & MI $<0{,}001$ ở cả năm mốc;
+      balanced accuracy đơn biến $\approx0{,}256$. \\
+    \hline
+\end{tabular}
+\end{center}
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+        \begin{block}{MI}
+            Khảo sát mức liên quan
+            của từng đặc trưng với nhãn.
+        \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Spearman}
+            Khảo sát tương quan giữa các đặc trưng
+            để tìm thông tin dư thừa.
+        \end{block}
+    \end{column}
+\end{columns}
+
+\medskip
+{\scriptsize
+Dùng chung danh sách cho năm mốc.
+Việc chọn biến dựa trên toàn train có thể
+làm kết quả Cross Validation sau chọn biến lạc quan.
+}
+\end{frame}
+
+
+% =========================================================
+% SLIDE 7
+% =========================================================
+
+
+% =========================================================
+% SLIDE 8
+% =========================================================
+\begin{frame}[t]{Chuẩn bị xử lý mất cân bằng nhãn}
+\footnotesize
+
+Tỷ số lớp lớn nhất / nhỏ nhất tăng từ
+\textbf{4,1 lần} ở tuần 4 lên \textbf{10,8 lần} ở tuần 24.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{p{0.22\textwidth}p{0.66\textwidth}}
+    \hline
+    \textbf{Phương án} & \textbf{Cách xử lý} \\
+    \hline
+    Giữ nguyên
+    & Giữ phân phối lớp gốc làm đối chứng. \\
+    Trọng số lớp
+    & Tăng đóng góp của mẫu thuộc lớp ít khi học. \\
+    SMOTENC
+    & Tạo mẫu cho lớp ít bằng 5 láng giềng cùng lớp. \\
+    \hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+    % Slide 8
+\includegraphics[
+    width=0.96\textwidth,
+    height=0.32\textheight,
+    keepaspectratio
+]{figures/4_4_4_smotenc_class_counts.png}
+\end{center}
+
+
+\end{frame}
+
+
+% =========================================================
+% SLIDE 9
+% =========================================================
+\begin{frame}[t]{Pipeline và dữ liệu bàn giao}
+\footnotesize
+
+\begin{center}
+\fbox{%
+    \parbox{0.86\textwidth}{%
+        \centering
+        \textbf{Phần train của một vòng Cross Validation}\\[2pt]
+        $\downarrow$\\[2pt]
+        Điền trung vị, tạo cờ thiếu và log1p\\[2pt]
+        $\downarrow$\\[2pt]
+        SMOTENC nếu chọn phương án sinh mẫu\\[2pt]
+        $\downarrow$\\[2pt]
+        One-Hot $\;\longrightarrow\;$ Mô hình
+    }%
+}
+\end{center}
+
+\begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Dữ liệu}
+            \begin{itemize}
+                \setlength{\itemsep}{1pt}
+                \item Train/test riêng cho năm mốc.
+                \item 20 đặc trưng ở giá trị gốc.
+                \item Cột fold trong tập train.
+            \end{itemize}
+        \end{block}
+    \end{column}
+
+    \begin{column}{0.48\textwidth}
+        \begin{block}{Mã xử lý dùng chung}
+            \begin{itemize}
+                \setlength{\itemsep}{1pt}
+                \item Module tiền xử lý và đánh giá.
+                \item Manifest, phiên bản và mã băm.
+                \item Đầu ra thống nhất 49 cột.
+            \end{itemize}
+        \end{block}
+    \end{column}
+\end{columns}
+
+{\scriptsize
+Validation dùng tham số đã học từ train.
+Trọng số lớp được áp dụng tại bước mô hình nếu chọn phương án này.
+}
+\end{frame}
+
+
+% =========================================================
+% SLIDE 10
+% =========================================================
+\begin{frame}[t]{Mô hình đối chứng và kết quả tuần 4}
+\footnotesize
+
+DummyClassifier dự đoán theo lớp đông nhất
+hoặc ngẫu nhiên theo tỷ lệ lớp.
+
+\begin{center}
+    % Slide 10
+\includegraphics[
+    width=0.96\textwidth,
+    height=0.34\textheight,
+    keepaspectratio
+]{figures/4_6_2_baseline_metrics.png}
+
+\end{center}
+
+\begin{alertblock}{Vì sao ưu tiên macro-F1?}
+Ở tuần 24, luôn đoán Pass đạt accuracy \textbf{52,6\%},
+nhưng recall của Fail và Withdrawn đều bằng \textbf{0}.
+\end{alertblock}
+
+\begin{itemize}
+    \setlength{\itemsep}{2pt}
+    \item Mốc đối chứng macro-F1 khoảng \textbf{0,25}.
+    \item Đã chuẩn bị dữ liệu năm mốc, 20 đặc trưng
+          và pipeline dùng chung.
+    \item Đã thiết lập ba phương án mất cân bằng.
+    \item Test được giữ riêng để đánh giá cuối.
+\end{itemize}
+\end{frame}
+
+% =========================================================
+% SLIDE 11
+% =========================================================
+\begin{frame}[t]{Đề xuất kế hoạch tuần 5}
+\footnotesize
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{p{0.28\textwidth}p{0.60\textwidth}}
+    \hline
+    \textbf{Hạng mục} & \textbf{Kết quả dự kiến} \\
+    \hline
+    Chọn mô hình cơ sở
+    & Logistic Regression và Random Forest;
+      xác định cấu hình ban đầu và bước chuẩn hóa. \\
+
+    Huấn luyện
+    & Tái sử dụng pipeline tuần 4;
+      đánh giá bằng CV 5 fold tại cả năm mốc. \\
+
+    So sánh kết quả
+    & Tổng hợp macro-F1, balanced accuracy,
+      recall từng lớp và ma trận nhầm lẫn;
+      đối chiếu với DummyClassifier. \\
+
+    Khảo sát nhóm đặc trưng
+    & Tại 1--2 mốc đại diện, so sánh ba cấu hình:
+      chỉ VLE; VLE và bài nộp; toàn bộ 20 đặc trưng. \\
+
+    Cải thiện ban đầu
+    & Nếu đủ thời gian, so sánh giữ nguyên
+      với trọng số lớp trên một mô hình. \\
+    \hline
+\end{tabular}
+\end{center}
+
+\begin{block}{Trọng tâm đánh giá}
+Theo dõi khả năng nhận diện \textbf{Fail} và
+\textbf{Withdrawn}, cùng sự thay đổi kết quả qua các mốc.
+\end{block}
+
+{\scriptsize
+Các thử nghiệm thực hiện trên tập train bằng cross-validation.
+Tập test tiếp tục được giữ riêng cho đánh giá cuối.
+}
+\end{frame}
+\end{document}

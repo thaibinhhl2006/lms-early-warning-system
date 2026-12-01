@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "zip": "OULAD_Week6_pdfLaTeX_Overleaf.zip",
+  "zip_sha256": "8f9991b8453ce58ea5061cbfee3c582c16d78c8ea2ae89261fdcc19d34769881",
+  "files": 48,
+  "pdf": "OULAD_Week6_Report.pdf",
+  "pdf_sha256": "a9bb8fa765dbc6a93e3cff746b2e9ec2ff049380951c88a3878584a2f74bfd7b",
+  "main_document": "main.tex",
+  "compiler": "pdfLaTeX",
+  "self_contained_resources": true,
+  "raw_oulad_and_notebooks_excluded": true,
+  "appendix_excluded": true,
+  "temporary_build_outputs_excluded": true
+}

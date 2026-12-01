@@ -1,0 +1,4 @@
+\beamer@sectionintoc {1}{PHẦN 01: TIẾN ĐỘ VÀ THIẾT KẾ THỰC NGHIỆM}{2}{0}{1}
+\beamer@sectionintoc {2}{PHẦN 02: KẾT QUẢ HUẤN LUYỆN TUẦN 5–6}{6}{0}{2}
+\beamer@sectionintoc {3}{PHẦN 03: TRỰC QUAN HÓA THEO LỚP VÀ PHÂN TÍCH LỖI}{13}{0}{3}
+\beamer@sectionintoc {4}{PHẦN 04: KẾT LUẬN VÀ ĐỊNH HƯỚNG}{18}{0}{4}

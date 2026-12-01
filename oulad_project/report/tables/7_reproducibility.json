@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "comparison": "Initial experimental run versus final fresh-kernel Run All after fixing manifest JSON serialization",
+  "all_50_fold_metric_rows_exactly_equal": true,
+  "all_205260_oof_rows_byte_identical": true,
+  "fit_timing_excluded": true,
+  "oof_sha256": "293ab8e043fe9cdfe0528b71c879dca4e9241b5862561440d1ee302237397f82"
+}

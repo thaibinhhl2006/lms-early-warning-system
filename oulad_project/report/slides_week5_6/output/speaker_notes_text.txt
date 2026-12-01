@@ -1,0 +1,149 @@
+Kịch bản báo cáo tuần 5–6
+Nguyễn Thái Bình – 202416136. GVHD: Nguyễn ThịThu Giang.
+Sốslide theo chân trang, không tính bìa. Dòng nghiêng là gợi ý chỉhình, không đọc thành lời.
+Phần kết mỗi đoạn là lời dẫn sang slide tiếp theo; đọc liền với phần trình bày.
+Mạch báo cáo: Việc đã làm →kết quảso sánh →vấn đềcòn gặp →hướng làm tiếp.
+Slide 1: Tổng hợp tiến độhoàn thành tuần 5 và tuần 6
+Thưa cô, sau phần khảo sát và chuẩn bịdữliệu em đã báo cáo ởcác tuần trước, trong tuần 5 và
+6 em đã chuyển sang huấn luyện Logistic Regression và Random Forest trên hai bộ23 và 20 đặc
+trưng. Mục tiêu lần này là xem mô hình nào cho kết quảtốt hơn và việc rút gọn đặc trưng có giữ
+được hiệu quảdựđoán hay không. Từkết quảđó, em cũng đánh giá khảnăng nhận diện các
+trường hợp không đạt và rút học.
+Trước hết, em xin nhắc ngắn cách bốtrí thực nghiệm đểlàm rõ hai hướng so sánh này.
+Slide 2: Thiết kếso sánh: hai mô hình Ö hai bộdữliệu
+Cụthể, em chạy cảLR và RF trên mỗi bộđặc trưng, tạo thành bốn tổhợp trong bảng. Tại từng
+mốc dựđoán, các tổhợp dùng cùng lượt học, cùng nhãn và cùng phân công kiểm định. Như vậy,
+em có thểso sánh hai mô hình trên một bộđầu vào, rồi giữnguyên mô hình đểso sánh bộ23 với
+bộ20.
+Điểm khác nhau giữa hai bộởđây nằm ởcác đặc trưng được đưa vào mô hình.
+Slide 3: Hai bộdữliệu khác nhau ởnhững đặc trưng nào?
+Bộ20 được kếthừa từphương án đã báo cáo, loại ba biến so với bộ23 là click trung bình mỗi
+ngày, cờthiếu IMD và giới tính. Trong thực nghiệm này, em giữcốđịnh hai danh sách đểkiểm
+tra tác động của việc rút gọn. Em chưa mặc định bộít đặc trưng hơn sẽtốt hơn; điều đó cần
+được xem trên kết quảcủa từng mô hình.
+Sau khi cốđịnh hai bộđầu vào, em giữchung cách đánh giá đểđối chiếu kết quảgiữa các phương
+án.
+Slide 4: Quy trình kiểm định và cách đọc các chỉsố
+Vềđánh giá, em tiếp tục dùng năm fold theo sinh viên đã chuẩn bịtrước đó. Các tham sốtiền xử
+lý chỉđược học từphần huấn luyện của từng lần kiểm định. Em dùng Macro-F1 đểso sánh tổng
+hợp và xem thêm Recall từng lớp đểkiểm tra khảnăng phát hiện nhóm nguy cơ. Các kết quảđều
+là kiểm định trên Train; Test vẫn được giữriêng cho đánh giá cuối.
+Trên quy trình này, em lần lượt triển khai hai mô hình với cấu hình cơ sởnhư trong bảng sau.
+Slide 5: Cấu hình hai mô hình trong thực nghiệm
+Ởtuần 5, em dùng LR làm mô hình cơ sở; sang tuần 6, em bổsung RF với 200 cây đểkhảo sát
+khảnăng học quan hệphi tuyến. Cấu hình của từng mô hình được giữthống nhất giữa hai bộvà
+năm mốc. Giai đoạn này em chưa điều chỉnh trọng sốlớp hay tối ưu sâu tham số, mà tập trung
+xác định kết quảban đầu và các lỗi còn gặp.
+Em bắt đầu từkết quảLR đểxem mô hình học được gì so với các đối chứng đã có.
+1
+
+Slide 6: Tuần 5: Logistic Regression vượt hai đối chứng Dummy
+Chỉhình: Hai đường LR và hai đường đối chứng.
+Biểu đồcho thấy cảhai đường LR đều cao hơn hai đối chứng ởcảnăm mốc. Chẳng hạn tại tuần 8,
+LR bộ23 đạt Macro-F1 khoảng 0,3315, trong khi đối chứng dựđoán theo tỷlệlớp ởmức khoảng
+0,25. Kết quảnày cho thấy LR đã khai thác được thông tin từcác đặc trưng theo chỉsốđang xét.
+Giữa hai bộđầu vào, bộ23 nhỉnh hơn bộ20 ởcảnăm mốc, nhưng khoảng cách khá nhỏ.
+Lấy LR làm mức cơ sở, em tiếp tục kiểm tra RF có tạo ra cải thiện trên cùng hai bộdữliệu hay
+không.
+Slide 7: So sánh trực tiếp LR và RF trên từng bộdữliệu
+Chỉhình: Đường đỏRF so với đường xanh LR.
+Khi bổsung RF, đường đỏnằm trên đường xanh ởcảhai biểu đồ, tương ứng với bộ23 và bộ20.
+Như vậy, lợi thếMacro-F1 của RF xuất hiện trên cảhai bộđầu vào. Ví dụtại tuần 24 với bộ20,
+RF đạt khoảng 0,4049, cao hơn mức 0,3851 của LR. Ởcác mốc sớm, khoảng cách giữa hai mô
+hình còn nhỏhơn.
+Đểxem trong bốn tổhợp thì phương án nào cao hơn tại từng mốc, em đặt toàn bộkết quảcạnh
+nhau trong bảng tổng hợp.
+Slide 8: Bảng tổng hợp Macro-F1: bốn tổhợp trên năm mốc
+Chỉhình: Các ô in đậm theo từng mốc.
+Ởbảng này, các ô in đậm cho thấy RF bộ23 cao nhất tại tuần 4, còn từtuần 8 đến tuần 24 thì
+RF bộ20 có Macro-F1 trung bình cao nhất. Riêng với LR, bộ23 vẫn cao hơn bộ20 ởcảnăm
+mốc. Nhận xét ban đầu của em là việc rút gọn đặc trưng có tác động khác nhau giữa hai mô hình.
+Đểlàm rõ hơn, em tách hai yếu tốra xem riêng: trước hết là mức thay đổi khi chỉđổi mô hình.
+Slide 9: Mức cải thiện khi đổi mô hình: RF trừLR
+Chỉhình: Các cột dương ởcảhai hình.
+Hình này lấy kết quảRF trừLR trên cùng mốc, bộđặc trưng và fold. Tất cảcác cột đều dương,
+tức RF có Macro-F1 trung bình cao hơn ởcảmười trường hợp. Mức tăng ởcác mốc muộn lớn
+hơn các mốc sớm. Tuy nhiên, thanh sai sốvẫn cho thấy sựdao động giữa các fold; em chưa kiểm
+định ý nghĩa thống kê của các chênh lệch này.
+Sau khi xem ảnh hưởng của việc đổi mô hình, em giữnguyên từng mô hình đểxem riêng ảnh
+hưởng của việc giảm sốđặc trưng.
+Slide 10: Tác động của rút gọn dữliệu: bộ20 trừbộ23
+Chỉhình: Các điểm trung bình so với đường 0.
+Khi giảm từ23 xuống 20 đặc trưng, phía LR có cảnăm điểm trung bình nằm dưới 0, nghĩa là
+Macro-F1 giảm nhẹ. Với RF, bộ20 cao hơn tại bốn mốc và thấp hơn tại tuần 4. Dù vậy, mức
+tăng chỉởvài phần nghìn và còn dao động giữa các fold. Vì vậy, em xem bộ20 là phương án đáng
+khảo sát tiếp với RF, chưa kết luận có lợi trong mọi trường hợp.
+Đến đây, RF và bộ20 có lợi thếnhất định theo Macro-F1. Em kiểm tra thêm các chỉsốkhác để
+xem lợi thếđó có phản ánh đầy đủhiệu quảdựđoán hay không.
+2
+
+Slide 11: Accuracy và Balanced Accuracy cho thấy điều gì?
+Chỉhình: Hai chỉsốtại tuần 24.
+Đối chiếu với Accuracy và Balanced Accuracy, em thấy kết quảcòn chênh lệch khá rõ. Chẳng hạn,
+RF bộ20 ởtuần 24 đạt Accuracy khoảng 68,9%, còn Balanced Accuracy khoảng 41,3%. Điều này
+cho thấy tỷlệđúng chung chưa phản ánh đầy đủkhảnăng nhận diện từng lớp. RF cũng chỉcao
+hơn LR vềBalanced Accuracy ởchín trên mười trường hợp, thay vì cảmười như Macro-F1.
+Vì mục tiêu của đềtài là cảnh báo sớm, điểm em cần kiểm tra tiếp là mô hình nhận diện được
+bao nhiêu trường hợp Fail và Withdrawn.
+Slide 12: Khảnăng phát hiện hai nhóm sinh viên nguy cơ
+Chỉhình: Recall Fail tuần 8; Withdrawn tuần 24.
+Khi xem riêng hai nhóm nguy cơ, em thấy một sựđánh đổi đáng chú ý. Recall Fail của RF thấp
+hơn LR ởcảhai bộdữliệu; tại tuần 8 với bộ20, Recall giảm từkhoảng 48,0% xuống 44,3%. Như
+vậy, dù Macro-F1 cao hơn, RF vẫn bỏsót nhiều lượt học không đạt hơn. Với Withdrawn, Recall
+của các phương án đều thấp và cùng bằng 0 tại tuần 24.
+Đểthấy rõ sựkhác biệt giữa nhóm nguy cơ và các nhóm còn lại, em đặt Recall của cảbốn lớp
+cạnh nhau ởhai mốc đại diện.
+Slide 13: Recall của cảbốn lớp tại tuần học 8 và 24
+Chỉhình: Cột Pass và cột Withdrawn.
+Ởbản đồnhiệt, cột Pass đậm màu hơn rõ rệt so với Withdrawn và Distinction. Chẳng hạn, RF
+bộ20 tại tuần 8 nhận diện được khoảng 88,3% lượt học Pass, nhưng chỉkhoảng 4,7% lượt học
+Withdrawn. Sang tuần 24, Recall Pass tăng thêm trong khi Withdrawn vẫn không được nhận
+diện đúng. Như vậy, sựcải thiện giữa các lớp còn mất cân đối.
+Từđây, em xem thêm ma trận nhầm lẫn đểbiết các lượt học không được nhận diện đúng đang bị
+dựđoán sang lớp nào.
+Slide 14: Ma trận nhầm lẫn tại tuần 8: cảbốn tổhợp
+Chỉhình: Hàng Fail, cột Pass của LR và RF.
+Ma trận cho thấy nhiều lượt học thực tếthuộc Fail và Withdrawn bịdựđoán thành Pass. Với bộ
+20, tỷlệFail nhầm thành Pass tăng từkhoảng 49,3% ởLR lên 51,8% ởRF; với Withdrawn, tỷlệ
+tương ứng tăng từkhoảng 57,6% lên 60,6%. Bộ23 cũng có cùng chiều thay đổi. Điều này giúp
+giải thích vì sao RF có thểtăng Macro-F1 nhưng vẫn bỏsót nhiều trường hợp nguy cơ hơn.
+Những tỷlệnày tương ứng với quy mô bỏsót như thếnào? Em đối chiếu thêm sốlượt học cụthể
+ởbảng sau.
+Slide 15: Quy mô bỏsót các lượt học thuộc nhóm nguy cơ
+Chỉhình: Hai dòng LR–20 và RF–20.
+Bảng này quy các kết quảtại tuần 8 vềsốlượt học. Với bộ20, RF nhận diện đúng 2.479 lượt Fail,
+ít hơn LR 207 lượt. Đồng thời, sốlượt Fail bịnhầm thành Pass tăng từ2.760 lên 2.900. Đây là sự
+đánh đổi cụthểcần cân nhắc nếu dùng mô hình đểxác định đối tượng cần hỗtrợ. Các sốđếm ở
+đây là lượt học, không phải sốsinh viên duy nhất.
+Ngoài lỗi phân loại tại từng mốc, còn một điểm cần làm rõ khi nhìn lại xu hướng điểm tăng dần
+từtuần 4 đến tuần 24.
+3
+
+Slide 16: Vì sao phải thận trọng khi so sánh giữa các mốc?
+Chỉhình: Quy mô mẫu và tỷtrọng Withdrawn.
+Ởđây, sốlượt học được đánh giá giảm từ22.042 xuống 18.856, và tỷtrọng Withdrawn cũng giảm
+từkhoảng 18,6% xuống 4,9%. Vì thành phần mẫu thay đổi, em chưa quy toàn bộmức tăng điểm
+cho việc mô hình có thêm lịch sửhọc tập. So sánh các phương án tại cùng một mốc có căn cứ
+trực tiếp hơn việc diễn giải xu hướng giữa các mốc.
+Với cách nhìn này, em tổng hợp lại kết luận vềmô hình và bộđặc trưng từnhững so sánh tại
+cùng mốc.
+Slide 17: Kết luận so sánh hai mô hình và hai bộdữliệu
+Từcác kết quảvừa trình bày, RF cao hơn vềMacro-F1, còn LR nhận diện Fail tốt hơn vềRecall.
+Vềđầu vào, bộ23 có lợi thếvới LR theo Macro-F1, trong khi bộ20 cao hơn ởbốn trong năm
+mốc của RF. Em đềxuất tiếp tục khảo sát RF bộ20 và giữLR bộ23 làm đối chứng, đồng thời
+ưu tiên cải thiện khảnăng phát hiện nhóm nguy cơ.
+Đềxuất này mới là hướng thực nghiệm tiếp theo, vì kết quảhiện tại vẫn còn một sốgiới hạn cần
+kiểm chứng.
+Slide 18: Giới hạn của kết quảhiện tại
+Hiện tại, em mới đánh giá cấu hình cơ sởtrên Train, chưa sửdụng Test độc lập. Bộ20 cũng từng
+được chọn bằng nhãn toàn Train, nên đánh giá chưa độc lập hoàn toàn với bước chọn đặc trưng.
+Bên cạnh đó, em chưa tối ưu tham sốvà chưa kiểm định ý nghĩa thống kê. Vì vậy, em chưa chốt
+mô hình cuối cùng từcác kết quảnày.
+Các lỗi bỏsót và giới hạn vừa nêu là căn cứđểem sắp xếp công việc ưu tiên cho tuần tiếp theo.
+Slide 19: Kếhoạch tuần 7: ưu tiên cải thiện cảnh báo sớm
+Từvấn đềRecall Fail và Withdrawn còn thấp, trong tuần tiếp theo em ưu tiên thửtrọng sốlớp,
+rồi khảo sát một sốtham sốRF như độsâu và sốmẫu tối thiểu ởlá. Em sẽtheo dõi đồng thời
+Recall, Precision và cảnh báo sai đểđánh giá sựđánh đổi. Song song, em kiểm chứng lại bước
+chọn đặc trưng trong phần huấn luyện của từng fold trước khi chốt quy trình và đánh giá trên
+Test. Em xin cô góp ý vềhướng ưu tiên này. Em cảm ơn cô.
+4

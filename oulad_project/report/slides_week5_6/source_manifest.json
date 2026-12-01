@@ -1,0 +1,24 @@
+{
+  "template_zip": "BÁO_CÁO_TIẾN_ĐỘ_TUẦN_3_VÀ_TUẦN_4DỮ_LIỆU_VÀ_CHUẨN_BỊ_MÔ_HÌNH__3_.zip",
+  "template_sha256": "4ead95cf0c29cd4a91beca589b3f3508a717c59af1998c8dd7bfe99d21d7dae3",
+  "sources_sha256": {
+    "report\\tables\\6_4_model_comparison.csv": "2b039341e6d66d278424daeacd2d5aecb497d4d106945c87dec2b09fcf7697c1",
+    "report\\tables\\5_3_3_logistic_cv_folds.csv": "56c5778a90808c7ac3f0bf0febbfc7ff6bf5b184a090b10b7fabe689430d969c",
+    "report\\tables\\6_3_random_forest_cv_folds.csv": "522401df6557aa002c5395bc0849d8e45b527b48a6373be87cda75ccd64b0198",
+    "report\\tables\\5_4_2_dummy_summary.csv": "96d45d5baebf914f45275a46e95902cd24976fac4fb16aed421e51a647422c05",
+    "report\\tables\\6_4_model_delta_summary.csv": "6c81a201ae3c6af21555b040bdb31b9965ba0ed172ef7a915ae1bcfc05e09523",
+    "report\\tables\\6_5_feature_set_delta.csv": "977d79e54b158bb23a8951bb707d9c83a4f8b80e84c79afaf9a8b0e11c5ff79d",
+    "report\\tables\\6_4_confusion_counts.csv": "fed382a530db1b27ccfb12885b03cb1818d70a66538882df173534ccbe09a037",
+    "report\\tables\\6_2_train_audit.csv": "93321b9b0a912b0ba48d38c43c0a311a5ba196ba3241eaed63c55cb341a8032e"
+  },
+  "summary_statistic_checks": 600,
+  "paired_model_checks": 10,
+  "paired_feature_checks": 10,
+  "confusion_population_checks": 20,
+  "content_slides": 19,
+  "figures": 9,
+  "models_retrained": 0,
+  "test_files_opened": [],
+  "scope": "5-fold student-grouped CV on Train only; fixed feature lists; not independent of prior feature selection",
+  "generated_on": "2026-11-23"
+}

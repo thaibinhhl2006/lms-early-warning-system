@@ -1,0 +1,32 @@
+\section{Kết luận tiến độ và định hướng tiếp theo}
+
+\subsection{Kết quả đạt được}
+
+RF cải thiện Macro-F1 so với LR nhưng chưa cải thiện đồng đều khả năng phát hiện
+sinh viên nguy cơ: Recall Fail giảm, còn Recall Withdrawn vẫn bằng 0 tại tuần 24.
+Bộ 20 đạt lợi thế Macro-F1 RF ở bốn mốc, trái với xu hướng của LR.
+Kết quả gợi ý tiếp tục nghiên cứu RF 200 cây với bộ 20, đồng thời giữ LR bộ 23
+làm đối chứng; đây chưa phải lựa chọn mô hình cuối cùng.
+
+\subsection{Giới hạn thực nghiệm}
+
+Đánh giá mới thực hiện trên tập huấn luyện, chưa sử dụng tập kiểm tra độc lập,
+tối ưu sâu hoặc xử lý mất cân bằng lớp. Bộ 20 từng được lựa chọn bằng nhãn của
+toàn bộ tập huấn luyện nên đánh giá chưa độc lập hoàn toàn với bước chọn đặc trưng.
+Thành phần lượt học thay đổi giữa các mốc và dữ liệu huấn luyện của các lần kiểm định
+có chồng lấp. ĐLC không phải khoảng tin cậy; chưa kiểm định ý nghĩa thống kê của chênh lệch.
+
+\subsection{Định hướng tuần 7}
+
+Bảng~\ref{tab:kehoach} trình bày kế hoạch ưu tiên cải thiện khả năng nhận diện
+Fail và Withdrawn, đồng thời kiểm soát tỷ lệ cảnh báo sai.
+
+\ReportTableStartHere{Định hướng nghiên cứu tuần 7}{kehoach}
+\begin{tabularx}{\linewidth}{@{}C{0.07\linewidth}p{0.30\linewidth}Y@{}}
+\toprule\tableheadrow STT & Nội dung dự kiến & Mục tiêu đánh giá\\\midrule
+1 & Điều chỉnh trọng số lớp & Đánh giá đánh đổi Precision và Recall của hai nhóm nguy cơ.\\
+2 & Khảo sát tham số RF & Giới hạn phạm vi thử nghiệm độ sâu cây và số quan sát tối thiểu tại lá.\\
+3 & Kiểm chứng bộ đặc trưng & So sánh RF với bộ 20/23 và LR trên cùng phương án kiểm định.\\
+4 & Chuẩn bị đánh giá cuối & Chốt quy trình trước khi đánh giá trên tập kiểm tra độc lập.\\
+\bottomrule
+\end{tabularx}\ReportTableEnd

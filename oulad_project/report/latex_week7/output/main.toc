@@ -1,0 +1,16 @@
+\babel@toc {vietnamese}{}\relax 
+\contentsline {section}{\numberline {1}Tổng quan công việc tuần 7}{1}{section.1}%
+\contentsline {section}{\numberline {2}Thiết lập thực nghiệm}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Xây dựng biến mục tiêu nhị phân}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Dữ liệu và phương pháp huấn luyện}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Chỉ số đánh giá}{3}{subsection.2.3}%
+\contentsline {section}{\numberline {3}Kết quả và phân tích}{4}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Kết quả tại năm mốc dự đoán}{4}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}So sánh hiệu năng hai thuật toán}{6}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Phân tích ma trận nhầm lẫn tuần 8}{7}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Khả năng cảnh báo sớm ở tuần 4 và tuần 8}{8}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Kết luận và định hướng hoàn thiện}{9}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Kết quả đạt được}{9}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Hạn chế}{9}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Công việc tiếp theo}{9}{subsection.4.3}%
+\contentsline {section}{Tài liệu tham khảo}{10}{section*.14}%

@@ -1,0 +1,816 @@
+CẢNHBÁOSỚM
+KẾTQUẢHỌCTẬP
+TỪDỮLIỆULMS
+Báo cáo tiến độtuần 5 và tuần 6
+Người thực hiện:
+Nguyễn Thái Bình – 202416136
+GVHD: Nguyễn ThịThu Giang
+IT1-03
+ONE LOVE. ONE FUTURE.
+
+PHẦN 01: TIẾN ĐỘVÀ THIẾT KẾTHỰC NGHIỆM
+Tổng hợp tiến độhoàn thành tuần 5 và tuần 6
+TUẦN 5: LOGISTIC REGRESSION
+▶Hoàn thành mô hình cơ sởđa lớp.
+▶Hai bộ: 23 và 20 đặc trưng.
+▶Năm mốc; 50 lượt huấn luyện CV.
+▶So sánh với hai đối chứng Dummy.
+▶Lưu dựđoán ngoài fold đểphân tích lỗi.
+TUẦN 6: RANDOM FOREST
+▶Hoàn thành RF với 200 cây.
+▶Giữnguyên dữliệu và fold của LR.
+▶Thêm 50 lượt huấn luyện CV.
+▶So sánh cảbốn tổhợp mô hình–dữliệu.
+▶Phân tích Recall và ma trận nhầm lẫn.
+Kết quảtrọng tâm
+RF cao hơn vềMacro-F1; khảnăng phát hiện sinh viên nguy cơ còn hạn chế.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+1/19
+
+PHẦN 01: TIẾN ĐỘVÀ THIẾT KẾTHỰC NGHIỆM
+Thiết kếso sánh: hai mô hình × hai bộdữliệu
+Bộ23 đặc trưng
+Bộ20 đặc trưng
+Logistic Regression (LR)
+LR–23
+LR–20
+Random Forest (RF)
+RF–23
+RF–20
+▶Năm mốc dựđoán: tuần học 4, 8, 12, 16 và 24.
+▶Cùng một mốc: cùng lượt học, nhãn, phân công fold và giá trịbiến chung.
+▶Hai hướng so sánh: đổi mô hình trên cùng bộ; đổi bộtrên cùng mô hình.
+▶Bốn nhãn: Pass (đạt), Fail (không đạt), Withdrawn (rút học), Distinction (xuất sắc).
+Phân biệt hai loại “tuần”
+Tuần 5–6 là tiến độthực hiện đềtài; tuần 4–24 là mốc quan sát dữliệu học tập.
+Nguồn: Manifest hai bộđặc trưng và kiểm tra dữliệu đầu vào tuần 6.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+2/19
+
+PHẦN 01: TIẾN ĐỘVÀ THIẾT KẾTHỰC NGHIỆM
+Hai bộdữliệu khác nhau ởnhững đặc trưng nào?
+Bộ23
+Thông tin cá nhân, lịch sửhọc, tương tác VLE và hành vi nộp
+bài.
+Bộ20
+Giữcác nhóm trên; loại ba biến trong bảng dưới.
+Biến loại
+Căn cứsàng lọc từtuần 4
+Click trung bình/ngày
+Dư thừa với tổng click khi cửa sổquan sát cốđịnh.
+Cờthiếu IMD
+Trùng thông tin với nhóm Unknown sau mã hóa IMD.
+Giới tính
+Mức liên quan đơn biến với nhãn thấp trong khảo sát.
+Kích thước đầu vào sau biến đổi
+Bộ23 tạo 52 cột; bộ20 tạo 49 cột trong các fold thực nghiệm.
+Bộ20 đã được chọn bằng nhãn trên toàn Train; cần kiểm chứng lại bước chọn biến trong phần fit của từng
+fold.
+Nguồn: Báo cáo tuần 5; bảng kiểm tra ba biến bịloại và kích thước sau biến đổi.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+3/19
+
+PHẦN 01: TIẾN ĐỘVÀ THIẾT KẾTHỰC NGHIỆM
+Quy trình kiểm định và cách đọc các chỉsố
+Train: 5 fold phân nhóm theo sinh viên
+4 fold đểfit −→biến đổi −→mô hình
+1 fold thẩm định −→dựđoán OOF và chỉsố
+Lặp 5 lần; mỗi lượt học được dựđoán ngoài fold đúng một lần.
+▶Tiền xửlý: điền trung vị, cờthiếu, log1p và One-Hot; LR thêm chuẩn hóa biến số. Tham số
+chỉhọc trên phần fit.
+▶Macro-F1: trung bình F1 bốn lớp, mỗi lớp có trọng sốbằng nhau.
+▶Balanced Accuracy: trung bình Recall bốn lớp; Accuracy: tỷlệđúng chung.
+▶Recall lớp: sốnhận diện đúng / sốthực tếthuộc lớp đó.
+TB ± ĐLC qua 5 fold. ĐLC là mức phân tán, không phải khoảng tin cậy. Test giữriêng.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+4/19
+
+PHẦN 02: KẾT QUẢHUẤN LUYỆN TUẦN 5–6
+Cấu hình hai mô hình trong thực nghiệm
+Logistic Regression
+Random Forest
+Cơ chế
+Phân loại đa lớp, ranh giới tuyến
+tính
+Tổhợp nhiều cây, học tương tác phi
+tuyến
+Cấu hình
+L2; C = 1; lbfgs; tối đa 2.000 vòng
+lặp
+200 cây; Gini; không giới hạn độ
+sâu
+Tham sốbổsung
+Chuẩn hóa các biến số
+Lá tối thiểu 1; tách tối thiểu 2; max
+features = sqrt
+Mất cân bằng
+Không trọng sốlớp; không sinh
+mẫu
+Không trọng sốlớp; không sinh
+mẫu
+Đánh giá
+5 fold; cùng phân công sinh viên
+5 fold; cùng phân công sinh viên
+Phạm vi
+Cấu hình cơ sởcốđịnh; chưa tối ưu siêu tham số, chưa đánh giá Test.
+Nguồn: Manifest cấu hình Logistic Regression tuần 5 và Random Forest tuần 6.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+5/19
+
+PHẦN 02: KẾT QUẢHUẤN LUYỆN TUẦN 5–6
+Tuần 5: Logistic Regression vượt hai đối chứng Dummy
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+0.15
+0.20
+0.25
+0.30
+0.35
+0.40
+Macro-F1
+Dummy: theo tỷ lệ lớp
+Dummy: lớp đông nhất
+LR – bộ 23
+LR – bộ 20
+Nhận xét
+CảLR–23 và LR–20 có Macro-F1 cao hơn hai đối chứng ởmọi mốc. LR–23 cao hơn LR–20 ởcả5
+mốc.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+6/19
+
+PHẦN 02: KẾT QUẢHUẤN LUYỆN TUẦN 5–6
+So sánh trực tiếp LR và RF trên từng bộdữliệu
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+0.30
+0.32
+0.34
+0.36
+0.38
+0.40
+0.42
+Macro-F1 (TB ± ĐLC)
+Bộ 23 đặc trưng
+LR
+RF
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+Bộ 20 đặc trưng
+LR
+RF
+Kết quả
+RF đạt Macro-F1 trung bình cao hơn LR ở10/10 trường hợp; mức tăng từ0,0018 đến 0,0199
+điểm Macro-F1.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+7/19
+
+PHẦN 02: KẾT QUẢHUẤN LUYỆN TUẦN 5–6
+Bảng tổng hợp Macro-F1: bốn tổhợp trên năm mốc
+Tuần học
+LR–23
+LR–20
+RF–23
+RF–20
+4
+0,3239 ± 0,0052
+0,3209 ± 0,0052
+0,3284 ± 0,0070
+0,3264 ± 0,0088
+8
+0,3315 ± 0,0034
+0,3305 ± 0,0043
+0,3333 ± 0,0032
+0,3360 ± 0,0097
+12
+0,3345 ± 0,0049
+0,3329 ± 0,0043
+0,3431 ± 0,0070
+0,3466 ± 0,0017
+16
+0,3503 ± 0,0031
+0,3478 ± 0,0033
+0,3644 ± 0,0064
+0,3653 ± 0,0085
+24
+0,3874 ± 0,0061
+0,3851 ± 0,0054
+0,4030 ± 0,0098
+0,4049 ± 0,0060
+▶Mốc 4: RF–23 cao nhất trong bốn tổhợp.
+▶Mốc 8, 12, 16, 24: RF–20 có điểm trung bình cao nhất.
+▶Tuần học 24: RF–20 đạt 0, 4049 ± 0, 0060.
+In đậm: cao nhất tại cùng mốc. TB ± ĐLC; sốlượt học thay đổi giữa các mốc.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+8/19
+
+PHẦN 02: KẾT QUẢHUẤN LUYỆN TUẦN 5–6
+Mức cải thiện khi đổi mô hình: RF trừLR
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+0.000
+0.005
+0.010
+0.015
+0.020
+0.025
+0.030
+ΔMacro-F1 = RF − LR
++0.0044
++0.0018
++0.0087
++0.0140
++0.0157
+Bộ 23 đặc trưng
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
++0.0056
++0.0055
++0.0137
++0.0175
++0.0199
+Bộ 20 đặc trưng
+Cách đọc
+Cột dương: RF cao hơn LR. Tính chênh lệch trên từng cặp fold, rồi lấy TB ± ĐLC; không phải
+khoảng tin cậy.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+9/19
+
+PHẦN 02: KẾT QUẢHUẤN LUYỆN TUẦN 5–6
+Tác động của rút gọn dữliệu: bộ20 trừbộ23
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+−0.005
+0.000
+0.005
+0.010
+ΔMacro-F1 = bộ 20 − bộ 23
+Logistic Regression
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+Random Forest
+Kết luận phụthuộc mô hình
+LR: bộ23 cao hơn ở5/5 mốc.
+RF: bộ20 cao hơn ở4/5 mốc.
+Lợi thếcủa bộ20 chưa nhất quán trên mọi fold; cần kiểm chứng lại bước chọn biến.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+10/19
+
+PHẦN 02: KẾT QUẢHUẤN LUYỆN TUẦN 5–6
+Accuracy và Balanced Accuracy cho thấy điều gì?
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+0.50
+0.55
+0.60
+0.65
+0.70
+Accuracy
+LR–23
+LR–20
+RF–23
+RF–20
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+0.32
+0.34
+0.36
+0.38
+0.40
+0.42
+0.44
+Balanced Accuracy
+LR–23
+LR–20
+RF–23
+RF–20
+Đọc nhiều chỉsốcùng lúc
+RF cao hơn vềBalanced Accuracy ở9/10 trường hợp; ngoại lệlà bộ23 tại tuần 8. Accuracy cao
+vẫn có thểđi kèm bỏsót lớp ít.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+11/19
+
+PHẦN 03: TRỰC QUAN HÓA THEO LỚP VÀ PHÂN TÍCH LỖI
+Khảnăng phát hiện hai nhóm sinh viên nguy cơ
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+0%
+10%
+20%
+30%
+40%
+50%
+60%
+70%
+Recall Fail
+LR–23
+LR–20
+RF–23
+RF–20
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+0.0%
+2.0%
+4.0%
+6.0%
+8.0%
+10.0%
+12.0%
+14.0%
+Recall Withdrawn
+LR–23
+LR–20
+RF–23
+RF–20
+Điểm cần ưu tiên cải thiện
+Recall Fail của RF thấp hơn LR ở10/10 trường hợp. Recall Withdrawn ởtuần 24 bằng 0% cho
+cảbốn tổhợp.
+Trục tung hai biểu đồkhác nhau đểthấy mức Recall Withdrawn rất thấp.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+12/19
+
+PHẦN 03: TRỰC QUAN HÓA THEO LỚP VÀ PHÂN TÍCH LỖI
+Recall của cảbốn lớp tại tuần học 8 và 24
+Pass
+Withdrawn
+Fail
+Distinction
+LR – bộ 23
+LR – bộ 20
+RF – bộ 23
+RF – bộ 20
+86.2%
+4.9%
+47.8%
+3.6%
+85.4%
+5.1%
+48.0%
+3.7%
+88.6%
+4.0%
+44.7%
+5.2%
+88.3%
+4.7%
+44.3%
+5.4%
+Tuần học 8
+Pass
+Withdrawn
+Fail
+Distinction
+LR – bộ 23
+LR – bộ 20
+RF – bộ 23
+RF – bộ 20
+90.3%
+0.0%
+65.8%
+5.4%
+90.1%
+0.0%
+65.4%
+5.2%
+93.2%
+0.0%
+63.3%
+8.1%
+93.1%
+0.0%
+63.5%
+8.5%
+Tuần học 24
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Recall trung bình 5 fold
+Mất cân đối giữa các lớp
+Pass được nhận diện tốt hơn nhiều so với Withdrawn và Distinction. Mức tăng chỉsốtổng hợp chưa
+giải quyết được nhu cầu cảnh báo rút học.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+13/19
+
+PHẦN 03: TRỰC QUAN HÓA THEO LỚP VÀ PHÂN TÍCH LỖI
+Ma trận nhầm lẫn tại tuần 8: cảbốn tổhợp
+Pass
+Withdrawn
+Fail
+Distinction
+Nhãn dự đoán
+Pass
+Withdrawn
+Fail
+Distinction
+Nhãn thực tế
+86.2%
+(8,547)
+1.3%
+(132)
+11.6%
+(1,152)
+0.8%
+(79)
+58.5%
+(1,917)
+4.9%
+(162)
+36.2%
+(1,186)
+0.3%
+(10)
+49.3%
+(2,759)
+2.9%
+(160)
+47.8%
+(2,675)
+0.1%
+(5)
+88.9%
+(2,157)
+1.1%
+(27)
+6.3%
+(154)
+3.6%
+(88)
+LR – bộ 23
+Pass
+Withdrawn
+Fail
+Distinction
+Nhãn dự đoán
+Pass
+Withdrawn
+Fail
+Distinction
+Nhãn thực tế
+85.4%
+(8,465)
+1.3%
+(131)
+12.5%
+(1,239)
+0.8%
+(75)
+57.6%
+(1,886)
+5.1%
+(166)
+37.0%
+(1,212)
+0.3%
+(11)
+49.3%
+(2,760)
+2.6%
+(147)
+48.0%
+(2,686)
+0.1%
+(6)
+88.2%
+(2,139)
+1.2%
+(30)
+6.9%
+(168)
+3.7%
+(89)
+LR – bộ 20
+Pass
+Withdrawn
+Fail
+Distinction
+Nhãn dự đoán
+Pass
+Withdrawn
+Fail
+Distinction
+Nhãn thực tế
+88.6%
+(8,779)
+1.2%
+(117)
+9.0%
+(887)
+1.3%
+(127)
+61.0%
+(1,999)
+4.0%
+(130)
+34.6%
+(1,134)
+0.4%
+(12)
+52.0%
+(2,913)
+3.0%
+(167)
+44.7%
+(2,505)
+0.3%
+(14)
+89.8%
+(2,178)
+0.6%
+(14)
+4.5%
+(109)
+5.2%
+(125)
+RF – bộ 23
+Pass
+Withdrawn
+Fail
+Distinction
+Nhãn dự đoán
+Pass
+Withdrawn
+Fail
+Distinction
+Nhãn thực tế
+88.3%
+(8,753)
+1.0%
+(104)
+9.3%
+(920)
+1.3%
+(133)
+60.6%
+(1,985)
+4.7%
+(153)
+34.3%
+(1,122)
+0.5%
+(15)
+51.8%
+(2,900)
+3.6%
+(202)
+44.3%
+(2,479)
+0.3%
+(18)
+89.9%
+(2,181)
+0.7%
+(17)
+4.0%
+(96)
+5.4%
+(132)
+RF – bộ 20
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Tỷ lệ theo hàng (OOF gộp)
+Nguồn: Dựđoán OOF gộp 5 fold; mỗi ô: tỷlệtheo hàng và sốlượt học. Cùng thang màu 0–1.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+14/19
+
+PHẦN 03: TRỰC QUAN HÓA THEO LỚP VÀ PHÂN TÍCH LỖI
+Quy mô bỏsót các lượt học thuộc nhóm nguy cơ
+Tổhợp
+Withdrawn đúng / 3.275
+Fail đúng / 5.599
+Fail nhầm Pass
+LR–23
+162
+2.675
+2.759
+LR–20
+166
+2.686
+2.760
+RF–23
+130
+2.505
+2.913
+RF–20
+153
+2.479
+2.900
+▶Withdrawn: chỉmột phần nhỏtrong 3.275 lượt được phân loại đúng.
+▶Fail: còn nhiều lượt bịdựđoán thành Pass, ảnh hưởng việc xác định đối tượng cần hỗtrợ.
+▶Cần đánh giá đồng thời Recall và Precision trước khi chọn quy tắc cảnh báo.
+Đơn vịđếm: lượt học, không phải sốsinh viên duy nhất. Đây là sốđếm OOF gộp tại tuần 8.
+Nguồn: Ma trận nhầm lẫn OOF tại tuần 8, cùng 21.210 lượt học cho mỗi tổhợp.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+15/19
+
+PHẦN 03: TRỰC QUAN HÓA THEO LỚP VÀ PHÂN TÍCH LỖI
+Vì sao phải thận trọng khi so sánh giữa các mốc?
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+18000
+19000
+20000
+21000
+22000
+23000
+Số lượt học
+22,042
+21,210
+20,572
+19,950
+18,856
+Quy mô tập huấn luyện
+4
+8
+12
+16
+24
+Mốc dự đoán (tuần học)
+0%
+20%
+40%
+60%
+80%
+100%
+18.6%
+15.4%
+12.8%
+10.1%
+4.9%
+Thành phần bốn lớp
+Pass
+Withdrawn
+Fail
+Distinction
+Thành phần mẫu thay đổi
+Sốlượt học giảm từ22.042 xuống 18.856; Withdrawn giảm từ4.110 xuống 915. Xu hướng tăng
+điểm chưa tách được tác động thời gian và thay đổi mẫu.
+Nguồn: Bảng kiểm tra Train và phân bốlớp theo từng mốc tuần 6.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+16/19
+
+PHẦN 04: KẾT LUẬN VÀ ĐỊNH HƯỚNG
+Kết luận so sánh hai mô hình và hai bộdữliệu
+Câu hỏi
+Kết quảquan sát được
+RF hay LR?
+RF cao hơn Macro-F1 ở10/10 trường hợp; LR cao hơn Recall
+Fail ở10/10 trường hợp.
+Bộ23 hay 20?
+Với LR: bộ23 cao hơn ở5 mốc. Với RF: bộ20 cao hơn ở4
+mốc.
+Phương án nghiên cứu
+tiếp
+RF–20 đểkhảo sát chỉsốtổng hợp; giữLR–23 làm đối chứng
+và theo dõi Recall nguy cơ.
+Đã đáp ứng cảnh báo
+chưa?
+Chưa đủ: Recall Withdrawn còn rất thấp, bằng 0% ởtuần 24.
+Chưa chốt mô hình cuối cùng
+Lựa chọn phải gắn với yêu cầu phát hiện Fail/Withdrawn và mức cảnh báo sai có thểchấp nhận.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+17/19
+
+PHẦN 04: KẾT LUẬN VÀ ĐỊNH HƯỚNG
+Giới hạn của kết quảhiện tại
+1. Phạm vi đánh giá: mới kiểm định trên Train; Test độc lập chưa được sửdụng.
+2. Lựa chọn đặc trưng: bộ20 từng dùng nhãn toàn Train; cần đưa bước chọn biến vào trong
+phần fit.
+3. Thiết lập cơ sở: chưa tối ưu tham số, trọng sốlớp hay sinh mẫu trong các kết quảbáo cáo.
+4. Độbất định: fold huấn luyện có chồng lấp; ĐLC không phải khoảng tin cậy, chưa kiểm định ý
+nghĩa thống kê.
+5. So sánh theo thời gian: thành phần lượt học thay đổi giữa các mốc dựđoán.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+18/19
+
+PHẦN 04: KẾT LUẬN VÀ ĐỊNH HƯỚNG
+Kếhoạch tuần 7: ưu tiên cải thiện cảnh báo sớm
+Ưu tiên
+Công việc dựkiến
+Tiêu chí theo dõi
+1
+Khảo sát trọng sốlớp trên cùng
+fold
+Precision, Recall, F1 của Fail/Withdrawn và số
+cảnh báo sai.
+2
+Khảo sát độsâu, sốmẫu tối thiểu
+ởlá của RF
+Đánh đổi Macro-F1 với khảnăng phát hiện nhóm
+nguy cơ.
+3
+Kiểm chứng bộđặc trưng
+Chọn biến trong phần fit; so sánh lại bộ20/23 và
+LR/RF.
+4
+Chốt quy trình đánh giá cuối
+Xác định tiêu chí lựa chọn trước khi mởTest độc
+lập.
+Kết quảcần đạt
+Chọn hướng cải thiện có căn cứcho cảnh báo sớm; tiếp tục bảo toàn Test đến đánh giá cuối.
+Nguồn: Bảng kết quảthực nghiệm tuần 5–6; CV 5 fold trên Train.
+ĐẠI HỌC BÁCH KHOA HÀ NỘI
+Project I – OULAD
+Tuần 5–6
+19/19

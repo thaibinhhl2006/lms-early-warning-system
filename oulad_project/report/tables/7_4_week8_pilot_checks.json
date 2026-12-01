@@ -1,0 +1,7 @@
+{
+  "n_fits": 10,
+  "n_oof": 42420,
+  "passed": true,
+  "reused_in_full_run": true,
+  "threshold": 0.5
+}
