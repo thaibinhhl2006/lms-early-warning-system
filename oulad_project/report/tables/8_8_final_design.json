@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "design_version": 3,
+  "revision_history": [
+    {
+      "version": 1,
+      "primary_model": "LightGBM",
+      "comparator_model": "XGBoost",
+      "archived_as": "report/tables/8_8_final_design_v1_lightgbm.json",
+      "basis": "F1 Risk / Recall Risk at threshold 0.5 (week 7 framing)"
+    },
+    {
+      "version": 2,
+      "primary_model": "XGBoost",
+      "comparator_model": "LightGBM",
+      "basis": "model selection by Average Precision, paired by fold: XGBoost higher in 20/25 folds; F1 Risk after per-model threshold selection equivalent (LightGBM higher in 13/25 held-out folds)",
+      "test_data_read_at_revision": false,
+      "archived_as": "report/tables/8_8_final_design_v2_xgboost.json"
+    },
+    {
+      "version": 3,
+      "primary_model": "LightGBM",
+      "comparator_model": "XGBoost",
+      "basis": "light hyperparameter tuning (hyperparameter_tuning.ipynb): XGBoost kept baseline (best +0.0006 AP, below rule); LightGBM config #5 adopted (+0.0035 AP, 24/25 wins). After tuning LightGBM AP higher than XGBoost in 21/25 week×fold",
+      "test_data_read_at_revision": false
+    }
+  ],
+  "created_at_utc": "2026-12-06T15:08:13.064047+00:00",
+  "model_selection_rule": "Average Precision on 5-fold Train CV, paired by fold; check F1 Risk after threshold selection",
+  "purpose": "Phương án cố định trước khi đánh giá Test một lần",
+  "target": {
+    "positive": "Risk = Fail + Withdrawn (1)",
+    "negative": "Non-risk = Pass + Distinction (0)"
+  },
+  "feature_set": "23",
+  "features": [
+    "gender",
+    "region",
+    "highest_education",
+    "imd_band",
+    "age_band",
+    "num_of_prev_attempts",
+    "studied_credits",
+    "disability",
+    "imd_band_missing",
+    "date_registration",
+    "module_presentation_length",
+    "n_submissions",
+    "n_submissions_with_due_date",
+    "n_late_submissions",
+    "late_submission_rate",
+    "total_clicks",
+    "active_days",
+    "resource_types_used",
+    "avg_clicks_per_day",
+    "clicks_oucontent",
+    "clicks_forumng",
+    "clicks_quiz",
+    "clicks_resource"
+  ],
+  "preprocessing": "modeling_pipeline.build_preprocessor(features); no scaler",
+  "primary_model": "LightGBM",
+  "comparator_model": "XGBoost",
+  "model_params": {
+    "LightGBM": {
+      "n_estimators": 500,
+      "learning_rate": 0.02,
+      "num_leaves": 31,
+      "max_depth": -1,
+      "min_child_samples": 50,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "reg_lambda": 0.0,
+      "objective": "binary",
+      "random_state": 42,
+      "n_jobs": 2,
+      "verbosity": -1,
+      "deterministic": true,
+      "force_col_wise": true,
+      "subsample_freq": 1
+    },
+    "XGBoost": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "min_child_weight": 1,
+      "reg_lambda": 1.0,
+      "gamma": 0.0,
+      "objective": "binary:logistic",
+      "eval_metric": "logloss",
+      "random_state": 42,
+      "n_jobs": 2,
+      "tree_method": "hist"
+    }
+  },
+  "tuning": {
+    "LightGBM": {
+      "chosen_config_id": 5,
+      "adopted": true
+    },
+    "XGBoost": {
+      "chosen_config_id": 0,
+      "adopted": false
+    }
+  },
+  "weeks": [
+    4,
+    8,
+    12,
+    16,
+    24
+  ],
+  "threshold_rule": "max F1 Risk on pooled 5-fold OOF (Train), grid 0.05–0.95 step 0.01, ties -> highest threshold",
+  "thresholds": {
+    "LightGBM": {
+      "4": 0.34,
+      "8": 0.33,
+      "12": 0.35,
+      "16": 0.35,
+      "24": 0.38
+    },
+    "XGBoost": {
+      "4": 0.35,
+      "8": 0.32,
+      "12": 0.34,
+      "16": 0.33,
+      "24": 0.36
+    }
+  },
+  "reference_threshold": 0.5,
+  "sensitivity_rules_reported_not_used": [
+    "Recall >= 0.7",
+    "alert budget 30%"
+  ],
+  "final_training": "fit on all Train rows of each prediction week (5 folds combined), seed 42",
+  "test_evaluation_plan": [
+    "Metrics at chosen threshold and at 0.5 for primary and comparator",
+    "F1/Recall/Precision Risk, Macro-F1, Balanced Accuracy, Average Precision, ROC-AUC, alert rate, confusion counts",
+    "Recall within Risk by original label (Fail, Withdrawn)",
+    "95% CI by student-level cluster bootstrap (2000 resamples, seed 42)",
+    "Compare Test with CV (fold mean ± sd and held-out-fold threshold estimate)",
+    "Permutation importance of primary model on Test (scoring = average precision)"
+  ],
+  "test_data_read": false,
+  "train_cv_summary_for_reference": {
+    "LightGBM": {
+      "4": {
+        "f1_at_0_5": 0.6133378623188406,
+        "f1_at_chosen": 0.6666090414037513
+      },
+      "8": {
+        "f1_at_0_5": 0.6366343534182348,
+        "f1_at_chosen": 0.6785416359978409
+      },
+      "12": {
+        "f1_at_0_5": 0.6529907445779805,
+        "f1_at_chosen": 0.6862645717181957
+      },
+      "16": {
+        "f1_at_0_5": 0.6837378460624954,
+        "f1_at_chosen": 0.707727044656297
+      },
+      "24": {
+        "f1_at_0_5": 0.7429067245119305,
+        "f1_at_chosen": 0.7509663169519603
+      }
+    },
+    "XGBoost": {
+      "4": {
+        "f1_at_0_5": 0.6079295154185022,
+        "f1_at_chosen": 0.6658774006840306
+      },
+      "8": {
+        "f1_at_0_5": 0.6310598783221262,
+        "f1_at_chosen": 0.6770607766709975
+      },
+      "12": {
+        "f1_at_0_5": 0.6472029685640271,
+        "f1_at_chosen": 0.6845324140998554
+      },
+      "16": {
+        "f1_at_0_5": 0.6785258575395932,
+        "f1_at_chosen": 0.7043217800599059
+      },
+      "24": {
+        "f1_at_0_5": 0.7388757758545327,
+        "f1_at_chosen": 0.7517176764522173
+      }
+    }
+  },
+  "source_sha256": {
+    "report/tables/8_2_oof_predictions.csv": "23bb3e34540f3e29ecbc54493d1cc5c75951f146b007920f09331d35e18cb7f5",
+    "report/tables/8_12_tuned_oof_predictions.csv": "fbbab665a1fe4bd64380b3742584ec4214aa305bc0e810f4fb86c851df5230b6",
+    "report/tables/8_12_tuning_decision.json": "a561279c3bca2a71a81e342910a7bd69d85e64393cb0949ec579f53ea54d3a57",
+    "report/tables/8_12_tuning_folds.csv": "d15d8916ac9be4d0a5749a774b3c7e328bd60cf1c930b1cba2b85080e1f722ee",
+    "report/tables/8_2_cv_folds.csv": "e75a99962cbf136cb455f14d0e5b2f6b22fe893e38d00f68fef1b8647ef0f0ec",
+    "data/modeling/feature_comparison/manifest.json": "b2e54eb540114918d516c0630b576efe7bd57e686f91f34819e7f4303236559a",
+    "data/preprocessed/split_assignment.csv": "603785c5dc5806e97cc7877b8c2bb43f19d49c1da7fbdb630c0586734dc8a80e",
+    "src/modeling_pipeline.py": "65b3f8731bdf09de8a0758f9048df2bdc8fe209de5e145d06ae82a33f0164458",
+    "data/modeling/feature_comparison/features_23/week4_train.csv": "3f845939f0484efcbc2edb3b2dd1cfb865e9a8326bcc7f3c0a77b78d56e09e74",
+    "data/modeling/feature_comparison/features_23/week8_train.csv": "3717f0d7f3f51926e089555dfb3922040a44bcb7bd98f6094b3e39e0464f8c39",
+    "data/modeling/feature_comparison/features_23/week12_train.csv": "b8159712f2043ec7f458b7c3d42ea868bcbea04bae93a7172cacd141f8f6e5de",
+    "data/modeling/feature_comparison/features_23/week16_train.csv": "b498da461d76b8244c96eedc9d383c27e815f63ce32492c7eb2e77dab38a947b",
+    "data/modeling/feature_comparison/features_23/week24_train.csv": "1f360632c19aacb9da25d1340dcd896f6152f70b0f8aa3c69bc1c2ec1f61a201"
+  },
+  "environment": {
+    "python": "3.11.16",
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.1.3",
+      "lightgbm": "4.6.0",
+      "numpy": "2.4.6",
+      "pandas": "3.1.0"
+    }
+  }
+}
