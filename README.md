@@ -39,6 +39,7 @@ Kết quả chính trên tập Test (LightGBM đã tinh chỉnh, ngưỡng chọ
 └── oulad_project/
     ├── requirements.txt
     ├── *.ipynb                  10 notebook, chạy theo thứ tự ở bảng bên dưới
+    ├── modeling.ipynb           khung ban đầu; các notebook dùng làm tệp đối chiếu SHA-256
     ├── src/                     module Python dùng chung cho các notebook
     │   ├── modeling_pipeline.py     đọc dữ liệu, chia fold, pipeline tiền xử lý
     │   ├── export_*.py              xuất bộ dữ liệu 23/20 đặc trưng cho mô hình
