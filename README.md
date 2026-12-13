@@ -82,7 +82,7 @@ Mở JupyterLab từ thư mục `oulad_project` và chạy lần lượt các no
 |---|---|---|---|
 | 1 | `preprocess.ipynb` | Khám phá, đánh giá chất lượng, xây dựng đặc trưng theo mốc | `data/preprocessed/`, bảng `2_*`, `3_*` |
 | 2 | `modeling_prep.ipynb` | Chia Train/Test theo sinh viên, 5 fold, chọn đặc trưng | `data/modeling/`, bảng `4_*` |
-| 3 | `python src/export_feature_comparison.py` | Xuất hai bộ 23 và 20 đặc trưng cho Train | `data/modeling/feature_comparison/` |
+| 3 | `.venv\Scripts\python.exe -X utf8 src/export_feature_comparison.py` | Xuất hai bộ 23 và 20 đặc trưng cho Train | `data/modeling/feature_comparison/` |
 | 4 | `logistic_regression.ipynb` | Logistic Regression, bài toán bốn lớp | bảng `5_*` |
 | 5 | `random_forest.ipynb` | Random Forest, bài toán bốn lớp | bảng `6_*` |
 | 6 | `binary_risk_classification.ipynb` | So sánh bốn lớp và nhị phân (Risk/Non-risk) | bảng `7_*` |

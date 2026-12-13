@@ -30,7 +30,7 @@ Chạy từ thư mục `oulad_project`, theo thứ tự ở README chính:
 |---|---|---|
 | `preprocessed/oulad_week{4,8,12,16,24}.csv`, `student_base.csv` | `preprocess.ipynb` | Đặc trưng của từng lượt học tại mỗi mốc, chỉ tính từ sự kiện trước ngày chốt |
 | `modeling/week{N}_train.csv`, `week{N}_test.csv`, `modeling_manifest.json` | `modeling_prep.ipynb` | Train/Test theo sinh viên, cột `fold` = 1..5 cho kiểm định chéo |
-| `modeling/feature_comparison/` | `python src/export_feature_comparison.py` | Train với bộ 23 và bộ 20 đặc trưng |
+| `modeling/feature_comparison/` | `.venv\Scripts\python.exe -X utf8 src/export_feature_comparison.py` | Train với bộ 23 và bộ 20 đặc trưng |
 | `modeling/final_test_23/` | `final_test_evaluation.ipynb` | Test với bộ 23 đặc trưng, dùng một lần ở bước đánh giá cuối |
 
 ## 3. Metadata được lưu trong Git
