@@ -1,6 +1,0 @@
-﻿prediction_week,n_rows,n_students,n_features,matches_original_shared_train,original_folds,unique_enrolments,no_student_overlap,validation_once
-4,22042,19879,23,True,True,True,True,True
-8,21210,19290,23,True,True,True,True,True
-12,20572,18800,23,True,True,True,True,True
-16,19950,18381,23,True,True,True,True,True
-24,18856,17546,23,True,True,True,True,True

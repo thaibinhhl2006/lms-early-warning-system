@@ -113,14 +113,25 @@ ray_results/
 /oulad_project/models/**/*.ubj
 /oulad_project/models/**/*.bin
 
-# Data policy: leave the six smaller public OULAD CSVs eligible for Git.
-# studentVle.csv is 453,836,331 bytes (432.81 MiB), above GitHub's 100 MiB limit.
-# Obtain this file separately; Git LFS would require a separate explicit setup.
-# Reference: https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github
-/oulad_project/data/raw/studentVle.csv
+# Data policy (see oulad_project/data/README.md):
+# - raw OULAD CSVs are downloaded from the official source, not stored in Git
+#   (studentVle.csv alone is 433 MiB, above GitHub's 100 MiB file limit);
+# - generated datasets are rebuilt by the notebooks and scripts;
+# - only the small split and feature-selection metadata are tracked, so the
+#   student-level Train/Test split is fixed and auditable.
+/oulad_project/data/raw/*
+!/oulad_project/data/raw/.gitkeep
+/oulad_project/data/preprocessed/*
+!/oulad_project/data/preprocessed/feature_manifest.json
+!/oulad_project/data/preprocessed/selected_features.json
+!/oulad_project/data/preprocessed/split_assignment.csv
+!/oulad_project/data/preprocessed/split_manifest.json
+/oulad_project/data/modeling/*
+!/oulad_project/data/modeling/.gitkeep
 
-# No blanket exclusion for data/preprocessed/: currently only .gitkeep exists.
-# Review future datasets for size and student privacy before choosing to track them.
-# report/tables/*.csv and report/figures/*.png remain eligible for Git.
-
+# Scratch work and report drafts live outside the source repository.
+/oulad_project/tmp/
 /oulad_project/latex/
+/oulad_project/report/*
+!/oulad_project/report/figures/
+!/oulad_project/report/tables/
